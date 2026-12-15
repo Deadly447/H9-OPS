@@ -14,10 +14,10 @@ beacons (position beaconing stays on the radio): it sends your position only
 as a message to one station, when you tap 📍 or on a timer you set.
 
 > [!IMPORTANT]
-> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.**
+> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.1 (P2 works too).**
 > TIDRADIO's stock firmware has no Bluetooth KISS service, so with it the app
 > finds the radio but can't connect ("This radio has no KISS service").
-> See [Radio firmware](#radio-firmware-p2) below.
+> See [Radio firmware](#radio-firmware-p21) below.
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stations.png" width="24%" alt="Stations list with the radio card and the two rows of tabs and tools">
@@ -75,7 +75,7 @@ their privacy to do it.
   repeats everyone else's packets and stretches the group's range.
 - **Anyone who wants their data kept close:** the app can't send anything to
   the internet, and there's nothing to sign up for.
-- **TD-H9 owners who want the radio to stay the radio they know:** the P2
+- **TD-H9 owners who want the radio to stay the radio they know:** the H9 OPS
   firmware is TIDRADIO's own with a few targeted fixes, not a replacement.
 
 **What it isn't.** H9 OPS doesn't do internet maps, aprs.fi or iGating. It does
@@ -90,7 +90,7 @@ release.
 
 - [Why it works this way](#why-it-works-this-way)
 - [Who it's for](#who-its-for)
-- [Radio firmware (P2)](#radio-firmware-p2)
+- [Radio firmware (P2.1)](#radio-firmware-p21)
 - [Install](#install)
 - [Getting started](#getting-started)
 - [Messaging](#messaging)
@@ -104,10 +104,11 @@ release.
 - [License](#license)
 - [Roadmap](ROADMAP.md)
 
-## Radio firmware (P2)
+## Radio firmware (P2.1)
 
 The app talks to the radio through services that only exist in the custom
-firmware. **P2** is the firmware this version of the app is built for. It is
+firmware. **P2.1** is the firmware this version of the app is built for (P2,
+the version before it, works the same with the app). It is
 based on TD-H9 firmware V1.0.38 and adds:
 
 | Feature | What it does for the app |
@@ -119,13 +120,15 @@ based on TD-H9 firmware V1.0.38 and adds:
 | Bluetooth watchdog | Restarts a stuck Bluetooth link on the radio and reports what it found (developer log) |
 
 It also adds scan speed, APRS mute on channel B, battery percent, and squelch
-tail and receive filter options: see [firmware/README.md](firmware/README.md).
+tail and receive filter options, and P2.1 lets [CHIRP](chirp/) read and set
+them: see [firmware/README.md](firmware/README.md).
 
-**Getting it:** this repository holds no official TIDRADIO firmware. You can use the tid updater and the patched firmware is in the files, look for 1.0.38.P2.fw. You can also make P2 from
-TIDRADIO's official V1.0.38 file yourself, offline, with
-[`firmware/p2-patcher.html`](firmware/p2-patcher.html) (in a browser) or
-[`firmware/patch_p2.py`](firmware/patch_p2.py); both check the file before
-and after. If that doesn't work for you,
+**Getting it:** make P2.1 from TIDRADIO's official V1.0.38 file yourself,
+offline, with [`firmware/p21-patcher.html`](firmware/p21-patcher.html) (in a
+browser) or [`firmware/patch_p21.py`](firmware/patch_p21.py); both check the
+file before and after. Flash it with TIDRADIO's own updater. The earlier P2 is
+also in the files (`TD-H9-V1.0.38.P2.fw`) and still works with the app. If
+none of that works for you,
 [ask for the firmware](https://github.com/Deadly447/H9-OPS/issues/new?template=firmware-request.yml)
 and I'll send it directly. Steps and flashing:
 [firmware/README.md](firmware/README.md).
@@ -143,7 +146,7 @@ the APK from [Releases](https://github.com/Deadly447/H9-OPS/releases).
 Requirements:
 
 - Android 8.0 or later, with Bluetooth LE.
-- A TD-H9 running H9 OPS firmware P2.
+- A TD-H9 running H9 OPS firmware P2.1 (or P2).
 - An amateur radio licence to transmit (listening needs none).
 
 Download `H9-OPS-x.y.z.apk` from the

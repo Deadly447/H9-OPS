@@ -70,7 +70,7 @@ jobs:
           awk -v v="## $VERSION" '$0 ~ "^## " { p = (index($0, v) == 1) ; next } p' CHANGELOG.md > notes.md
           {
             echo
-            echo "**Needs H9 OPS firmware P2 on the radio.** Stock TD-H9 firmware has no"
+            echo "**Needs H9 OPS firmware P2.1 (or P2) on the radio.** Stock TD-H9 firmware has no"
             echo "Bluetooth KISS service, so the app can't connect to it. See the README."
             echo
             echo "Built from ${GITHUB_SHA::7}."

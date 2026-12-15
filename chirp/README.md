@@ -1,0 +1,77 @@
+# CHIRP driver for the TD-H9 (H9 OPS)
+
+Program a TD-H9 running H9 OPS firmware P2.1 with [CHIRP](https://chirpmyradio.com)
+over the radio's own USB-C port or a K1 cable: channels, settings, and P2.1's own
+settings under **Settings → P2 Firmware** (Scan Speed, APRS Mute, SQ Tail, RX Filter).
+
+`tdh8.py` is Fred Trimble's TD-H9 test driver from
+[CHIRP issue #12216](https://chirpmyradio.com/issues/12216) (beta 120926.1, GPL), with
+the changes below. `tdh8-16494-orig.py` is his file unchanged, so `diff -u` shows every
+change. Both are GPL-2.0-or-later, as their headers say.
+
+## Install
+
+### Linux
+
+1. Install CHIRP-next: download the newest `chirp-…-py3-none-any.whl` from
+   <https://archive.chirpmyradio.com/chirp_next/> (the newest `next-…` folder).
+2. Run:
+
+   ```bash
+   bash install.sh /path/to/chirp-…-py3-none-any.whl   # or just: bash install.sh, if CHIRP is installed
+   ```
+
+It installs `python3-wxgtk4.0` and `pipx` if missing, CHIRP from the wheel, the driver in
+`~/.local/share/chirp-h9/`, a udev rule that keeps ModemManager off the radio's USB-C port,
+adds you to `dialout` if needed (log out and back in once), and a **CHIRP (TD-H9)** app-menu
+entry that starts CHIRP with the driver loaded. CHIRP shows "Module Loaded" in the title
+and a red background when it runs with it: that's normal.
+
+### Windows
+
+1. Install CHIRP-next from <https://chirpmyradio.com>.
+2. Copy `tdh8.py` somewhere, e.g. `C:\chirp-h9\tdh8.py`.
+3. In CHIRP: **Help → Developer Mode**, restart CHIRP, then **File → Load Module** and
+   choose `tdh8.py`. Load it before opening a file or downloading. It lasts until CHIRP
+   closes; a shortcut ending in `--module C:\chirp-h9\tdh8.py` may load it for you.
+
+On Windows the K1 cable is the reliable connection. The radio's USB-C port may not work
+there: the radio describes its USB port in a way Linux corrects and Windows may not.
+
+## Use
+
+Radio on normally (not in update mode). **Radio → Download from radio**: port
+`/dev/ttyACM0` on Linux (USB-C) or the COM port on Windows, vendor **TIDRADIO**, model
+**TD-H9**. Save the image before you change anything.
+
+## Changes to the beta
+
+- **P2.1 settings.** On P2.1 the download also reads the 32-byte block at address 0x3F00;
+  the firmware answers it with its own settings (`P` `2` `01` header). They appear under
+  **Settings → P2 Firmware**, are kept in the `.img` after the main image (older images
+  still load), and are written back on upload. A radio without P2.1 shows no such group
+  and nothing extra is written to it.
+- **Receive-only channels.** The TD-H9 stores "no transmit" as TX bytes `65 66 66 66`.
+  The beta read that as "split 666.66665 MHz"; it now reads as Duplex **off**, and
+  setting off writes the radio's own bytes back.
+- **Out-of-range settings.** A value the radio holds that CHIRP can't show (Morse never
+  set, a garbled APRS callsign, …) used to leave the setting empty, and the Settings tab
+  failed with `__str__ returned non-string`. It now shows a safe default and is left
+  exactly as the radio has it unless you change it. Also fixed: a crash when the APRS
+  symbol table byte is neither `/` nor `\`.
+- **Block retries.** A block that times out or comes back wrong, or a write the radio
+  doesn't acknowledge, is tried again (3 tries) instead of failing the whole transfer.
+- **Prompts** describe USB-C and K1 instead of the mic connector.
+
+## Tests
+
+```bash
+git clone --depth 1 https://github.com/kk7ds/chirp ~/chirp-src   # CHIRP source, once
+CHIRP_SRC=~/chirp-src python3 -m pytest -q test_tdh8_h9.py
+H9_IMG=/path/to/your.img CHIRP_SRC=~/chirp-src python3 -m pytest -q test_tdh8_h9.py
+```
+
+A simulated TD-H9 speaks the programming protocol, with lost blocks and lost
+acknowledgements injected, and a simulated P2.1 answers the settings block the way the
+firmware does. With `H9_IMG` the tests also check a real radio image. Never commit radio
+images: they hold your channels.

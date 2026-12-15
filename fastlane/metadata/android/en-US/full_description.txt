@@ -10,5 +10,5 @@
 <li>Alerts for watched callsigns, areas and emergency packets; objects and bulletins</li>
 <li>Track recording with GPX export; night red mode</li>
 </ul>
-<p><b>Needs H9 OPS firmware P2 on the radio.</b> TIDRADIO's stock firmware has no Bluetooth KISS service. The project page explains how to make P2 from TIDRADIO's official firmware.</p>
+<p><b>Needs H9 OPS firmware P2.1 (or P2) on the radio.</b> TIDRADIO's stock firmware has no Bluetooth KISS service. The project page explains how to make P2.1 from TIDRADIO's official firmware.</p>
 <p>Privacy: the app has no internet permission at all. Data stays on the phone.</p>

@@ -1,5 +1,23 @@
 # Changelog
 
+## Firmware P2.1
+
+- **CHIRP settings:** Scan Speed, APRS Mute, SQ Tail and RX Filter can be read
+  and set from CHIRP (**Settings → P2 Firmware**), with the new
+  [CHIRP driver](chirp/). Changes apply on the radio at once; the radio PIN is
+  never sent.
+- **CHIRP uploads over USB-C and K1:** APRS, GNSS, SMS and Morse settings now
+  stick. Stock firmware garbles them over a cable (it writes that part of its
+  memory without erasing it first).
+- Radio Info shows `V1.0.38.P2.1`. Make it with
+  [`firmware/p21-patcher.html`](firmware/p21-patcher.html) or
+  [`firmware/patch_p21.py`](firmware/patch_p21.py). The app works the same with
+  P2 and P2.1.
+- **CHIRP driver** ([`chirp/`](chirp/)): Fred Trimble's TD-H9 test driver with
+  P2.1 settings, receive-only channels read as Duplex off, a fix for the
+  Settings tab failing on settings the radio holds out of range, and retries.
+  Linux installer included; on Windows, load it with File → Load Module.
+
 ## 1.2.2
 
 - Stations relayed from the internet by an iGate (for example SMS messages)
