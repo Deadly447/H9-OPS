@@ -31,27 +31,31 @@ public final class Station {
         public boolean again;
         Heard(long time, AprsPacket packet) { this.time = time; this.packet = packet; }
 
-        /** Packet-log tag: "VIA RIDGE", "NET · PEAK", "AGAIN · VIA RIDGE", or null when heard direct. */
+        /** Packet-log tag: "144.410 · VIA RIDGE", "NET · PEAK", "AGAIN · VIA RIDGE", or null when heard direct
+         *  and the frequency is unknown. */
         public String tag() {
             AprsPacket q = packet;
             String t = q.thirdParty
                     ? (q.fromInternet ? "NET · " : "GATED · ") + q.gatedBy.toUpperCase(java.util.Locale.US)
                     : q.heardVia == null ? null : "VIA " + q.heardVia.toUpperCase(java.util.Locale.US);
-            return again ? (t == null ? "AGAIN" : "AGAIN · " + t) : t;
+            if (again) t = t == null ? "AGAIN" : "AGAIN · " + t;
+            String f = q.freqText();
+            return f == null ? t : t == null ? f : f + " · " + t;
         }
 
         /** For the packet's details: "heard direct", "via RIDGE", "internet, gated by RIDGE", plus a note if heard again. */
         public String describe() {
             AprsPacket q = packet;
             return (q.thirdParty ? q.route() : q.heardVia == null ? "heard direct" : "via " + q.heardVia)
+                    + (q.freqText() != null ? " on " + q.freqText() + " MHz" : "")
                     + (again ? "\n\nHeard again: the same packet arrived under a minute earlier. Either the"
                     + " sender sent it again (a retry), or another digipeater or iGate repeated it." : "");
         }
     }
 
     /**
-     * Station-list tag for how the last packet arrived: "DIRECT", "VIA ABAJO", or for a
-     * packet relayed from the internet by an iGate, "NET · ABAJO" (the iGate's own RF
+     * Station-list tag for how the last packet arrived: "DIRECT", "VIA RIDGE", or for a
+     * packet relayed from the internet by an iGate, "NET · RIDGE" (the iGate's own RF
      * transmission may be heard direct, but the station itself never was).
      */
     public String routeTag() {
@@ -62,7 +66,7 @@ public final class Station {
         return lastVia == null ? "DIRECT" : "VIA " + lastVia.toUpperCase(java.util.Locale.US);
     }
 
-    /** One line for the station's details: "Heard direct", "Heard via ABAJO", "From the internet, gated by ABAJO". */
+    /** One line for the station's details: "Heard direct", "Heard via RIDGE", "From the internet, gated by RIDGE". */
     public String routeLine() {
         AprsPacket q = last;
         if (q != null && q.thirdParty && q.gatedBy != null) {

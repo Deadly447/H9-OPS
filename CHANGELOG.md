@@ -18,6 +18,16 @@
   Settings tab failing on settings the radio holds out of range, and retries.
   Linux installer included; on Windows, load it with File → Load Module.
 
+## 1.2.3
+
+- **Packet frequency:** each packet is tagged with the frequency of the radio's
+  APRS receive channel when it arrived, for example `144.410 · VIA RIDGE` in
+  the packet log and "heard direct on 144.39 MHz" in its details. It's kept in
+  the history and in exports. Needs firmware P2 or later; with older firmware
+  packets simply show no frequency.
+- The radio card (battery, channels) refreshes every 30 seconds instead of
+  every minute, so a channel change shows up sooner.
+
 ## 1.2.2
 
 - Stations relayed from the internet by an iGate (for example SMS messages)

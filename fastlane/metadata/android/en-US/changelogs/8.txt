@@ -1,0 +1,1 @@
+Each packet shows the frequency it was heard on (for example 144.410 · VIA RIDGE), in the log, its details, the history and exports. The radio card refreshes every 30 seconds instead of every minute. Needs firmware P2 or later; with older firmware packets just show no frequency.

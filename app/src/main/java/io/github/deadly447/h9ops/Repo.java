@@ -838,6 +838,9 @@ public final class Repo {
         lastFrameAt = System.currentTimeMillis();
         AprsPacket p = store.add(now, ax25);
         if (p == null) return;
+        // where the radio was listening (its last report, every 30 s; firmware P2 and later)
+        RadioInfo ri = radioInfo();
+        if (ri != null) p.rxFreq = ri.aprsRxFreq();
         if (board.add(p, now)) dev.log("BLN", "bulletin " + p.msgTo.trim() + " from " + p.sender);
         Station st = store.get(p.name == null || p.name.isEmpty() ? p.sender : p.name);
         for (Alerts.Alert a : alerts.check(p, st == null ? 0 : st.prevHeard, now)) notifyAlert(a, now);
@@ -872,12 +875,13 @@ public final class Repo {
             java.text.SimpleDateFormat f = new java.text.SimpleDateFormat("yyyy-MM-dd HH:mm:ss", java.util.Locale.US);
             try (java.io.Writer w = new java.io.OutputStreamWriter(out, java.nio.charset.StandardCharsets.UTF_8)) {
                 w.write(header);
-                w.write("# time\theard\tpacket\n");
+                w.write("# time\theard\tMHz\tpacket\n");
                 if (l != null) {
                     for (int i = l.size() - 1; i >= 0; i--) {
                         Station.Heard h = l.get(i);
                         w.write(f.format(new java.util.Date(h.time)) + "\t"
                                 + h.packet.route() + (h.again ? " (again)" : "") + "\t"
+                                + nz(h.packet.freqText()) + "\t"
                                 + h.packet.raw.replace('\n', ' ') + "\n");
                     }
                 } else {
@@ -886,6 +890,7 @@ public final class Repo {
                         if (p == null) return;
                         w.write(f.format(new java.util.Date(r.time)) + "\t"
                                 + p.route() + (r.again ? " (again)" : "") + "\t"
+                                + nz(freqText(r.freq)) + "\t"
                                 + p.raw.replace('\n', ' ') + "\n");
                     });
                 }
@@ -895,6 +900,14 @@ public final class Repo {
             final String e2 = err;
             main.post(() -> done.accept(e2));
         });
+    }
+
+    private static String nz(String s) { return s == null ? "" : s; }
+
+    private static String freqText(long f10) {
+        AprsPacket q = new AprsPacket();
+        q.rxFreq = f10;
+        return q.freqText();
     }
 
     private static AprsPacket parse(byte[] frame) {
@@ -1019,7 +1032,10 @@ public final class Repo {
                 moveOldLog(old);
             } else {
                 for (History.Row r : history.recent(StationStore.KEEP_LOG)) {
-                    try { store.add(r.time, r.frame); } catch (RuntimeException ignored) { /* damaged frame */ }
+                    try {
+                        AprsPacket p = store.add(r.time, r.frame);
+                        if (p != null) p.rxFreq = r.freq;
+                    } catch (RuntimeException ignored) { /* damaged frame */ }
                 }
             }
         } catch (RuntimeException e) {

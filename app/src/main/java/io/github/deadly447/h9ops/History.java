@@ -22,18 +22,23 @@ final class History extends SQLiteOpenHelper {
     static final long KEEP_MS = 30L * 24 * 3_600_000L;
     /** A hard cap, whatever the age (a busy digipeater site is ~3000 packets a day). */
     static final int MAX_ROWS = 300_000;
-    private static final int VERSION = 1;
+    private static final int VERSION = 2;   // 2: packets.freq
 
     /** One stored frame. */
     static final class Row {
         final long time;
         final byte[] frame;
         final boolean again;
+        /** The radio's APRS receive frequency, 10 Hz units; 0 = unknown. */
+        final long freq;
 
-        Row(long time, byte[] frame, boolean again) {
+        Row(long time, byte[] frame, boolean again) { this(time, frame, again, 0); }
+
+        Row(long time, byte[] frame, boolean again, long freq) {
             this.time = time;
             this.frame = frame;
             this.again = again;
+            this.freq = freq;
         }
     }
 
@@ -69,7 +74,7 @@ final class History extends SQLiteOpenHelper {
     @Override
     public void onCreate(SQLiteDatabase db) {
         db.execSQL("CREATE TABLE packets (id INTEGER PRIMARY KEY, t INTEGER NOT NULL, frame BLOB NOT NULL,"
-                + " name TEXT, via TEXT, again INTEGER NOT NULL DEFAULT 0)");
+                + " name TEXT, via TEXT, again INTEGER NOT NULL DEFAULT 0, freq INTEGER)");
         db.execSQL("CREATE INDEX packets_t ON packets(t)");
         db.execSQL("CREATE INDEX packets_name ON packets(name, t)");
         db.execSQL("CREATE TABLE wx (t INTEGER NOT NULL, name TEXT NOT NULL, temp REAL, hum REAL, press REAL,"
@@ -79,7 +84,7 @@ final class History extends SQLiteOpenHelper {
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        // only version 1 so far
+        if (oldVersion < 2) db.execSQL("ALTER TABLE packets ADD COLUMN freq INTEGER");
     }
 
     @Override
@@ -117,7 +122,7 @@ final class History extends SQLiteOpenHelper {
 
     private void insert(SQLiteDatabase db, long t, byte[] frame, AprsPacket p, boolean again) {
         if (insertPacket == null) {
-            insertPacket = db.compileStatement("INSERT INTO packets (t, frame, name, via, again) VALUES (?,?,?,?,?)");
+            insertPacket = db.compileStatement("INSERT INTO packets (t, frame, name, via, again, freq) VALUES (?,?,?,?,?,?)");
             insertWx = db.compileStatement("INSERT INTO wx (t, name, temp, hum, press, wind, gust, dir, rain1h, rain24h)"
                     + " VALUES (?,?,?,?,?,?,?,?,?,?)");
         }
@@ -128,6 +133,7 @@ final class History extends SQLiteOpenHelper {
         if (name != null) insertPacket.bindString(3, name);
         if (p != null && p.heardVia != null) insertPacket.bindString(4, p.heardVia);
         insertPacket.bindLong(5, again ? 1 : 0);
+        if (p != null && p.rxFreq > 0) insertPacket.bindLong(6, p.rxFreq);
         insertPacket.executeInsert();
         if (p == null || p.wx == null || again || name == null) return;
         AprsPacket.Weather w = p.wx;
@@ -151,8 +157,8 @@ final class History extends SQLiteOpenHelper {
     List<Row> recent(int n) {
         List<Row> out = new ArrayList<>();
         try (Cursor c = getReadableDatabase().rawQuery(
-                "SELECT t, frame, again FROM packets ORDER BY id DESC LIMIT " + n, null)) {
-            while (c.moveToNext()) out.add(new Row(c.getLong(0), c.getBlob(1), c.getInt(2) != 0));
+                "SELECT t, frame, again, freq FROM packets ORDER BY id DESC LIMIT " + n, null)) {
+            while (c.moveToNext()) out.add(new Row(c.getLong(0), c.getBlob(1), c.getInt(2) != 0, c.isNull(3) ? 0 : c.getLong(3)));
         }
         java.util.Collections.reverse(out);
         return out;
@@ -163,8 +169,8 @@ final class History extends SQLiteOpenHelper {
     /** Every frame from {@code since} on, oldest first, without loading them all at once. */
     void forEach(long since, RowSink sink) throws java.io.IOException {
         try (Cursor c = getReadableDatabase().rawQuery(
-                "SELECT t, frame, again FROM packets WHERE t >= ? ORDER BY id", new String[]{Long.toString(since)})) {
-            while (c.moveToNext()) sink.row(new Row(c.getLong(0), c.getBlob(1), c.getInt(2) != 0));
+                "SELECT t, frame, again, freq FROM packets WHERE t >= ? ORDER BY id", new String[]{Long.toString(since)})) {
+            while (c.moveToNext()) sink.row(new Row(c.getLong(0), c.getBlob(1), c.getInt(2) != 0, c.isNull(3) ? 0 : c.getLong(3)));
         }
     }
 

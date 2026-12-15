@@ -119,4 +119,22 @@ public class RadioInfoTest {
         m[7] = 4;
         assertTrue(RadioInfo.parse(reply(m)).settingsDiffer(one));
     }
+
+    @Test public void aprsReceiveFrequency() {
+        int[] m = sample();
+        assertEquals(14439000L, RadioInfo.parse(reply(m)).aprsRxFreq());     // RX CH-B
+        m[102] = 1;
+        assertEquals(14652000L, RadioInfo.parse(reply(m)).aprsRxFreq());     // RX CH-A
+        m[102] = 0;
+        assertEquals(0L, RadioInfo.parse(reply(m)).aprsRxFreq());            // not set: unknown
+    }
+
+    @Test public void packetFrequencyText() {
+        io.github.deadly447.h9ops.aprs.AprsPacket p = new io.github.deadly447.h9ops.aprs.AprsPacket();
+        assertNull(p.freqText());
+        p.rxFreq = 14441000L;
+        assertEquals("144.410", p.freqText());
+        p.rxFreq = 14652250L;
+        assertEquals("146.5225", p.freqText());
+    }
 }

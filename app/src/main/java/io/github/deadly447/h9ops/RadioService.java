@@ -90,7 +90,7 @@ public class RadioService extends Service implements Repo.Listener {
     private int attempt;          // ignores callbacks from a connection we already gave up on
     private boolean wdAnswered;   // the radio answered this connection's watchdog question
     private boolean infoAnswered, infoSeen;   // radio info: answered the last question / any this connection
-    private static final long INFO_EVERY_MS = 60_000;
+    private static final long INFO_EVERY_MS = 30_000;   // often enough to tag packets with a changed channel
     private long lastNotifyUpdate;
     private BluetoothGattCharacteristic tx;
     private final ArrayDeque<byte[]> txQueue = new ArrayDeque<>();

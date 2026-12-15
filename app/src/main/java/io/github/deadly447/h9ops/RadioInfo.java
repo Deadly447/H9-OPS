@@ -125,7 +125,12 @@ public final class RadioInfo {
         return s;
     }
 
-    /** The firmware's 2-cell curve : volts x 100 to percent. */
+    /** The APRS receive channel's frequency (APRS RX CH: 1 = A, 2 = B), 10 Hz units; 0 if unknown. */
+    public long aprsRxFreq() {
+        return aprsRx == 1 ? a.rx : aprsRx == 2 ? b.rx : 0;
+    }
+
+    /** The firmware's 2-cell curve: volts x 100 to percent. */
     static final int[][] CURVE = {{670, 0}, {720, 10}, {736, 20}, {744, 30}, {752, 40}, {760, 50},
             {770, 60}, {784, 70}, {798, 80}, {812, 90}, {824, 100}};
 

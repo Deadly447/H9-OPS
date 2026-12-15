@@ -27,6 +27,15 @@ public final class AprsPacket {
     public String comment;
     /** A position a station sent us inside a message (PositionShare), not a beacon. */
     public boolean shared;
+    /** Where the radio was listening when this arrived: its APRS receive channel, in 10 Hz units (0 = unknown). */
+    public long rxFreq;
+    /** "144.390", or null when unknown (no radio report: firmware older than P2). */
+    public String freqText() {
+        if (rxFreq <= 0) return null;
+        String s = String.format(java.util.Locale.US, "%d.%05d", rxFreq / 100_000, rxFreq % 100_000);
+        while (s.length() > s.indexOf('.') + 4 && s.endsWith("0")) s = s.substring(0, s.length() - 1);
+        return s;
+    }
     /** Rounded shared positions: the real spot is somewhere within this many metres. */
     public double radiusM = Double.NaN;
     /** An object this phone placed (shown from what it sends: the radio doesn't hear itself). */
