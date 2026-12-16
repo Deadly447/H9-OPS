@@ -57,7 +57,7 @@ def app(tmp_path, monkeypatch, loader):
         return state["path"]
     monkeypatch.setattr(hf, "find_radio", find)
     monkeypatch.setattr(G.App, "_ask", lambda self, *a, **k: True)
-    root = tk.Tk()
+    root = new_root()
     root.geometry("820x760+0+0")
     a = G.App(root)
     a._state = state
@@ -69,6 +69,17 @@ def app(tmp_path, monkeypatch, loader):
 
 
 loader = T.loader
+
+
+def new_root():
+    """tk.Tk(), retried: on Windows a new Tk right after another was destroyed now and then fails
+    with 'invalid command name "tcl_findLibrary"' (a Tk quirk, not the flasher's)."""
+    for _ in range(5):
+        try:
+            return tk.Tk()
+        except tk.TclError:
+            time.sleep(0.5)
+    return tk.Tk()
 
 
 def spin(app, cond, timeout=120):
