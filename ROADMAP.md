@@ -8,13 +8,18 @@ welcome in the issues.
 - [ ] **Team list.** Pin your group's callsigns and see each one at a glance:
       last heard, battery (if they send telemetry), distance and direction
       from you. For nets, searches and keeping track of who's checked in.
+      Each person can also have their MDC-1200 unit ID (see below).
+- [ ] **Who's talking.** The radio decodes the MDC-1200 PTT ID bursts it
+      hears and tells the app the unit ID. The app shows a "talking" banner
+      with the team member's name and makes their marker pulse on the map,
+      with a log of who keyed up when. Made for a TOC watching the map.
 - [ ] **Digipeater paths and "who you hear".** Lines on the map from each
       station to the digipeater that relayed it, and a small view of which
       digipeaters you hear and how often. Handy for testing an antenna or
       picking a spot to set up.
-- [ ] **Topo maps.** Raster maps (USGS topo, hillshade) alongside the street
-      map, for contour lines in the backcountry. Still offline, from a file
-      you make once.
+- [x] **Topo maps.** Terrain (hill shading, contours, elevation), USGS topo
+      or satellite alongside the street map, all offline from files you make
+      once. [H9 OPS Desktop](tools/h9flash/) makes them with no command line.
 - [ ] **Weather warnings.** Recognise National Weather Service warning
       bulletins sent over APRS and alert on them, like emergency packets.
 
@@ -65,7 +70,16 @@ internet permission for that, and having none is one of its promises.
 
 ## Firmware
 
-- [ ] **One offline page that makes and flashes P2.4** from Chrome or Edge
-      over USB, instead of the patcher plus a command-line flasher.
+- [x] **H9 OPS Desktop** for Linux and Windows: flashes the firmware (backup,
+      write, read back and compare) and makes offline maps.
+- [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
+      transmissions, set from the radio or CHIRP.
+- [ ] **Firmware version in the app.** The radio already answers a version
+      request (P2.4); the app will show it on the radio card and warn when the
+      firmware is older than the app expects.
+- [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
+      PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
+- [ ] **A browser page that flashes P2.4** from Chrome or Edge over USB, for
+      computers H9 OPS Desktop doesn't run on (Mac, Chromebook).
 - [ ] **P2.4 for newer TIDRADIO firmware** when TIDRADIO releases one, so
       nobody is stuck needing V1.0.38.
