@@ -17,7 +17,7 @@ as a message to one station, when you tap 📍 or on a timer you set.
 > **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.4 (P2.2, P2.1 and P2 work too).**
 > TIDRADIO's stock firmware has no Bluetooth KISS service, so with it the app
 > finds the radio but can't connect ("This radio has no KISS service").
-> See [Radio firmware](#radio-firmware-p24) below.
+> See [Step-by-step setup](#step-by-step-setup) below.
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stations.png" width="24%" alt="Stations list with the radio card and the two rows of tabs and tools">
@@ -30,6 +30,91 @@ as a message to one station, when you tap 📍 or on a timer you set.
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/6_getmap.png" width="24%" alt="Get a map for your area: the command for a box around you">
 </p>
 <p align="center"><sub>Made-up stations and places. The map shows the plain grid used before a map file is added.</sub></p>
+
+## Step-by-step setup
+
+### 1. Download everything first
+
+| What | Download | For |
+|---|---|---|
+| **H9 OPS firmware P2.4** | [`TD-H9-V1.0.38.P2.4.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.4.fw) | the radio |
+| **Official TD-H9 firmware V1.0.38** | [`TD-H9-V1.0.38.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.fw) | going back to stock, if you ever want to |
+| **H9 OPS Firmware Flasher** | Windows: [`H9-OPS-Firmware-Flasher.exe`](https://github.com/Deadly447/H9-OPS/releases/download/flasher-v0.4.3/H9-OPS-Firmware-Flasher.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio |
+| **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
+| **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
+| **H9 OPS app** | `H9-OPS-x.y.z.apk` from the [latest release](https://github.com/Deadly447/H9-OPS/releases/latest) | the Android phone |
+
+You also need a **USB-C data cable** (one that carries data, not just charge). On Windows, CHIRP
+works most reliably with a **K1 programming cable** instead of the radio's USB-C port.
+Newer flasher versions show up on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) as **Firmware Flasher**.
+
+### 2. Install the flasher
+
+**Windows:** nothing to install. Run `H9-OPS-Firmware-Flasher.exe` and allow it to make changes
+(it needs administrator to reach the radio). If Windows says *"Windows protected your PC"*,
+click **More info → Run anyway** (the file isn't code-signed; its SHA-256 is on its release).
+
+**Linux:** unzip the repository, open a terminal in its folder and run:
+
+```bash
+bash tools/h9flash/install.sh
+```
+
+It asks for your password (sudo) while it installs the USB rule; after that the flasher runs
+without it. Then open **H9 OPS Firmware Flasher** from the app menu.
+
+### 3. Flash the radio
+
+1. Charge the radio. Turn it **off** and plug the USB-C data cable straight into the computer
+   (not through a hub).
+2. Hold **PTT + 3** while turning the radio on: it starts in update mode, and the flasher
+   finds it within a few seconds (**BR23 IN UPDATE MODE**). If Windows offers to
+   format the radio's disk, click **Cancel**.
+3. The flasher loads your newest `.fw` download by itself. Check it shows
+   `TD-H9-V1.0.38.P2.4.fw` with a green **checks OK** (or click it in **Recent downloads**, or
+   **OPEN…**).
+4. Click **UPDATE** and confirm. It backs up the whole radio to `h9-backups` in your home folder,
+   writes the firmware (channels and settings are never touched), reads it all back, compares,
+   and restarts the radio. Don't unplug it until the log says **update: done**.
+5. On the radio, **Menu → Radio Info** should show `V1.0.38.P2.4`.
+
+If anything goes wrong, just put the radio in update mode again and click UPDATE again: update
+mode is built into the radio's chip, so it can always be retried. More in
+[firmware/README.md](firmware/README.md#flashing).
+
+### 4. Install CHIRP and the H9 OPS driver
+
+**Windows:**
+
+1. Install CHIRP-next.
+2. Put `tdh8.py` somewhere you'll find it again, e.g. `C:\chirp-h9\tdh8.py`.
+3. In CHIRP: **Help → Developer Mode**, restart CHIRP, then **File → Load Module** and choose
+   `tdh8.py`. Do this each time you start CHIRP, before downloading from the radio.
+
+**Linux:** in the repository folder, with the CHIRP wheel you downloaded:
+
+```bash
+bash chirp/install.sh ~/Downloads/chirp-…-py3-none-any.whl
+```
+
+It installs CHIRP with the driver and adds **CHIRP (TD-H9)** to the app menu. If it says it
+added you to `dialout`, log out and back in once.
+
+**Then:** radio on normally (not in update mode), connected by USB-C (or K1), and in CHIRP
+**Radio → Download from radio**: the radio's port (`/dev/ttyACM0` on Linux, the COM port on
+Windows), vendor **TIDRADIO**, model **TD-H9**. **Save the image** before you change anything.
+The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, MDC) are under
+**Settings → P2 Firmware**. More in [chirp/README.md](chirp/README.md).
+
+### 5. Install the app on Android
+
+1. Copy `H9-OPS-x.y.z.apk` to the phone (or download it there), open it, and allow the install
+   when Android asks (it may ask you to allow installs from your browser or file manager first).
+   For automatic updates, use [Obtainium](docs/OBTAINIUM.md) instead.
+2. Open **H9 OPS** and allow what it asks for (Bluetooth, to find the radio).
+3. Carry on with [Getting started](#getting-started): **⋮ → Choose radio**, pick the entry ending
+   in **(BLE)**, and **Connect**. Don't pair the radio in Android's Bluetooth settings.
+
 
 ## Why it works this way
 
@@ -88,6 +173,7 @@ release.
 
 ## Contents
 
+- [Step-by-step setup](#step-by-step-setup)
 - [Why it works this way](#why-it-works-this-way)
 - [Who it's for](#who-its-for)
 - [Radio firmware (P2.4)](#radio-firmware-p24)
@@ -125,10 +211,12 @@ tail and receive filter options, lets [CHIRP](chirp/) read and set them
 and an MDC-1200 PTT ID on voice transmissions: see
 [firmware/README.md](firmware/README.md).
 
-**Getting it:** make P2.4 from TIDRADIO's official V1.0.38 file yourself,
-offline, with [`firmware/p24-patcher.html`](firmware/p24-patcher.html) (in a
-browser) or [`firmware/patch_p24.py`](firmware/patch_p24.py); both check the
-file before and after. Flash it with the
+**Getting it:** download the ready-made
+[`TD-H9-V1.0.38.P2.4.fw`](TD-H9-V1.0.38.P2.4.fw) from this repository, or make it from the
+official V1.0.38 file (also here, [`TD-H9-V1.0.38.fw`](TD-H9-V1.0.38.fw)) yourself, offline, with
+[`firmware/p24-patcher.html`](firmware/p24-patcher.html) (in a browser) or
+[`firmware/patch_p24.py`](firmware/patch_p24.py); both check the file before and after. Flash
+it with the
 [H9 OPS Firmware Flasher](tools/h9flash/) on Linux or Windows (backs up the radio first and
 verifies what it wrote) or TIDRADIO's own updater. Earlier builds in the files
 (`TD-H9-V1.0.38.P2.2.fw`, `TD-H9-V1.0.38.P2.1.fw`, `TD-H9-V1.0.38.P2.fw`) still work with the app. If

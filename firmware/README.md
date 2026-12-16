@@ -30,12 +30,17 @@ added the two CHIRP rows to P2. H9 OPS works the same with P2, P2.1, P2.2 and P2
 
 ## Getting P2.4
 
-This repository doesn't contain any TIDRADIO firmware. You make P2.4 yourself
-from TIDRADIO's official file, offline, in a minute:
+**Easiest:** download the ready-made [`TD-H9-V1.0.38.P2.4.fw`](../TD-H9-V1.0.38.P2.4.fw)
+from this repository (SHA-256
+`3c9509842295995e8b15d16b0ad7d3f115aec771b9ba0737767b37d1e998b669`) and flash it (below).
+TIDRADIO's official V1.0.38 file is here too, [`TD-H9-V1.0.38.fw`](../TD-H9-V1.0.38.fw), for
+going back to stock.
 
-1. **Get the official firmware.** Download the TD-H9 USB-C firmware update
-   from TIDRADIO's firmware page (<https://tidradio.com/pages/tidradio-firmware>)
-   and unzip it. You need `TD-H9-V1.0.38.fw`
+**Or make P2.4 yourself** from the official file, offline, in a minute:
+
+1. **Get the official firmware:** [`TD-H9-V1.0.38.fw`](../TD-H9-V1.0.38.fw) from this
+   repository, or the TD-H9 USB-C firmware update from TIDRADIO's firmware page
+   (<https://tidradio.com/pages/tidradio-firmware>), unzipped
    (SHA-256 `c4d0beb5281f3a06d7a56083e1744b925f78ff9917c8364e006418ff0bbd0cd6`).
 2. **Make P2.4.** Either:
    - **In a browser:** download [`p24-patcher.html`](p24-patcher.html)
