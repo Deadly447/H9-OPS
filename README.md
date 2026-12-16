@@ -14,10 +14,10 @@ beacons (position beaconing stays on the radio): it sends your position only
 as a message to one station, when you tap 📍 or on a timer you set.
 
 > [!IMPORTANT]
-> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.2 (P2.1 and P2 work too).**
+> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.4 (P2.2, P2.1 and P2 work too).**
 > TIDRADIO's stock firmware has no Bluetooth KISS service, so with it the app
 > finds the radio but can't connect ("This radio has no KISS service").
-> See [Radio firmware](#radio-firmware-p22) below.
+> See [Radio firmware](#radio-firmware-p24) below.
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stations.png" width="24%" alt="Stations list with the radio card and the two rows of tabs and tools">
@@ -90,7 +90,7 @@ release.
 
 - [Why it works this way](#why-it-works-this-way)
 - [Who it's for](#who-its-for)
-- [Radio firmware (P2.2)](#radio-firmware-p22)
+- [Radio firmware (P2.4)](#radio-firmware-p24)
 - [Install](#install)
 - [Getting started](#getting-started)
 - [Messaging](#messaging)
@@ -104,11 +104,11 @@ release.
 - [License](#license)
 - [Roadmap](ROADMAP.md)
 
-## Radio firmware (P2.2)
+## Radio firmware (P2.4)
 
 The app talks to the radio through services that only exist in the custom
-firmware. **P2.2** is the firmware this version of the app is built for (P2.1
-and P2, the versions before it, work the same with the app). It is
+firmware. **P2.4** is the firmware this version of the app is built for (P2.2,
+P2.1 and P2, the versions before it, work the same with the app). It is
 based on TD-H9 firmware V1.0.38 and adds:
 
 | Feature | What it does for the app |
@@ -121,14 +121,15 @@ based on TD-H9 firmware V1.0.38 and adds:
 
 It also adds scan speed, APRS mute on channel B, battery percent, and squelch
 tail and receive filter options, lets [CHIRP](chirp/) read and set them
-(since P2.1), and saves them only when they change (P2.2): see
+(since P2.1), and saves them only when they change (P2.2). P2.4 adds a PTT beep
+and an MDC-1200 PTT ID on voice transmissions: see
 [firmware/README.md](firmware/README.md).
 
-**Getting it:** make P2.2 from TIDRADIO's official V1.0.38 file yourself,
-offline, with [`firmware/p22-patcher.html`](firmware/p22-patcher.html) (in a
-browser) or [`firmware/patch_p22.py`](firmware/patch_p22.py); both check the
+**Getting it:** make P2.4 from TIDRADIO's official V1.0.38 file yourself,
+offline, with [`firmware/p24-patcher.html`](firmware/p24-patcher.html) (in a
+browser) or [`firmware/patch_p24.py`](firmware/patch_p24.py); both check the
 file before and after. Flash it with TIDRADIO's own updater. Earlier builds in the files
-(`TD-H9-V1.0.38.P2.1.fw`, `TD-H9-V1.0.38.P2.fw`) still work with the app. If
+(`TD-H9-V1.0.38.P2.2.fw`, `TD-H9-V1.0.38.P2.1.fw`, `TD-H9-V1.0.38.P2.fw`) still work with the app. If
 none of that works for you,
 [ask for the firmware](https://github.com/Deadly447/H9-OPS/issues/new?template=firmware-request.yml)
 and I'll send it directly. Steps and flashing:
@@ -147,7 +148,7 @@ the APK from [Releases](https://github.com/Deadly447/H9-OPS/releases).
 Requirements:
 
 - Android 8.0 or later, with Bluetooth LE.
-- A TD-H9 running H9 OPS firmware P2.2 (or P2.1, P2).
+- A TD-H9 running H9 OPS firmware P2.4 (or P2.2, P2.1, P2).
 - An amateur radio licence to transmit (listening needs none).
 
 Download `H9-OPS-x.y.z.apk` from the

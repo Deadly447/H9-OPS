@@ -1,7 +1,7 @@
 # Test Module for TD-H3, TD-H3 Plus, TD-H8 Gen2, 3 & 4,
 # TD-H9 and Radtel RT-730 Support.
-# Ver beta 120926.1 + h9ops.1 (receive-only channels, block retries,
-#   USB-C prompts, P2.1 firmware settings, out-of-range settings; see H9 OPS chirp/README.md)
+# Ver beta 120926.1 + h9ops.2 (receive-only channels, block retries,
+#   USB-C prompts, P2.1+ firmware settings, P2.4 PTT Beep and MDC, out-of-range settings; see H9 OPS chirp/README.md)
 # Copyright 2026 Fred Trimble <chirpdriver@gmail.com>
 # CHIRP driver for the TIDRADIO TD-H8 Gen 2, 3 & 4, TD-H3 & Plus
 # and TD-H9  and Radtel RT-730 handheld radios
@@ -2790,6 +2790,10 @@ class TDH9(TDH3_Plus):
     _p2_speed_list = ['Slow', 'Normal', 'Fast']
     _p2_sqtail_list = ['Stock', 'Short', 'Shorter', 'Shortest', 'Instant']
     _p2_rxfilter_list = ['Stock', 'Wide', 'Wide+']
+    _p2_txbeep_list = ['Off', 'Local', 'TX', 'Both']   # P2.3
+    _p2_txbeep24_list = ['Off', 'On']                  # P2.4 PTT Beep (MDC is separate)
+    _p2_mdc_send_list = ['Off', 'Start', 'End', 'Both']
+    _p2_mdc_lead_list = ['200 ms', '300 ms', '500 ms', '800 ms']
 
     _tx_power = [chirp_common.PowerLevel('Low',  watts=1.00),
                  chirp_common.PowerLevel('Mid',  watts=5.00),
@@ -3098,12 +3102,17 @@ class TDH9(TDH3_Plus):
     #seekto 0x%04x;
     struct {
       char head[3];   // 'P' '2' layout 1
-      u8 reserved;
+      u8 features;    // 1 = byte 8 is TX Beep (P2.3), 2 = bytes 9-12 MDC (P2.4)
       u8 speed;       // rw_freq 0x80000: 0 Slow, 1 Normal, 2 Fast (else Slow)
       u8 mute;        // rw_freq 0x80001: 0 Off, else On
       u8 sqtail;      // rw_freq 0x80010: 0..4 (else Stock)
       u8 rxfilter;    // rw_freq 0x80011: 0..2 (else Stock)
-      u8 unused[24];
+      u8 txbeep;      // rw_freq 0x80012: P2.4 PTT Beep 0 Off, 1 On (P2.3 also 2 TX,
+                      // 3 Both); 0xFF never set = Off
+      u8 mdc_send;    // 0x80013 (P2.4): 0 Off, 1 Start, 2 End, 3 Both
+      u8 mdc_lead;    // 0x80014: 0 200, 1 300, 2 500, 3 800 ms (else 300)
+      u16 mdc_id;     // 0x80015/6: MDC-1200 unit ID (0xFFFF never set = 0001)
+      u8 unused[19];
     } p2;
     """
 
@@ -3153,7 +3162,23 @@ class TDH9(TDH3_Plus):
         mute = 1 if int(p.mute) else 0
         sq = int(p.sqtail) if int(p.sqtail) <= 4 else 0
         rf = int(p.rxfilter) if int(p.rxfilter) <= 2 else 0
-        return self.P2_HEAD + bytes([0, speed, mute, sq, rf]) + b'\xff' * 24
+        # P2.3 TX Beep (never set = Off); 0xFF (left alone) for earlier firmware
+        feat = int(p.features)
+        if feat & 2:
+            tb = 1 if int(p.txbeep) in (1, 3) else 0
+        elif feat & 1:
+            tb = int(p.txbeep) if int(p.txbeep) <= 3 else 0
+        else:
+            tb = 0xFF
+        if feat & 2:
+            send = int(p.mdc_send) if int(p.mdc_send) <= 3 else 0
+            lead = int(p.mdc_lead) if int(p.mdc_lead) <= 3 else 1
+            uid = int(p.mdc_id) if int(p.mdc_id) != 0xFFFF else 0x0001
+            mdc = bytes([send, lead, uid >> 8, uid & 0xFF])
+        else:
+            mdc = b'\xff' * 4
+        return self.P2_HEAD + bytes([feat & 3, speed, mute, sq, rf, tb]) + \
+            mdc + b'\xff' * 19
 
     def _upload_extra(self):
         if not self.has_p2():
@@ -3196,6 +3221,53 @@ class TDH9(TDH3_Plus):
         mset.set_doc('P2 firmware: receive filter width on weak signals '
                      '(Menu > Analog Set > RX Filter)')
         p2_settings.append(mset)
+        if int(p2.features) & 2:
+            rs = _SafeList(self._p2_txbeep24_list,
+                           current_index=1 if int(p2.txbeep) in (1, 3)
+                           else 0)
+            mset = MemSetting('p2.txbeep', 'PTT Beep', rs)
+            mset.set_doc('P2.4 firmware: a beep in your own speaker when '
+                         'PTT is pressed, before the radio keys up; not '
+                         'sent on air (Menu > Analog Set > PTT Beep)')
+            p2_settings.append(mset)
+            rs = _SafeList(self._p2_mdc_send_list,
+                           current_index=int(p2.mdc_send)
+                           if int(p2.mdc_send) <= 3 else 0)
+            mset = MemSetting('p2.mdc_send', 'MDC Send', rs)
+            mset.set_doc('P2.4 firmware: send an MDC-1200 PTT ID at the start '
+                         'of each transmission, at the end, or both '
+                         '(Menu > Analog Set > MDC > Send)')
+            p2_settings.append(mset)
+            rs = _SafeList(self._p2_mdc_lead_list,
+                           current_index=int(p2.mdc_lead)
+                           if int(p2.mdc_lead) <= 3 else 1)
+            mset = MemSetting('p2.mdc_lead', 'MDC Lead', rs)
+            mset.set_doc('P2.4 firmware: carrier before the start burst, so '
+                         'the other radio or repeater is listening '
+                         '(Menu > Analog Set > MDC > Lead)')
+            p2_settings.append(mset)
+            uid = int(p2.mdc_id) if int(p2.mdc_id) != 0xFFFF else 0x0001
+            rs = RadioSettingValueString(4, 4, '%04X' % uid, False,
+                                         '0123456789ABCDEF')
+            rset = RadioSetting('p2_mdc_id', 'MDC ID', rs)
+            rset.set_doc('P2.4 firmware: MDC-1200 unit ID, 4 hex digits '
+                         '(the radio menu takes 0000-9999)')
+
+            def _apply_id(setting, obj=p2):
+                obj.mdc_id = int(str(setting.value).strip() or '0001', 16)
+            rset.set_apply_callback(_apply_id)
+            p2_settings.append(rset)
+        elif int(p2.features) & 1:
+            rs = _SafeList(self._p2_txbeep_list,
+                           current_index=int(p2.txbeep)
+                           if int(p2.txbeep) <= 3 else 0)
+            mset = MemSetting('p2.txbeep', 'TX Beep', rs)
+            mset.set_doc('P2.3 firmware, when PTT is pressed. Local: a beep '
+                         'in your speaker before the radio keys up. TX: an '
+                         'MDC-1200 ID burst on air at the start of each '
+                         'transmission. Both: the local beep and the MDC-1200 '
+                         'burst (Menu > Analog Set > TX Beep)')
+            p2_settings.append(mset)
 
     def get_settings(self):
         settings = super().get_settings()

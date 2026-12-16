@@ -30,7 +30,7 @@ welcome in the issues.
 
 ## Firmware
 
-- [ ] **One offline page that makes and flashes P2.2** from Chrome or Edge
+- [ ] **One offline page that makes and flashes P2.4** from Chrome or Edge
       over USB, instead of the patcher plus a command-line flasher.
-- [ ] **P2.2 for newer TIDRADIO firmware** when TIDRADIO releases one, so
+- [ ] **P2.4 for newer TIDRADIO firmware** when TIDRADIO releases one, so
       nobody is stuck needing V1.0.38.

@@ -2,7 +2,8 @@
 
 Program a TD-H9 running H9 OPS firmware P2.1 or later with [CHIRP](https://chirpmyradio.com)
 over the radio's own USB-C port or a K1 cable: channels, settings, and P2.1's own
-settings under **Settings → P2 Firmware** (Scan Speed, APRS Mute, SQ Tail, RX Filter).
+settings under **Settings → P2 Firmware** (Scan Speed, APRS Mute, SQ Tail, RX Filter; on P2.4
+also PTT Beep, MDC Send, MDC Lead and MDC ID).
 
 `tdh8.py` is Fred Trimble's TD-H9 test driver from
 [CHIRP issue #12216](https://chirpmyradio.com/issues/12216) (beta 120926.1, GPL), with
@@ -51,6 +52,10 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
   **Settings → P2 Firmware**, are kept in the `.img` after the main image (older images
   still load), and are written back on upload. A radio without P2.1 shows no such group
   and nothing extra is written to it.
+- **P2.4 settings** (h9ops.2). When the firmware's header says so (byte 3, bit 1), the group
+  also shows **PTT Beep** (Off / On), **MDC Send** (Off / Start / End / Both), **MDC Lead**
+  (200–800 ms) and **MDC ID** (4 digits; CHIRP takes hex, the radio menu 0000–9999). They are
+  written back only when they change. Older firmware gets none of these bytes.
 - **Receive-only channels.** The TD-H9 stores "no transmit" as TX bytes `65 66 66 66`.
   The beta read that as "split 666.66665 MHz"; it now reads as Duplex **off**, and
   setting off writes the radio's own bytes back.

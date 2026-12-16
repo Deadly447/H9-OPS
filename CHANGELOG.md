@@ -1,5 +1,26 @@
 # Changelog
 
+## Firmware P2.4
+
+- **PTT Beep** (**Analog Set → PTT Beep**): a short beep in your own speaker
+  when you press PTT, before the radio keys up. Not sent on the air.
+- **MDC-1200 PTT ID** (**Analog Set → MDC**): a Motorola-style ID burst with
+  your unit ID at the start of each transmission, the end, or both. Unit ID
+  0000–9999 and a 200–800 ms lead are set in the same menu. Only voice
+  transmissions you key with PTT get a burst; APRS packets from the radio or
+  the app never do.
+- **Bluetooth KISS input:** bytes before a frame are dropped (so they can't use
+  up a PIN unlock), and several frames in one write all go through.
+- **Version request:** the radio tells apps its firmware version, for coming
+  app versions.
+- The user manual QR codes are gone from **Radio Info**, to make room.
+- Radio Info shows `V1.0.38.P2.4`. Make it with
+  [`firmware/p24-patcher.html`](firmware/p24-patcher.html) or
+  [`firmware/patch_p24.py`](firmware/patch_p24.py). The app works the same
+  with P2, P2.1, P2.2 and P2.4.
+- **CHIRP driver** (h9ops.2): PTT Beep, MDC Send, MDC Lead and MDC ID under
+  **Settings → P2 Firmware** on P2.4.
+
 ## Firmware P2.2
 
 - **Settings saved only when they change:** confirming Scan Speed, APRS Mute,
@@ -7,10 +28,8 @@
   radio's settings memory (which also holds the radio PIN).
 - Internal tidying: the APRS mute check on channel B now lives in one place.
   It works as before.
-- Radio Info shows `V1.0.38.P2.2`. Make it with
-  [`firmware/p22-patcher.html`](firmware/p22-patcher.html) or
-  [`firmware/patch_p22.py`](firmware/patch_p22.py). The app and the CHIRP
-  driver work the same with P2, P2.1 and P2.2.
+- Radio Info shows `V1.0.38.P2.2`. The app and the CHIRP driver work the
+  same with P2, P2.1 and P2.2.
 
 ## Firmware P2.1
 

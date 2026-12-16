@@ -240,7 +240,7 @@ def test_a_dead_radio_still_fails_cleanly():
 
 # ---- against a real image, if given ----------------------------------------
 
-REAL = os.environ.get("H9_IMG")
+REAL = os.environ.get("H9_IMG")  # an image read from your own radio (optional)
 
 
 @pytest.mark.skipif(not REAL, reason="no real TD-H9 image")
@@ -276,8 +276,10 @@ class FakeP21(FakeH9):
     """A TD-H9 on P2.1: clone block 0x3F00 is P2's settings, as h9mod.s does it.
     rw_freq bytes live in self.rw (0x80000.. speed, mute, 0x80004 PIN, 0x80010..)."""
 
-    def __init__(self, image, rw=None, **kw):
+    def __init__(self, image, rw=None, p23=False, p24=False, **kw):
         super().__init__(image, **kw)
+        self.p23 = p23 or p24                                # P2.3: TX Beep at window byte 8
+        self.p24 = p24                                       # P2.4: MDC at bytes 9-12
         self.rw = dict(rw or {0x80000: 0xFF, 0x80001: 0xFF, 0x80010: 0xFF, 0x80011: 0xFF})
         self.rw.setdefault(0x80004, 4)                       # a PIN: never to be sent
         self.flash_writes = []
@@ -285,9 +287,13 @@ class FakeP21(FakeH9):
 
     def _window_byte(self, k):
         if k < 4:
-            return b"P2\x01\x00"[k]
+            return (b"P2\x01\x03" if self.p24 else b"P2\x01\x01" if self.p23 else b"P2\x01\x00")[k]
         if k < 8:
             return self.rw.get((0x7FFFC if k < 6 else 0x8000A) + k, 0xFF)
+        if k == 8 and self.p23:
+            return self.rw.get(0x80012, 0xFF)                # raw: 0xFF never set
+        if 9 <= k <= 12 and self.p24:
+            return self.rw.get(0x8000A + k, 0xFF)
         return 0xFF
 
     def _process(self):
@@ -308,6 +314,16 @@ class FakeP21(FakeH9):
                         self.rw[base], self.rw[base + 1] = d[i], d[i + 1]
                         self.flash_writes.append(base)
                         self.ram_marks_cleared.add(mark)
+                if self.p23 and d[8] <= 3 and self.rw.get(0x80012) != d[8]:
+                    self.rw[0x80012] = d[8]
+                    self.flash_writes.append(0x80012)
+                    self.ram_marks_cleared.add(0x2BEC0)
+                if self.p24 and d[9] <= 3 and d[10] <= 3 and \
+                        [self.rw.get(0x80013 + i) for i in range(4)] != list(d[9:13]):
+                    for i in range(4):
+                        self.rw[0x80013 + i] = d[9 + i]
+                    self.flash_writes.append(0x80013)
+                    self.ram_marks_cleared.add(0x2BEC0)
             self.out += b"\x06"
         else:
             return super()._process()
@@ -374,6 +390,76 @@ def test_never_set_pair_is_made_valid_so_a_change_sticks():
     r.sync_out()
     assert (pipe.rw[0x80000], pipe.rw[0x80001]) == (0, 0)      # Slow (as before), mute Off
     assert (pipe.rw[0x80010], pipe.rw[0x80011]) == (0, 0)      # Stock, Stock (same behaviour)
+
+
+def test_p23_tx_beep_shows_and_changes():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0},
+                   p23=True)                                   # 0x80012 never set
+    r = _download(pipe)
+    settings = r.get_settings()
+    group = [g for g in settings if g.get_name() == "p2"][0]
+    assert str(group["p2_txbeep"].value) == "Off"
+    group["p2_txbeep"].value = "Both"
+    r.set_settings(settings)
+    r.sync_out()
+    assert pipe.rw[0x80012] == 3 and pipe.flash_writes == [0x80012]
+    assert (pipe.rw[0x80010], pipe.rw[0x80011]) == (0, 0)
+
+
+def test_p23_unchanged_tx_beep_is_not_written():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0,
+                                          0x80012: 2}, p23=True)
+    r = _download(pipe)
+    settings = r.get_settings()
+    group = [g for g in settings if g.get_name() == "p2"][0]
+    assert str(group["p2_txbeep"].value) == "TX"
+    r.set_settings(settings)
+    r.sync_out()
+    assert pipe.flash_writes == []
+
+
+def test_firmware_before_p23_has_no_tx_beep_and_gets_ff():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0})
+    r = _download(pipe)
+    group = [g for g in r.get_settings() if g.get_name() == "p2"][0]
+    assert "p2_txbeep" not in [s.get_name() for s in group]
+    assert r._p2_block()[8] == 0xFF
+
+
+def test_p24_mdc_settings_show_with_defaults():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0},
+                   p24=True)                                   # 0x80012.. never set
+    r = _download(pipe)
+    group = [g for g in r.get_settings() if g.get_name() == "p2"][0]
+    vals = {s.get_name(): str(s.value) for s in group}
+    assert vals["p2_txbeep"] == "Off" and vals["p2_mdc_send"] == "Off"
+    assert vals["p2_mdc_lead"] == "300 ms" and vals["p2_mdc_id"] == "0001"
+
+
+def test_p24_changing_mdc_reaches_the_radio():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0,
+                                          0x80012: 1, 0x80013: 1, 0x80014: 1,
+                                          0x80015: 0x00, 0x80016: 0x01}, p24=True)
+    r = _download(pipe)
+    settings = r.get_settings()
+    group = [g for g in settings if g.get_name() == "p2"][0]
+    assert str(group["p2_txbeep"].value) == "On"   # P2.4 PTT Beep
+    group["p2_mdc_send"].value = "Both"
+    group["p2_mdc_lead"].value = "500 ms"
+    group["p2_mdc_id"].value = "B183"
+    r.set_settings(settings)
+    r.sync_out()
+    assert [pipe.rw[0x80013 + i] for i in range(4)] == [3, 2, 0xB1, 0x83]
+    assert pipe.flash_writes == [0x80013]                      # TX Beep unchanged: not written
+
+
+def test_p23_radio_gets_no_mdc_bytes():
+    pipe = FakeP21(synthetic_image(), rw={0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0},
+                   p23=True)
+    r = _download(pipe)
+    names = [s.get_name() for s in [g for g in r.get_settings() if g.get_name() == "p2"][0]]
+    assert "p2_txbeep" in names and "p2_mdc_send" not in names
+    assert r._p2_block()[9:13] == b"\xff" * 4
 
 
 def test_p2_window_survives_save_and_load(tmp_path):

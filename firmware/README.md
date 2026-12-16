@@ -1,8 +1,8 @@
-# H9 OPS firmware P2.2
+# H9 OPS firmware P2.4
 
-**P2.2** is the TD-H9 firmware H9 OPS is built for: TIDRADIO's official
+**P2.4** is the TD-H9 firmware H9 OPS is built for: TIDRADIO's official
 firmware V1.0.38 with additions. The radio works as before; the stock menus,
-channels and settings stay. The Radio Info screen shows `V1.0.38.P2.2`.
+channels and settings stay. The Radio Info screen shows `V1.0.38.P2.4`.
 
 | Added | What it does |
 |---|---|
@@ -17,52 +17,59 @@ channels and settings stay. The Radio Info screen shows `V1.0.38.P2.2`.
 | SQ Tail and RX Filter | **Analog Set:** a shorter squelch tail (less crunch at the end of a transmission) and wider receive audio, both off (stock) until you change them. |
 | CHIRP settings | Scan Speed, APRS Mute, SQ Tail and RX Filter can be read and set from CHIRP, under **Settings → P2 Firmware**, with the [H9 OPS CHIRP driver](../chirp/). Changes apply at once. The radio PIN is never sent. |
 | CHIRP uploads over USB-C and K1 | APRS, GNSS, SMS and Morse settings written by CHIRP over the USB-C port or a K1 cable now stick. Stock only does that over Bluetooth; over a cable it garbles them. |
-| Settings saved only when changed *(new in P2.2)* | Confirming Scan Speed, APRS Mute, SQ Tail or RX Filter with the value already set no longer rewrites the radio's settings memory, which also holds the radio PIN. |
+| Settings saved only when changed | Confirming Scan Speed, APRS Mute, SQ Tail or RX Filter with the value already set no longer rewrites the radio's settings memory, which also holds the radio PIN. |
+| PTT Beep *(new in P2.4)* | **Analog Set → PTT Beep:** a short beep in your own speaker when you press PTT, before the radio keys up. It isn't sent on the air. Off until you turn it on. |
+| MDC-1200 PTT ID *(new in P2.4)* | **Analog Set → MDC:** a Motorola-style MDC-1200 ID burst with your unit ID, on voice transmissions you key with PTT. **Send:** Off (default), Start, End or Both. **ID:** 0000–9999 (default 0001). **Lead:** 200, 300 (default), 500 or 800 ms of carrier before the burst, so the other radio's squelch is open when it starts. APRS packets, from the radio or the app, never get a burst. |
+| Cleaner Bluetooth KISS input *(new in P2.4)* | Bytes before a frame are dropped, so they can't use up a PIN unlock, and several frames in one write all go through. |
+| Firmware version for apps *(new in P2.4)* | The radio answers a version request over Bluetooth, for coming versions of the app. |
 
-P2.2 is P2.2 with settings saved only when they change, and some internal tidying (the APRS mute check now lives in one place; it works as before). P2.2 added the two CHIRP rows to P2. H9 OPS works the same with P2, P2.2 and P2.2.
+P2.4 adds PTT Beep, MDC-1200 and the KISS input changes to P2.2, and the CHIRP driver can set
+the new options. To make room, the user manual QR codes are gone from **Radio Info**. P2.2
+saves settings only when they change (and moved the APRS mute check on B into one place); P2.1
+added the two CHIRP rows to P2. H9 OPS works the same with P2, P2.1, P2.2 and P2.4.
 
-## Getting P2.2
+## Getting P2.4
 
-This repository doesn't contain any TIDRADIO firmware. You make P2.2 yourself
+This repository doesn't contain any TIDRADIO firmware. You make P2.4 yourself
 from TIDRADIO's official file, offline, in a minute:
 
 1. **Get the official firmware.** Download the TD-H9 USB-C firmware update
    from TIDRADIO's firmware page (<https://tidradio.com/pages/tidradio-firmware>)
    and unzip it. You need `TD-H9-V1.0.38.fw`
    (SHA-256 `c4d0beb5281f3a06d7a56083e1744b925f78ff9917c8364e006418ff0bbd0cd6`).
-2. **Make P2.2.** Either:
-   - **In a browser:** download [`p22-patcher.html`](p22-patcher.html)
+2. **Make P2.4.** Either:
+   - **In a browser:** download [`p24-patcher.html`](p24-patcher.html)
      (Raw → save), open it, and choose `TD-H9-V1.0.38.fw`. It saves
-     `TD-H9-V1.0.38.P2.2.fw`. Nothing is uploaded; the page works offline.
-   - **With Python 3:** put [`patch_p22.py`](patch_p22.py) and
-     [`p22-patch.json`](p22-patch.json) in one folder and run
-     `python3 patch_p22.py TD-H9-V1.0.38.fw`.
+     `TD-H9-V1.0.38.P2.4.fw`. Nothing is uploaded; the page works offline.
+   - **With Python 3:** put [`patch_p24.py`](patch_p24.py) and
+     [`p24-patch.json`](p24-patch.json) in one folder and run
+     `python3 patch_p24.py TD-H9-V1.0.38.fw`.
 
    Both check the official file before changing anything and check the result
-   afterwards (P2.2's SHA-256 is
-   `751e8a279777e1fa3c64535697c63b9b01d68b6016465b8fb7dcff9a84a225b2`). A
+   afterwards (P2.4's SHA-256 is
+   `3c9509842295995e8b15d16b0ad7d3f115aec771b9ba0737767b37d1e998b669`). A
    different or damaged file is refused and nothing is written.
 3. **Flash it** (below).
 
 **TIDRADIO's page only offers a newer version, or the patcher won't take your
-file?** P2.2 is made for V1.0.38 only.
+file?** P2.4 is made for V1.0.38 only.
 [Ask for the firmware](https://github.com/Deadly447/H9-OPS/issues/new?template=firmware-request.yml)
 and I'll get it to you directly.
 
 ## Flashing
 
 Flashing any firmware is at your own risk. Keep `TD-H9-V1.0.38.fw`: flashing
-it again returns the radio to stock (your extra P2.2 settings are simply
+it again returns the radio to stock (your extra P2.4 settings are simply
 ignored by stock).
 
-Flash P2.2 the same way as an official update, with TIDRADIO's own updater
+Flash P2.4 the same way as an official update, with TIDRADIO's own updater
 from the same download (Windows):
 
 1. Turn the radio off and connect it to the computer with a data USB-C cable.
 2. Hold **PTT + 3** while turning the radio on: it starts in update mode.
-3. Run TIDRADIO's updater, choose `TD-H9-V1.0.38.P2.2.fw` instead of the
+3. Run TIDRADIO's updater, choose `TD-H9-V1.0.38.P2.4.fw` instead of the
    official file, and start the update.
-4. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.2`, then
+4. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.4`, then
    connect H9 OPS.
 
 Update mode is built into the radio's chip, so a failed or interrupted update
