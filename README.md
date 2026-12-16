@@ -147,6 +147,16 @@ comes back to four things.
   anything anywhere, and nobody has to take my word for that: Android shows
   it on the install screen. No analytics, no ads, no sign-in, no cloud. Your
   data stays on your phone and isn't included in cloud backups.
+
+  Privacy matters on the air too. Normal APRS beacons are picked up by iGates
+  and posted on APRS-IS, where anyone can look them up on public map sites
+  and follow where someone is and where they've been. If a family member is
+  out hiking or walking around town, that's their location on the open
+  internet for anyone to see. H9 OPS limits that: it never beacons, it sends
+  a position only as a message to the one station you choose, when you
+  choose, and it marks those messages so iGates don't put them on the
+  internet. (Anyone listening on the frequency nearby can still hear them,
+  as with any radio.)
 - **Safety.** You decide when your position leaves the phone: a tap, or a
   timer you set that always has an end time. Positions can be rounded, the
   app never beacons on its own, and messages ask iGates not to put them on
