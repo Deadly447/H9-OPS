@@ -1,0 +1,5 @@
+# TD-H9 in update mode (JieLi USB ID 4c4a): let the logged-in user (and the plugdev group) use the
+# SCSI generic device without sudo, and stop the desktop trying to mount it as a disk.
+# Must sort before 73-seat-late.rules, which is where systemd applies the "uaccess" tag.
+SUBSYSTEM=="scsi_generic", SUBSYSTEMS=="usb", ATTRS{idVendor}=="4c4a", MODE="0660", GROUP="plugdev", TAG+="uaccess"
+SUBSYSTEM=="block", SUBSYSTEMS=="usb", ATTRS{idVendor}=="4c4a", ENV{UDISKS_IGNORE}="1"

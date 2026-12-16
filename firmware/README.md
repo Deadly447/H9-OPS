@@ -62,13 +62,28 @@ Flashing any firmware is at your own risk. Keep `TD-H9-V1.0.38.fw`: flashing
 it again returns the radio to stock (your extra P2.4 settings are simply
 ignored by stock).
 
-Flash P2.4 the same way as an official update, with TIDRADIO's own updater
-from the same download (Windows):
+### With the H9 OPS Firmware Flasher (Linux or Windows)
+
+The [H9 OPS Firmware Flasher](../tools/h9flash/) backs up the radio's whole flash first,
+writes only the firmware area (channels and settings are never touched), reads everything back
+and compares, and restarts the radio.
+
+1. **Get it.** Windows: `H9-OPS-Firmware-Flasher.exe` from the newest **Firmware Flasher**
+   release on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) (it asks for
+   administrator; on "Windows protected your PC", click More info → Run anyway). Linux:
+   `bash tools/h9flash/install.sh` from this repository, then open it from the app menu.
+2. Turn the radio off and connect it with a data USB-C cable, straight to the computer.
+3. Hold **PTT + 3** while turning the radio on: it starts in update mode, and the flasher
+   finds it. If Windows offers to format the radio's disk, click Cancel.
+4. Load `TD-H9-V1.0.38.P2.4.fw` (your newest download is loaded for you) and click **UPDATE**.
+5. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.4`, then connect H9 OPS.
+
+### With TIDRADIO's updater (Windows)
 
 1. Turn the radio off and connect it to the computer with a data USB-C cable.
 2. Hold **PTT + 3** while turning the radio on: it starts in update mode.
-3. Run TIDRADIO's updater, choose `TD-H9-V1.0.38.P2.4.fw` instead of the
-   official file, and start the update.
+3. Run TIDRADIO's updater from the official download, choose `TD-H9-V1.0.38.P2.4.fw`
+   instead of the official file, and start the update.
 4. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.4`, then
    connect H9 OPS.
 

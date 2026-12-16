@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=H9 OPS Firmware Flasher
+Comment=Update the TD-H9 radio firmware (H9 OPS)
+Exec=@BIN@
+Icon=h9flash
+Terminal=false
+Categories=Utility;HamRadio;
+StartupWMClass=h9flash

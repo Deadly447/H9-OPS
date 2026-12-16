@@ -1,5 +1,17 @@
 # Changelog
 
+## Firmware Flasher 0.4.3
+
+- **H9 OPS Firmware Flasher** ([`tools/h9flash/`](tools/h9flash/)): updates the TD-H9's
+  main firmware from **Linux or Windows**. It backs up the whole flash first, writes only
+  the firmware area (channels and settings are never touched), reads everything back and
+  compares, and restarts the radio. It refuses a radio whose chip key or flash size isn't a
+  TD-H9's, and a `.fw` file that fails its checks.
+- Finds the radio by itself in update mode, loads your newest `.fw` download, and lists
+  recent ones to pick from.
+- Windows: one `.exe` from the Releases page (asks for administrator). Linux: an installer
+  with an app-menu entry and a udev rule, so no sudo is needed.
+
 ## Firmware P2.4
 
 - **PTT Beep** (**Analog Set → PTT Beep**): a short beep in your own speaker

@@ -128,7 +128,9 @@ and an MDC-1200 PTT ID on voice transmissions: see
 **Getting it:** make P2.4 from TIDRADIO's official V1.0.38 file yourself,
 offline, with [`firmware/p24-patcher.html`](firmware/p24-patcher.html) (in a
 browser) or [`firmware/patch_p24.py`](firmware/patch_p24.py); both check the
-file before and after. Flash it with TIDRADIO's own updater. Earlier builds in the files
+file before and after. Flash it with the
+[H9 OPS Firmware Flasher](tools/h9flash/) on Linux or Windows (backs up the radio first and
+verifies what it wrote) or TIDRADIO's own updater. Earlier builds in the files
 (`TD-H9-V1.0.38.P2.2.fw`, `TD-H9-V1.0.38.P2.1.fw`, `TD-H9-V1.0.38.P2.fw`) still work with the app. If
 none of that works for you,
 [ask for the firmware](https://github.com/Deadly447/H9-OPS/issues/new?template=firmware-request.yml)

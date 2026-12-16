@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="12" fill="#000"/>
+  <rect x="3" y="3" width="58" height="58" rx="10" fill="none" stroke="#262626" stroke-width="2"/>
+  <text x="32" y="30" text-anchor="middle" font-family="DejaVu Sans Mono, monospace" font-weight="bold" font-size="22" fill="#FFB000">H9</text>
+  <path d="M35 36 L25 49 H32 L29 58 L40 44 H33 Z" fill="#FFB000"/>
+</svg>
