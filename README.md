@@ -156,7 +156,7 @@ comes back to four things.
   a position only as a message to the one station you choose, when you
   choose, and it marks those messages so iGates don't put them on the
   internet. (Anyone listening on the frequency nearby can still hear them,
-  as with any radio.)
+  as with any radio. Encryption is possible to fix this.)
 - **Safety.** You decide when your position leaves the phone: a tap, or a
   timer you set that always has an end time. Positions can be rounded, the
   app never beacons on its own, and messages ask iGates not to put them on
