@@ -28,11 +28,25 @@ jobs:
           python-version: '3.12'
 
       - name: Tools
-        run: python -m pip install --disable-pip-version-check pytest==9.2.0 pyinstaller==6.22.3
+        run: |
+          python -m pip install --disable-pip-version-check pytest==9.2.0 pyinstaller==6.22.3 *> tools-log.txt
+          $code = $LASTEXITCODE
+          Get-Content tools-log.txt
+          if ($code -ne 0) { Get-Content tools-log.txt -Tail 5 | ForEach-Object { "::error title=pip::$_" } }
+          exit $code
 
+      # Failures also go out as annotations, readable from the commit's checks.
       - name: Tests
         working-directory: tools/h9flash
-        run: python -m pytest -v -rs
+        run: |
+          python -m pytest -v -rs *> test-log.txt
+          $code = $LASTEXITCODE
+          Get-Content test-log.txt
+          if ($code -ne 0) {
+            Select-String -Path test-log.txt -Pattern '^(FAILED|ERROR) |^E  ' | Select-Object -First 40 |
+              ForEach-Object { "::error title=test::$($_.Line)" }
+          }
+          exit $code
 
       - name: Build the .exe
         working-directory: tools/h9flash
@@ -48,7 +62,7 @@ jobs:
           $p = Start-Process -FilePath dist\H9-OPS-Firmware-Flasher.exe -ArgumentList "--selftest", "`"$out`"" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "the .exe didn't finish its self-test" }
           Get-Content $out
-          if (-not ((Get-Content $out -First 1) -like "ok *")) { throw "self-test failed" }
+          if (-not ((Get-Content $out -First 1) -like "ok *")) { "::error title=self-test::$(Get-Content $out -Raw)"; throw "self-test failed" }
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
         with:
