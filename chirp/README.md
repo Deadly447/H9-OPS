@@ -1,6 +1,6 @@
 # CHIRP driver for the TD-H9 (H9 OPS)
 
-Program a TD-H9 running H9 OPS firmware P2.1 with [CHIRP](https://chirpmyradio.com)
+Program a TD-H9 running H9 OPS firmware P2.1 or later with [CHIRP](https://chirpmyradio.com)
 over the radio's own USB-C port or a K1 cable: channels, settings, and P2.1's own
 settings under **Settings → P2 Firmware** (Scan Speed, APRS Mute, SQ Tail, RX Filter).
 
@@ -46,7 +46,7 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
 
 ## Changes to the beta
 
-- **P2.1 settings.** On P2.1 the download also reads the 32-byte block at address 0x3F00;
+- **P2.1 settings.** On P2.1 and later the download also reads the 32-byte block at address 0x3F00;
   the firmware answers it with its own settings (`P` `2` `01` header). They appear under
   **Settings → P2 Firmware**, are kept in the `.img` after the main image (older images
   still load), and are written back on upload. A radio without P2.1 shows no such group

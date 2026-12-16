@@ -1,5 +1,17 @@
 # Changelog
 
+## Firmware P2.2
+
+- **Settings saved only when they change:** confirming Scan Speed, APRS Mute,
+  SQ Tail or RX Filter with the value already set no longer rewrites the
+  radio's settings memory (which also holds the radio PIN).
+- Internal tidying: the APRS mute check on channel B now lives in one place.
+  It works as before.
+- Radio Info shows `V1.0.38.P2.2`. Make it with
+  [`firmware/p22-patcher.html`](firmware/p22-patcher.html) or
+  [`firmware/patch_p22.py`](firmware/patch_p22.py). The app and the CHIRP
+  driver work the same with P2, P2.1 and P2.2.
+
 ## Firmware P2.1
 
 - **CHIRP settings:** Scan Speed, APRS Mute, SQ Tail and RX Filter can be read
@@ -9,10 +21,7 @@
 - **CHIRP uploads over USB-C and K1:** APRS, GNSS, SMS and Morse settings now
   stick. Stock firmware garbles them over a cable (it writes that part of its
   memory without erasing it first).
-- Radio Info shows `V1.0.38.P2.1`. Make it with
-  [`firmware/p21-patcher.html`](firmware/p21-patcher.html) or
-  [`firmware/patch_p21.py`](firmware/patch_p21.py). The app works the same with
-  P2 and P2.1.
+- Radio Info shows `V1.0.38.P2.1`. The app works the same with P2 and P2.1.
 - **CHIRP driver** ([`chirp/`](chirp/)): Fred Trimble's TD-H9 test driver with
   P2.1 settings, receive-only channels read as Duplex off, a fix for the
   Settings tab failing on settings the radio holds out of range, and retries.
