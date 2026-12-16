@@ -67,16 +67,16 @@ Flashing any firmware is at your own risk. Keep `TD-H9-V1.0.38.fw`: flashing
 it again returns the radio to stock (your extra P2.4 settings are simply
 ignored by stock).
 
-### With the H9 OPS Firmware Flasher (Linux or Windows)
+### With H9 OPS Desktop (Linux or Windows)
 
-The [H9 OPS Firmware Flasher](../tools/h9flash/) backs up the radio's whole flash first,
+The **Firmware** tab of [H9 OPS Desktop](../tools/h9flash/) backs up the radio's whole flash first,
 writes only the firmware area (channels and settings are never touched), reads everything back
 and compares, and restarts the radio.
 
-1. **Get it.** Windows: `H9-OPS-Firmware-Flasher.exe` from the newest **Firmware Flasher**
-   release on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) (it asks for
-   administrator; on "Windows protected your PC", click More info → Run anyway). Linux:
-   `bash tools/h9flash/install.sh` from this repository, then open it from the app menu.
+1. **Get it.** Windows: `H9-OPS-Desktop.exe` from the newest **H9 OPS Desktop** release on the
+   [Releases page](https://github.com/Deadly447/H9-OPS/releases) (on "Windows protected your
+   PC", click More info → Run anyway), then **RESTART AS ADMINISTRATOR** on the Firmware tab.
+   Linux: `bash tools/h9flash/install.sh` from this repository, then open it from the app menu.
 2. Turn the radio off and connect it with a data USB-C cable, straight to the computer.
 3. Hold **PTT + 3** while turning the radio on: it starts in update mode, and the flasher
    finds it. If Windows offers to format the radio's disk, click Cancel.

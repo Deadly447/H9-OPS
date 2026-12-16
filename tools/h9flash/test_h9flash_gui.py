@@ -211,7 +211,7 @@ def test_permission_problem_is_shown_in_the_radio_card(app, monkeypatch):
     app._state["path"] = "/dev/sg2"
     spin(app, lambda: app.dev_path and not app.busy and "probe stopped" in log_text(app))
     assert app.l_radio.cget("text") == "NO PERMISSION"
-    assert ("Run as administrator" if sys.platform == "win32" else "unplug and replug") in log_text(app)
+    assert ("RESTART AS ADMINISTRATOR" if sys.platform == "win32" else "unplug and replug") in log_text(app)
     shot(app, "7-no-permission")
 
 

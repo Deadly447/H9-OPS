@@ -19,14 +19,16 @@ if ! command -v zenity >/dev/null; then
 fi
 
 install -d "$app" ~/.local/bin "$share/applications" "$share/icons/hicolor/scalable/apps"
-install -m 755 "$here/h9flash.py" "$here/h9flash_gui.py" "$app/"
-install -m 644 "$here/h9flash.png" "$app/"
+install -m 755 "$here/h9flash.py" "$here/h9flash_gui.py" "$here/h9maps.py" "$app/"
+install -m 644 "$here/h9maps_gui.py" "$here/pmtiles_tile.py" "$here/h9flash.png" "$app/"
 ln -sf "$app/h9flash.py" ~/.local/bin/h9flash
+ln -sf "$app/h9maps.py" ~/.local/bin/h9maps
 ln -sf "$app/h9flash_gui.py" ~/.local/bin/h9flash-gui
+ln -sf "$app/h9flash_gui.py" ~/.local/bin/h9ops-desktop
 install -m 644 "$here/h9flash.svg" "$share/icons/hicolor/scalable/apps/h9flash.svg"
 sed "s|@BIN@|$HOME/.local/bin/h9flash-gui|" "$here/h9flash.desktop" > "$share/applications/h9flash.desktop"
 command -v update-desktop-database >/dev/null && update-desktop-database "$share/applications" 2>/dev/null || true
-echo "installed h9flash and h9flash-gui in ~/.local/bin, and H9 OPS Firmware Flasher in the app menu"
+echo "installed h9ops-desktop (also h9flash, h9maps) in ~/.local/bin, and H9 OPS Desktop in the app menu"
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "  (add ~/.local/bin to your PATH, or run ~/.local/bin/h9flash)";; esac
 
 sudo rm -f /etc/udev/rules.d/99-h9flash.rules        # 0.1/0.2 put it too late for uaccess
@@ -41,4 +43,4 @@ echo "sg driver loaded (and at every boot)"
 
 ~/.local/bin/h9flash get-loader
 echo
-echo "ready. Open H9 OPS Firmware Flasher from the app menu (or run h9flash-gui), then put the radio in update mode."
+echo "ready. Open H9 OPS Desktop from the app menu (or run h9ops-desktop)."

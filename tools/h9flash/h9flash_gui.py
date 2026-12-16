@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""H9 OPS Firmware Flasher: h9flash in a window, on Linux and Windows.
+"""H9 OPS Desktop: the firmware flasher (h9flash) and the map maker (h9maps) in one window, on
+Linux and Windows. Firmware tab below; the Maps tab is h9maps_gui.py.
 
 Open a .fw file, put the radio in update mode (off, USB-C cable in, hold PTT + 3 while turning
 it on), and the window finds it. Probe asks the radio its name and nothing else; Read info
@@ -31,6 +32,10 @@ from tkinter import filedialog, font as tkfont, ttk
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import h9flash as hf  # noqa: E402
+import h9maps_gui  # noqa: E402
+
+APP = "H9 OPS Desktop"
+VERSION = "0.5.0"
 
 # the H9 OPS desktop look
 BG, SURFACE, BORDER, CHIP = "#000000", "#0D0D0D", "#262626", "#333333"
@@ -185,14 +190,16 @@ class App:
         self.f_big = (mono, 13, "bold")
         self.f_log = (mono, 10)
 
-        root.title(hf.APP_NAME)
+        root.title(APP)
         try:
             self._icon = tk.PhotoImage(file=os.path.join(HERE, "h9flash.png"))
             root.iconphoto(True, self._icon)
         except tk.TclError:
             pass
         root.configure(bg=BG)
-        root.minsize(780, 700)
+        root.minsize(820, 700)
+        if root.winfo_screenheight() >= 960:
+            root.geometry("900x920")
         self._styles()
         self._build()
         self._draw_recent()
@@ -239,14 +246,28 @@ class App:
     # ---------------------------------------------------------------- layout
     def _build(self):
         top = tk.Frame(self.root, bg=BG)
-        top.pack(fill="x", padx=16, pady=(14, 10))
-        tk.Label(top, text="H9 OPS FIRMWARE FLASHER", bg=BG, fg=ACCENT, font=self.f_title).pack(side="left")
+        top.pack(fill="x", padx=16, pady=(14, 6))
+        tk.Label(top, text="H9 OPS DESKTOP", bg=BG, fg=ACCENT, font=self.f_title).pack(side="left")
         system = "Windows" if hf.IS_WINDOWS else "Linux"
-        tk.Label(top, text=f"  TD-H9 · {system} · v{hf.VERSION}", bg=BG, fg=MUTED,
+        tk.Label(top, text=f"  TD-H9 · {system} · v{VERSION}", bg=BG, fg=MUTED,
                  font=self.f_body).pack(side="left", pady=(8, 0))
 
+        tabs = tk.Frame(self.root, bg=BG)
+        tabs.pack(fill="x", padx=16, pady=(0, 10))
+        self.pages_box = tk.Frame(self.root, bg=BG)
+        self.pages_box.pack(fill="x")
+        self.pages, self.tab_buttons = {}, {}
+        for key, label in (("firmware", "FIRMWARE"), ("maps", "MAPS")):
+            b = tk.Button(tabs, text=label, command=lambda k=key: self.show_page(k), font=self.f_bold,
+                          relief="flat", bd=0, highlightthickness=0, padx=16, pady=6, cursor="hand2",
+                          bg=SURFACE, fg=MUTED, activebackground=BORDER, activeforeground=TEXT)
+            b.pack(side="left", padx=(0, 6))
+            self.tab_buttons[key] = b
+            self.pages[key] = tk.Frame(self.pages_box, bg=BG)
+        fw = self.pages["firmware"]
+
         # firmware
-        c = self._card(self.root, "FIRMWARE")
+        c = self._card(fw, "FIRMWARE")
         row = tk.Frame(c, bg=SURFACE)
         row.pack(fill="x")
         self.b_open = self._button(row, "OPEN…", self.on_open)
@@ -261,7 +282,7 @@ class App:
         self.recent_box.pack(fill="x")
 
         # radio
-        c = self._card(self.root, "RADIO")
+        c = self._card(fw, "RADIO")
         row = tk.Frame(c, bg=SURFACE)
         row.pack(fill="x")
         self.l_dot = tk.Label(row, text="●", bg=SURFACE, fg=OFF, font=self.f_big)
@@ -290,9 +311,15 @@ class App:
             b.pack(side="left", padx=(0, 8))
         tk.Label(row, text="probe: name only · read info / back up: no writing", bg=SURFACE, fg=MUTED,
                  font=self.f_head).pack(side="left", padx=6)
+        if hf.IS_WINDOWS and not hf.is_admin():
+            row = tk.Frame(c, bg=SURFACE)
+            row.pack(fill="x", pady=(8, 0))
+            tk.Label(row, text="Flashing needs administrator: Windows only lets programs reach the radio with it.",
+                     bg=SURFACE, fg=WARN, font=self.f_body).pack(side="left")
+            self._button(row, "RESTART AS ADMINISTRATOR", self.restart_as_admin).pack(side="right")
 
         # update
-        c = self._card(self.root, "UPDATE")
+        c = self._card(fw, "UPDATE")
         row = tk.Frame(c, bg=SURFACE)
         row.pack(fill="x")
         opts = tk.Frame(row, bg=SURFACE)
@@ -312,7 +339,10 @@ class App:
         self.l_pct = tk.Label(prow, text="", bg=SURFACE, fg=TEXT, font=self.f_body, width=5, anchor="e")
         self.l_pct.pack(side="left")
 
-        # log
+        self.maps = h9maps_gui.MapsPage(self, self.pages["maps"])
+        self.show_page(self.config.get("page", "firmware"))
+
+        # log (both tabs)
         lf = tk.Frame(self.root, bg=BG)
         lf.pack(fill="both", expand=True, padx=16, pady=(0, 14))
         tk.Label(lf, text="LOG", bg=BG, fg=MUTED, font=self.f_head).pack(anchor="w")
@@ -328,6 +358,35 @@ class App:
             self.t_log.tag_configure(tag, foreground=col)
 
     # ---------------------------------------------------------------- helpers
+    colors = {"BG": BG, "SURFACE": SURFACE, "BORDER": BORDER, "CHIP": CHIP, "TEXT": TEXT, "MUTED": MUTED,
+              "OFF": OFF, "ACCENT": ACCENT, "OK": OK, "WARN": WARN, "RED": RED}
+
+    def save_config(self):
+        save_config(self.config)
+
+    def show_page(self, key):
+        key = key if key in self.pages else "firmware"
+        for k, f in self.pages.items():
+            f.pack_forget()
+            self.tab_buttons[k].configure(bg=ACCENT if k == key else SURFACE, fg="#000000" if k == key else MUTED)
+        self.pages[key].pack(fill="x")
+        self.page = key
+        if self.config.get("page") != key:
+            self.config["page"] = key
+            save_config(self.config)
+
+    def restart_as_admin(self):
+        """Start this program again with administrator rights (Windows asks), then close this one."""
+        if getattr(sys, "frozen", False):
+            exe, params = sys.executable, ""
+        else:
+            exe, params = sys.executable, f'"{os.path.realpath(__file__)}"'
+        r = ctypes.windll.shell32.ShellExecuteW(None, "runas", exe, params, None, 1)
+        if r > 32:
+            self._on_close()
+        else:
+            self.log("Windows didn't start it as administrator (cancelled?)", "warn")
+
     def log(self, text: str, tag: str = ""):
         self.t_log.configure(state="normal")
         self.t_log.insert("end", text.rstrip() + "\n", tag)
@@ -438,9 +497,9 @@ class App:
             self.log(f"  {title} stopped: {msg}", "err")
             if isinstance(err, PermissionError):
                 if hf.IS_WINDOWS:
-                    self.log("  no permission for the radio's USB disk: close this and open it again with "
-                             "Run as administrator", "warn")
-                    self._set_radio_state("NO PERMISSION", RED, "Open the flasher as administrator.")
+                    self.log("  no permission for the radio's USB disk: click RESTART AS ADMINISTRATOR "
+                             "(Firmware tab)", "warn")
+                    self._set_radio_state("NO PERMISSION", RED, "Flashing needs administrator: use the button below.")
                     self._refresh()
                     return
                 self.log("  no permission for the radio's USB device: run install.sh again (it fixes the "
@@ -784,6 +843,12 @@ class App:
         elif self.busy and not self._ask("Still working", "Stop and close?", "The current step is cut off.",
                                          "CLOSE"):
             return
+        elif getattr(self, "maps", None) and self.maps.working:
+            if not self._ask("Making maps", "Stop making maps and close?",
+                             "Topo and satellite downloads carry on where they stopped next time; street and "
+                             "terrain start again.", "CLOSE"):
+                return
+            self.maps.stop.set()
         self._drop_radio()
         self.root.destroy()
 
@@ -801,7 +866,19 @@ def selftest(out_path):
         radio = hf.find_radio(None)
     except hf.H9Error as e:
         radio = "none: " + str(e).splitlines()[0]
-    lines = [f"ok {hf.APP_NAME} {hf.VERSION}", f"platform {sys.platform}", f"admin {hf.is_admin()}",
+    app.show_page("maps")
+    app.maps.v_place.set("37.87, -109.34")
+    root.update()
+    maps_ok = app.maps.area is not None and str(app.maps.b_make.cget("state")) == "normal"
+    app.show_page("firmware")
+    try:                                         # the map servers, over HTTPS, from inside the .exe
+        import h9maps as M
+        e = M.estimate("street", M.area_around(37.87, -109.34, 1), 13)
+        net = f"street map estimate ok: {e['tiles']} tiles, {M.human(e['bytes'])}"
+    except Exception as ex:
+        net = f"street map estimate FAILED: {type(ex).__name__}: {ex}"
+    lines = [f"ok {APP} {VERSION} (flasher {hf.VERSION})", f"platform {sys.platform}", f"admin {hf.is_admin()}",
+             f"maps page {'ok' if maps_ok else 'NOT READY'}: {app.maps.l_area.cget('text')}", net,
              f"title {root.title()}", f"radio {radio}", f"recent {len(app.recent)}",
              "log " + app.t_log.get("1.0", "end").strip().replace("\n", " | ")]
     root.destroy()
@@ -822,8 +899,8 @@ def main():
     app = App(root)
     if hf.IS_WINDOWS:
         if not hf.is_admin():
-            app.log("not running as administrator: Windows won't let it reach the radio. Close it and use "
-                    "Run as administrator.", "warn")
+            app.log("Not running as administrator: maps work; for flashing, use RESTART AS ADMINISTRATOR on "
+                    "the Firmware tab.", "muted")
         app.log("If Windows offers to format the radio's disk in update mode, click Cancel.", "muted")
     root.mainloop()
 

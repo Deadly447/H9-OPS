@@ -1,9 +1,10 @@
-name: Firmware flasher (Windows)
+name: H9 OPS Desktop (Windows)
 
-# Builds H9-OPS-Firmware-Flasher.exe on a Windows machine, after running every h9flash test there
+# Builds H9-OPS-Desktop.exe on a Windows machine, after running every h9flash test there
 # (simulated radio, the Windows SCSI pass-through, the window, and read-only checks against the
-# machine's own disks), then starts the .exe once to be sure it opens. A new VERSION in
-# tools/h9flash/h9flash.py publishes a "Firmware Flasher" release with the .exe and its SHA-256.
+# machine's own disks, the map maker), then starts the .exe once to be sure it opens and reaches
+# the map servers. A new VERSION in tools/h9flash/h9flash_gui.py publishes an "H9 OPS Desktop"
+# release with the .exe and its SHA-256.
 # That release is never marked Latest, so the app's own releases stay on top.
 
 on:
@@ -51,44 +52,45 @@ jobs:
       - name: Build the .exe
         working-directory: tools/h9flash
         run: |
-          python -m PyInstaller --noconfirm --clean --onefile --windowed --uac-admin `
-            --name H9-OPS-Firmware-Flasher --icon h9flash.ico `
+          python -m PyInstaller --noconfirm --clean --onefile --windowed `
+            --name H9-OPS-Desktop --icon h9flash.ico `
             --add-data "h9flash.png;." h9flash_gui.py
 
       - name: Start it once
         working-directory: tools/h9flash
         run: |
           $out = Join-Path $PWD "selftest.txt"
-          $p = Start-Process -FilePath dist\H9-OPS-Firmware-Flasher.exe -ArgumentList "--selftest", "`"$out`"" -PassThru
+          $p = Start-Process -FilePath dist\H9-OPS-Desktop.exe -ArgumentList "--selftest", "`"$out`"" -PassThru
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "the .exe didn't finish its self-test" }
           Get-Content $out
+          if (-not ((Get-Content $out -Raw) -like "*estimate ok*")) { throw "the .exe couldn't reach the map servers" }
           if (-not ((Get-Content $out -First 1) -like "ok *")) { "::error title=self-test::$(Get-Content $out -Raw)"; throw "self-test failed" }
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
         with:
-          name: H9-OPS-Firmware-Flasher
-          path: tools/h9flash/dist/H9-OPS-Firmware-Flasher.exe
+          name: H9-OPS-Desktop
+          path: tools/h9flash/dist/H9-OPS-Desktop.exe
 
       - name: Publish a release for a new version
         if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $ver = (Select-String -Path tools\h9flash\h9flash.py -Pattern '^VERSION = "(.*)"').Matches[0].Groups[1].Value
-          $tag = "flasher-v$ver"
+          $ver = (Select-String -Path tools\h9flash\h9flash_gui.py -Pattern '^VERSION = "(.*)"').Matches[0].Groups[1].Value
+          $tag = "desktop-v$ver"
           gh release view $tag *> $null
           if ($LASTEXITCODE -eq 0) { "Release $tag already exists; nothing to publish."; exit 0 }
-          $exe = "tools\h9flash\dist\H9-OPS-Firmware-Flasher.exe"
+          $exe = "tools\h9flash\dist\H9-OPS-Desktop.exe"
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
-          "$hash  H9-OPS-Firmware-Flasher.exe" | Out-File -Encoding ascii SHA256SUMS.txt
+          "$hash  H9-OPS-Desktop.exe" | Out-File -Encoding ascii SHA256SUMS.txt
           $notes = @"
-          **H9 OPS Firmware Flasher $ver**: back up and update the TD-H9's main firmware.
+          **H9 OPS Desktop $ver**: back up and update the TD-H9's main firmware, and make offline maps for H9 OPS.
 
-          - **Windows:** download ``H9-OPS-Firmware-Flasher.exe`` below and run it (it asks for administrator). SHA-256 ``$hash``.
+          - **Windows:** download ``H9-OPS-Desktop.exe`` below and run it (flashing needs administrator: use Restart as administrator on the Firmware tab). SHA-256 ``$hash``.
           - **Linux:** ``bash tools/h9flash/install.sh`` from the repository.
 
           See [tools/h9flash/README.md](https://github.com/Deadly447/H9-OPS/blob/main/tools/h9flash/README.md). Built from ${{ github.sha }}.
           "@
           $notes | Out-File -Encoding utf8 notes.md
           gh release create $tag $exe SHA256SUMS.txt --latest=false --target "${{ github.sha }}" `
-            --title "Firmware Flasher $ver" --notes-file notes.md
+            --title "H9 OPS Desktop $ver" --notes-file notes.md

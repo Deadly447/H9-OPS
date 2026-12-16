@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
-Name=H9 OPS Firmware Flasher
-Comment=Update the TD-H9 radio firmware (H9 OPS)
+Name=H9 OPS Desktop
+Comment=TD-H9 firmware flasher and offline map maker (H9 OPS)
 Exec=@BIN@
 Icon=h9flash
 Terminal=false

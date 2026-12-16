@@ -39,20 +39,21 @@ as a message to one station, when you tap 📍 or on a timer you set.
 |---|---|---|
 | **H9 OPS firmware P2.4** | [`TD-H9-V1.0.38.P2.4.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.4.fw) | the radio |
 | **Official TD-H9 firmware V1.0.38** | [`TD-H9-V1.0.38.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.fw) | going back to stock, if you ever want to |
-| **H9 OPS Firmware Flasher** | Windows: [`H9-OPS-Firmware-Flasher.exe`](https://github.com/Deadly447/H9-OPS/releases/download/flasher-v0.4.3/H9-OPS-Firmware-Flasher.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio |
+| **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.5.0/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
 | **H9 OPS app** | `H9-OPS-x.y.z.apk` from the [latest release](https://github.com/Deadly447/H9-OPS/releases/latest) | the Android phone |
 
 You also need a **USB-C data cable** (one that carries data, not just charge). On Windows, CHIRP
 works most reliably with a **K1 programming cable** instead of the radio's USB-C port.
-Newer flasher versions show up on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) as **Firmware Flasher**.
+Newer versions of the desktop tool show up on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) as **H9 OPS Desktop**.
 
-### 2. Install the flasher
+### 2. Install H9 OPS Desktop
 
-**Windows:** nothing to install. Run `H9-OPS-Firmware-Flasher.exe` and allow it to make changes
-(it needs administrator to reach the radio). If Windows says *"Windows protected your PC"*,
-click **More info → Run anyway** (the file isn't code-signed; its SHA-256 is on its release).
+**Windows:** nothing to install. Run `H9-OPS-Desktop.exe`. If Windows says *"Windows protected
+your PC"*, click **More info → Run anyway** (the file isn't code-signed; its SHA-256 is on its
+release). Flashing needs administrator: click **RESTART AS ADMINISTRATOR** on the Firmware tab
+before you flash (making maps doesn't need it).
 
 **Linux:** unzip the repository, open a terminal in its folder and run:
 
@@ -60,17 +61,18 @@ click **More info → Run anyway** (the file isn't code-signed; its SHA-256 is o
 bash tools/h9flash/install.sh
 ```
 
-It asks for your password (sudo) while it installs the USB rule; after that the flasher runs
-without it. Then open **H9 OPS Firmware Flasher** from the app menu.
+It asks for your password (sudo) while it installs the USB rule; after that it runs without it.
+Then open **H9 OPS Desktop** from the app menu.
 
 ### 3. Flash the radio
 
 1. Charge the radio. Turn it **off** and plug the USB-C data cable straight into the computer
    (not through a hub).
-2. Hold **PTT + 3** while turning the radio on: it starts in update mode, and the flasher
+2. In H9 OPS Desktop, open the **FIRMWARE** tab (on Windows, **RESTART AS ADMINISTRATOR** first).
+   Hold **PTT + 3** while turning the radio on: it starts in update mode, and the tool
    finds it within a few seconds (**BR23 IN UPDATE MODE**). If Windows offers to
    format the radio's disk, click **Cancel**.
-3. The flasher loads your newest `.fw` download by itself. Check it shows
+3. It loads your newest `.fw` download by itself. Check it shows
    `TD-H9-V1.0.38.P2.4.fw` with a green **checks OK** (or click it in **Recent downloads**, or
    **OPEN…**).
 4. Click **UPDATE** and confirm. It backs up the whole radio to `h9-backups` in your home folder,
@@ -115,6 +117,19 @@ The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, M
 3. Carry on with [Getting started](#getting-started): **⋮ → Choose radio**, pick the entry ending
    in **(BLE)**, and **Connect**. Don't pair the radio in Android's Bluetooth settings.
 
+
+
+### 6. Make a map for your area
+
+1. In H9 OPS Desktop, open the **MAPS** tab.
+2. **Place:** type your coordinates (for example `37.87, -109.34`), paste a Google Maps or
+   OpenStreetMap link, or click **PICK ON A MAP…**, and pick how many miles each way.
+3. Tick the maps you want: **Street map** (roads, trails, places) and **Terrain** (hill shading and
+   contours) are a good start; **USGS topo** and **Satellite** are US only. Click **ESTIMATE
+   SIZES** to see how big they'll be, then **MAKE MAPS**.
+4. Copy the files from the folder (**SHOW IN FOLDER**) to the phone, then in H9 OPS:
+   **⋮ → Map file… → Choose the map file…** for the street map, and **Map file… → Terrain** for
+   the terrain, topo or satellite file. More in [MAPS.md](MAPS.md).
 
 ## Why it works this way
 
@@ -217,7 +232,7 @@ official V1.0.38 file (also here, [`TD-H9-V1.0.38.fw`](TD-H9-V1.0.38.fw)) yourse
 [`firmware/p24-patcher.html`](firmware/p24-patcher.html) (in a browser) or
 [`firmware/patch_p24.py`](firmware/patch_p24.py); both check the file before and after. Flash
 it with the
-[H9 OPS Firmware Flasher](tools/h9flash/) on Linux or Windows (backs up the radio first and
+[H9 OPS Desktop](tools/h9flash/) on Linux or Windows (backs up the radio first and
 verifies what it wrote) or TIDRADIO's own updater. Earlier builds in the files
 (`TD-H9-V1.0.38.P2.2.fw`, `TD-H9-V1.0.38.P2.1.fw`, `TD-H9-V1.0.38.P2.fw`) still work with the app. If
 none of that works for you,

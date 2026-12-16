@@ -1,8 +1,12 @@
-# H9 OPS Firmware Flasher (h9flash)
+# H9 OPS Desktop
 
-Update the TD-H9's **main firmware** from **Linux or Windows**: backs up the whole flash, writes
-only the firmware area, reads everything back and compares, and restarts the radio. Not the APRS
-chip: that has its own tool.
+One program for **Linux and Windows** with two tabs:
+
+- **Firmware:** update the TD-H9's **main firmware** (h9flash): backs up the whole flash, writes
+  only the firmware area, reads everything back and compares, and restarts the radio. Not the
+  APRS chip: that has its own tool.
+- **Maps:** make the offline map files H9 OPS uses (h9maps): pick an area and the map types,
+  see how big they'll be, and save them to a folder. Copy them to the phone yourself.
 
 Free software under the GPL-3.0, like the rest of H9 OPS.
 
@@ -15,18 +19,20 @@ or `git clone https://github.com/Deadly447/H9-OPS`), then from its folder:
 bash tools/h9flash/install.sh
 ```
 
-This puts `h9flash` and `h9flash-gui` in `~/.local/bin` and **H9 OPS Firmware Flasher** in the app menu,
+This puts `h9ops-desktop` (and the command-line `h9flash` and `h9maps`) in `~/.local/bin` and
+**H9 OPS Desktop** in the app menu,
 installs `python3-tk` and `zenity` if they're missing, installs a udev rule (so it runs without sudo, and the
 desktop doesn't try to mount the radio as a disk), loads the `sg` driver now and at boot, and
 downloads the BR23 flash loader (pinned version, checksum checked).
 
 ## Windows
 
-Download `H9-OPS-Firmware-Flasher.exe` from the newest **Firmware Flasher** release on the
+Download `H9-OPS-Desktop.exe` from the newest **H9 OPS Desktop** release on the
 [Releases page](https://github.com/Deadly447/H9-OPS/releases) and run it. Nothing to install.
 
-- It asks for **administrator** permission when it opens: Windows only lets programs send the
-  radio its update commands with that.
+- Making maps needs nothing special. **Flashing needs administrator**: Windows only lets programs
+  send the radio its update commands with that. Click **RESTART AS ADMINISTRATOR** on the
+  Firmware tab when you're about to flash.
 - The first time, Windows SmartScreen may say "Windows protected your PC": click **More info →
   Run anyway**. The file isn't code-signed; check its SHA-256 against the one published with it.
 - The first time it reads a radio it downloads the BR23 flash loader (needs internet once).
@@ -62,9 +68,41 @@ Open **H9 OPS Firmware Flasher** from the app menu (or run `h9flash-gui`); on Wi
   that names the file.
 - **LOG**: everything it did, same wording as the command line.
 
+## Maps
+
+1. **Area.** Type or paste a place: coordinates (`37.87, -109.34`), a box (west,south,east,north,
+   as [bboxfinder.com](https://bboxfinder.com) gives it: **PICK ON A MAP…** opens it), a Google
+   Maps or OpenStreetMap link, or the text from H9 OPS → **Get a map for your area**. For a point,
+   pick 15, 40 or 100 miles each way (or type your own). The box and its size show underneath.
+2. **Maps.** Tick any of:
+
+   | Map | What | Source | Detail (zoom) |
+   |---|---|---|---|
+   | Street map | roads, trails, tracks, water, places | Protomaps' daily world map, from OpenStreetMap; worldwide | 13–15 |
+   | Terrain | hill shading, contours, elevation readout | Mapterhorn; worldwide | 10–12 |
+   | USGS topo | topographic map sheets | USGS The National Map (public domain); US only | 13–16 |
+   | Satellite | aerial photos | USGS The National Map (public domain); US only | 13–16 |
+
+   **ESTIMATE SIZES** shows the tiles and size of each before downloading anything.
+3. **MAKE MAPS** saves `<name>-street.pmtiles`, `-terrain.pmtiles`, `-topo.mbtiles`,
+   `-satellite.mbtiles` in the folder (default `h9-maps` in your home folder). **STOP** stops;
+   topo and satellite carry on where they stopped next time. **Presets** remember an area and
+   its maps by name.
+4. **Copy the files to the phone**, then in H9 OPS: **⋮ → Map file… → Choose the map file…**
+   for the street map, and **Map file… → Terrain** for terrain, topo or satellite (one at a time).
+
+How: street map and terrain are cut out of the big world files with ranged downloads (only the
+index pages and the tiles inside your area come down), written as a new PMTiles file and read
+back so every tile is checked. Topo and satellite come square by square, four at a time.
+
+Rough sizes for a 30 × 30 mile area in open country: street map 3 MB (zoom 15), terrain 10 MB
+(12), topo 60 MB (15), satellite 100 MB (15). Cities and more detail make bigger files.
+
 ## Command line
 
 ```bash
+h9maps --area "37.87, -109.34" --miles 40 --street 15 --terrain 12 --estimate   # sizes only
+h9maps --area "37.87, -109.34" --miles 40 --street 15 --terrain 12 --name abajos # make them
 h9flash probe                          # is the radio there, and what does it call itself (name only)
 h9flash check TD-H9-V1.0.38.P1.fw      # check a file (no radio needed)
 h9flash info                           # identify the radio (writes nothing to flash)
@@ -130,6 +168,9 @@ If it fails on another laptop: `lsusb`, `sudo dmesg | tail -20` and the log from
 If the window says NO PERMISSION, run install.sh again and replug the radio.
 
 ## Credits
+
+`pmtiles_tile.py` is from Protomaps' [pmtiles](https://github.com/protomaps/PMTiles) Python package
+(BSD 3-Clause; licence in the file).
 
 The JieLi UBOOT/loader command layouts, the MengLi key decoding and the SG_IO approach follow
 [jl-uboot-tool](https://github.com/kagaimiq/jl-uboot-tool) by kagaimiq (MIT licence).

@@ -8,6 +8,13 @@ signal.
 The map is a **PMTiles** file cut out of [Protomaps](https://protomaps.com)'
 free world map, which is built from OpenStreetMap data.
 
+## The easiest way: H9 OPS Desktop
+
+The **Maps** tab of [H9 OPS Desktop](tools/h9flash/) (Windows and Linux) makes the files with no
+command line: type or paste your area, tick street map, terrain, USGS topo or satellite, see the
+sizes, and click **MAKE MAPS**. Then copy the files to the phone and choose them as below.
+Steps: [tools/h9flash/README.md](tools/h9flash/README.md#maps).
+
 ## The quick way (from the app)
 
 1. In H9 OPS open the **Map** tab and move to your area (or just allow

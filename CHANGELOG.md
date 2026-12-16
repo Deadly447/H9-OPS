@@ -1,5 +1,17 @@
 # Changelog
 
+## H9 OPS Desktop 0.5.0
+
+- The Firmware Flasher is now **H9 OPS Desktop**, with two tabs: **Firmware** (the flasher, as
+  before) and **Maps**.
+- **Maps:** pick an area (coordinates, a box, a Google Maps or OpenStreetMap link, or the text
+  from H9 OPS → Get a map for your area) and tick **street map** (OpenStreetMap, worldwide),
+  **terrain** (worldwide), **USGS topo** or **satellite** (US only), each with a detail level.
+  It shows the sizes before downloading, makes the files in a folder and checks every tile it
+  wrote. Copy them to the phone and choose them in H9 OPS. Presets remember areas.
+- Windows: opens without administrator; the Firmware tab has **Restart as administrator** for
+  flashing. The `.exe` is `H9-OPS-Desktop.exe` on the Releases page.
+
 ## Firmware Flasher 0.4.3
 
 - **H9 OPS Firmware Flasher** ([`tools/h9flash/`](tools/h9flash/)): updates the TD-H9's
