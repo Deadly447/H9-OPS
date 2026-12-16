@@ -28,6 +28,41 @@ welcome in the issues.
       built from this source (and F-Droid can ship the same signed APK).
 - [x] Obtainium install and update guide: [docs/OBTAINIUM.md](docs/OBTAINIUM.md).
 
+## Other apps and radios
+
+The firmware already offers the standard BLE KISS service, so other BLE KISS
+apps can receive through a TD-H9 today. These would open it up further, and let
+H9 OPS work with radios and TNCs other than the TD-H9.
+
+**Firmware**
+
+- [ ] **Let other apps transmit.** A radio menu setting, "Allow other apps",
+      so apps that don't know the H9 OPS PIN unlock can transmit while it's on.
+- [ ] **Bluetooth pairing instead of the radio PIN.** The radio pairs with a
+      passkey shown on its screen, like a headset. Every app then works through
+      normal Android pairing, and unpaired devices still can't transmit.
+- [ ] **KISS over classic Bluetooth.** The serial profile that many APRS apps
+      on Android, Windows and Linux use instead of BLE.
+- [ ] **KISS over the USB-C cable,** so a computer can use the TD-H9 as a TNC
+      with any APRS program, no Bluetooth needed.
+- [ ] **All the standard KISS settings** (persistence, slot time, TX tail,
+      full duplex), honoured like other TNCs do. TX delay already works.
+- [ ] **A tested-apps list** in the firmware README: which APRS apps and
+      programs work with the TD-H9, and how to set each one up.
+
+**App**
+
+- [ ] **Any KISS radio or TNC.** Connect over BLE KISS, classic Bluetooth
+      serial KISS, or a USB cable from the phone, not only to a TD-H9.
+- [ ] **Device profiles.** Everything on a TD-H9 with H9 OPS firmware (radio
+      card, PIN, transmit timing); packets, messaging, map, weather, alerts and
+      tracks on any other KISS radio, with TD-H9-only settings hidden; and the
+      known quirks of popular radios handled (for example switching a radio
+      into KISS mode and back).
+
+Not planned: KISS over the network (a TNC on a PC or Pi). The app would need
+internet permission for that, and having none is one of its promises.
+
 ## Firmware
 
 - [ ] **One offline page that makes and flashes P2.4** from Chrome or Edge
