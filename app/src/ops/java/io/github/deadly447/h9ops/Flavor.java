@@ -37,6 +37,13 @@ final class Flavor {
     /** Links on a station's details (H9 OPS: none; it has no internet). */
     static android.view.View stationLinks(MainActivity a, String name, String owner) { return null; }
 
-    /** Extra settings: none. */
-    static java.util.function.Supplier<String> settings(MainActivity a, LinearLayout box) { return null; }
+    /** Extra settings pages: none. */
+    static java.util.List<SettingsPages.Section> settingsSections(MainActivity a) {
+        return java.util.Collections.emptyList();
+    }
+
+    /** Settings → Map: the online map part (none) and its summary. */
+    static java.util.function.Supplier<String> mapSettings(MainActivity a, LinearLayout box) { return null; }
+
+    static String mapSummary(MainActivity a) { return null; }
 }

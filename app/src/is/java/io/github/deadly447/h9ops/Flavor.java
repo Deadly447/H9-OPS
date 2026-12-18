@@ -66,8 +66,14 @@ final class Flavor {
         return row;
     }
 
-    static java.util.function.Supplier<String> settings(MainActivity a, LinearLayout box) {
+    static java.util.List<SettingsPages.Section> settingsSections(MainActivity a) {
         IsLink l = IsLink.get();
-        return l == null ? null : IsSettings.add(a, box, l);
+        return l == null ? java.util.Collections.emptyList() : IsSettings.sections(l);
     }
+
+    static java.util.function.Supplier<String> mapSettings(MainActivity a, LinearLayout box) {
+        return IsSettings.mapPage(a, box);
+    }
+
+    static String mapSummary(MainActivity a) { return IsSettings.mapSummary(a); }
 }
