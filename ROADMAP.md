@@ -22,6 +22,8 @@ welcome in the issues.
       once. [H9 OPS Desktop](tools/h9flash/) makes them with no command line.
 - [ ] **Weather warnings.** Recognise National Weather Service warning
       bulletins sent over APRS and alert on them, like emergency packets.
+- [x] **Settings as pages** (1.3.0): one page per section, each with its own
+      Save, long notes behind "What's this?".
 
 ## Getting the app
 
@@ -39,36 +41,24 @@ A second app from the same code, for when the internet is up: **H9 OPS IS**. It
 installs next to H9 OPS, which stays exactly as it is, with no internet
 permission.
 
-- [ ] **H9 OPS IS, first test build** (in testing): the radio over Bluetooth
-      plus APRS-IS. Stations, weather and messages around the phone from
-      APRS-IS, marked "APRS-IS", on the same map and lists as the radio.
-      Optional, off by default: sending to APRS-IS (messages, acks, objects,
-      bulletins, shared positions) and a position beacon (rounding optional).
-      Default server rotate.aprs2.net, or your own.
-- [ ] **Online map as the main map** (in testing): OpenStreetMap by default
-      (or USGS Topo, or your own tile server), with your offline map file
-      underneath wherever there's no online tile. Tiles you've looked at stay on
-      the phone (200 MB by default) and keep working without the internet.
-- [ ] **More of APRS-IS** (in testing): your own APRS-IS filter on top of the
-      range (buddies, callsign prefixes, packet types, areas, groups), up to
-      500 km and around your own beacon, 2000 stations kept; raw GPS (NMEA) and
-      grid-square positions understood (in H9 OPS too).
-- [ ] **Better beacon** (in testing): SmartBeaconing (driving or on foot),
-      optional course, speed and altitude, or a fixed position for a home
-      station.
-- [ ] **"Your packet was heard"** (in testing): a notification when one of your
-      radio packets shows up on APRS-IS, saying which iGate heard you and through
-      which digipeater.
-- [ ] **aprs.fi and QRZ.com links** on a station (in testing).
-- [ ] **Send beacon now** (in testing): one beacon to APRS-IS on demand, from
-      the ⋮ menu or Settings.
-- [ ] **Smoother with busy areas** (in testing): APRS-IS packets reach the
-      screen once a second in a batch; stations marked APRS-IS or RF (direct
-      or via a digipeater); the bottom line shows the APRS-IS link.
-- [ ] **Releases of H9 OPS IS** next to H9 OPS's, installable with Obtainium.
+- [x] **H9 OPS IS 1.3.0:** the radio over Bluetooth plus APRS-IS. Stations,
+      weather and messages around you from APRS-IS, on the same map and lists
+      as the radio, marked APRS-IS or RF. Your own filter on top of the range
+      (up to 500 km, 2000 stations). Optional sending to APRS-IS.
+- [x] **Online map as the main map:** OpenStreetMap, USGS Topo or your own
+      tiles, offline map underneath, tiles kept on the phone.
+- [x] **Beacon to APRS-IS:** fixed interval or SmartBeaconing, fixed position,
+      rounding, course, speed and altitude; Send beacon now; your own beacon
+      on your list and map.
+- [x] **"Your packet was heard"** notifications; aprs.fi and QRZ.com links.
+- [x] **Releases of H9 OPS IS** next to H9 OPS's (tags `is-v…`), installable
+      with Obtainium.
+- [ ] **Callsign lookup:** a station's licence details (name, class, grid,
+      dates) from public databases, with what the app has heard of it.
 - [ ] **Keeps running with the app closed** (in the background service, like
       the radio connection).
 
+## Other apps and radios
 
 The firmware already offers the standard BLE KISS service, so other BLE KISS
 apps can receive through a TD-H9 today. These would open it up further, and let

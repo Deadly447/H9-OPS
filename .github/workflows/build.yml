@@ -97,6 +97,32 @@ jobs:
           } >> notes.md
           gh release create "$TAG" "$APK" --title "H9 OPS $VERSION" --notes-file notes.md
 
+      # H9 OPS IS: its own release for each version, tagged is-v<version>, never marked latest
+      # (the latest release stays H9 OPS's, which Obtainium entries for H9 OPS follow).
+      - name: Publish H9 OPS IS release for a new version
+        if: env.KEYSTORE_BASE64 != '' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(grep -oP "versionName\s+'\K[^']+" app/build.gradle)
+          TAG="is-v$VERSION"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; nothing to publish."
+            exit 0
+          fi
+          APK="H9-OPS-IS-$VERSION.apk"
+          cp app/build/outputs/apk/is/release/*.apk "$APK"
+          awk -v v="## $VERSION" '$0 ~ "^## " { p = (index($0, v) == 1) ; next } p' CHANGELOG.md > is-notes.md
+          {
+            echo
+            echo "**H9 OPS IS** is the APRS-IS edition: it installs next to H9 OPS (package"
+            echo "io.github.deadly447.h9ops.is). Radio features need H9 OPS firmware P2.4 (or P2.2, P2.1, P2)."
+            echo
+            echo "Built from ${GITHUB_SHA::7}."
+          } >> is-notes.md
+          gh release create "$TAG" "$APK" is-permissions.txt --latest=false --target "$GITHUB_SHA" \
+            --title "H9 OPS IS $VERSION" --notes-file is-notes.md
+
       # Branch test builds of H9 OPS IS (h9ops-is branch only): a pre-release you can install
       # from, signed with the debug key. Obtainium ignores pre-releases unless told otherwise.
       - name: Publish H9 OPS IS test build (h9ops-is branch)

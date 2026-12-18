@@ -1,5 +1,38 @@
 # Changelog
 
+## 1.3.0
+
+### H9 OPS IS: the APRS-IS edition (new app)
+
+A second app from the same code: everything in H9 OPS plus APRS-IS. It installs next to H9 OPS
+(`io.github.deadly447.h9ops.is`, blue icon). Release tag `is-v1.3.0`, file `H9-OPS-IS-1.3.0.apk`.
+Details: [README → H9 OPS IS](README.md#h9-ops-is-aprs-is-edition).
+
+- **APRS-IS receive:** stations, weather, objects and messages around you, on the same lists and
+  map as the radio. Range 1 to 500 km around your fixed position, the phone, or the map; your
+  own APRS-IS filter on top; 2000 stations kept. Default server `rotate.aprs2.net`.
+- **Labels:** `APRS-IS`, `APRS-IS · GATE`, `RF DIRECT`, `RF · VIA …`, `SENT · APRS-IS`.
+- **Optional sending** to APRS-IS (messages, acks, objects, bulletins, shared positions), with
+  your passcode.
+- **Beacon to APRS-IS:** fixed interval or SmartBeaconing (driving, on foot), rounding, course,
+  speed, altitude, fixed position; **⋮ → Send beacon now**. Your beacon shows on your own list
+  and map.
+- **"Your packet was heard"** notifications, and aprs.fi / QRZ.com links on stations.
+- **Online map:** OpenStreetMap, USGS Topo or your own tiles as the main map, offline map
+  underneath, tiles kept on the phone (200 MB default).
+- Bottom line shows the APRS-IS link (OFF / CONNECTING / RX ONLY / ON).
+- Packets from APRS-IS reach the screen once a second in a batch, so busy areas stay smooth.
+
+### H9 OPS
+
+- **Settings as pages:** a list of sections (Station, Map, Radio, Tabs and shortcuts, Data and
+  developer), each with a summary and its own page and Save. Unsaved changes are asked about;
+  long notes sit behind **What's this?**.
+- **Raw GPS (NMEA) and Maidenhead grid-square positions** are decoded.
+- If the app stops with an error, the error is written to the developer log (even with
+  developer mode off), so an export shows what happened.
+- Still no internet permission: the build fails if an H9 OPS APK ever has it.
+
 ## APRS decoder beta (D7beta1)
 
 - **`APRS-1.0.15-D7beta1.bin`**: TIDRADIO's APRS chip firmware 1.0.15 with the rewritten "D7"

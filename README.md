@@ -9,7 +9,7 @@ offline map, keeps weather stations' readings as small graphs, and can send
 your position on a smart timer.
 
 Two people with a TD-H9 and this app each can message each other radio to
-radio, with acknowledgements, retries and delivery ticks. The app never
+radio, with acknowledgements, retries and delivery ticks. H9 OPS never
 beacons (position beaconing stays on the radio): it sends your position only
 as a message to one station, when you tap 📍 or on a timer you set.
 
@@ -18,6 +18,11 @@ as a message to one station, when you tap 📍 or on a timer you set.
 > TIDRADIO's stock firmware has no Bluetooth KISS service, so with it the app
 > finds the radio but can't connect ("This radio has no KISS service").
 > See [Step-by-step setup](#step-by-step-setup) below.
+
+> [!NOTE]
+> **New: H9 OPS IS**, a second app for when the internet is up. Everything in H9 OPS plus
+> APRS-IS: stations around you from the internet, an online map, and an optional beacon.
+> It installs next to H9 OPS, which keeps no internet permission. See [H9 OPS IS](#h9-ops-is-aprs-is-edition).
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stations.png" width="24%" alt="Stations list with the radio card and the two rows of tabs and tools">
@@ -219,6 +224,7 @@ release.
 - [Weather](#weather)
 - [Alerts, objects and bulletins](#alerts-objects-and-bulletins)
 - [Privacy](#privacy)
+- [H9 OPS IS (APRS-IS edition)](#h9-ops-is-aprs-is-edition)
 - [More features](#more-features)
 - [Building the APK](#building-the-apk)
 - [What it decodes](#what-it-decodes)
@@ -435,9 +441,10 @@ aprs.fi) upload over the internet and are never on the air.
 
 ## Privacy
 
-- **No internet access at all.** The app doesn't ask for the INTERNET
+- **No internet access at all.** H9 OPS doesn't ask for the INTERNET
   permission, so Android won't let it reach any server: no APRS-IS, no
-  analytics, no update checks.
+  analytics, no update checks. (APRS-IS is in the separate H9 OPS IS app; the
+  build checks every H9 OPS release has no INTERNET permission.)
 - **Data stays on the phone.** Messages, heard packets (30 days), weather
   history, tracks, the map file and overlays are kept in the app's private
   storage, excluded from cloud backup and device-to-device transfer.
@@ -465,6 +472,61 @@ Limits worth knowing:
 - **The Bluetooth link to the radio isn't encrypted** (the radio can't pair).
   Someone nearby with a Bluetooth sniffer can see what goes to and from the
   radio, including the radio PIN.
+
+## H9 OPS IS (APRS-IS edition)
+
+**H9 OPS IS** is H9 OPS plus [APRS-IS](https://www.aprs-is.net/), the internet
+side of APRS. Use it when the phone has a connection and you want to see more
+than the radio hears. It's a separate app (`io.github.deadly447.h9ops.is`,
+blue icon) that installs next to H9 OPS; H9 OPS itself is unchanged and still
+has no internet permission. Download `H9-OPS-IS-x.y.z.apk` from the release
+tagged `is-v…` on the [Releases](https://github.com/Deadly447/H9-OPS/releases)
+page, or add it to [Obtainium](docs/OBTAINIUM.md#h9-ops-is).
+
+Everything below is **off until you turn it on** in **Settings**.
+
+**Receiving (Settings → APRS-IS).**
+- Stations, weather, objects and messages around you from APRS-IS, on the same
+  lists and map as the radio's. The default server is `rotate.aprs2.net`, or
+  use your own.
+- A range of 1 to 500 km, centred on your fixed position, else the phone's
+  location, else where the map was last showing. Up to 2000 stations kept.
+- Your own APRS-IS filter on top of the range: buddies (`b/`), callsign
+  prefixes (`p/`), packet types (`t/`), an area box (`a/`), groups (`g/`).
+- Every station and packet says how it came: `APRS-IS` (or `APRS-IS · GATE`
+  when an iGate heard it on RF), `RF DIRECT` or `RF · VIA` a digipeater.
+- **"Your packet was heard"**: a notification when one of your radio packets
+  shows up on APRS-IS, saying which iGate heard you and through which
+  digipeater.
+- aprs.fi and QRZ.com links on each station (they open in your browser).
+
+**Sending (optional).**
+- **Send to APRS-IS too:** your messages, acks, objects, bulletins and shared
+  positions also go to APRS-IS. It needs your passcode (worked out from your
+  callsign, or enter your own), and "Keep my messages off the internet" off.
+- **Beacon (Settings → Beacon):** every N minutes, or SmartBeaconing for
+  driving or on foot; symbol, comment, rounding (to about 200 m, 2 km, 20 km or
+  110 km), optional course, speed and altitude, or a fixed position for a home
+  station. **⋮ → Send beacon now** sends one straight away. Beacons go to
+  APRS-IS only, never over the radio, and show on your own list and map as
+  `SENT · APRS-IS`.
+
+> [!WARNING]
+> Anything sent to APRS-IS is public: sites like aprs.fi show it to anyone
+> and keep it, and it can't be taken back.
+
+**Online map (Settings → Map).** The main map is OpenStreetMap (or USGS Topo,
+or your own tile server), with your offline map file underneath wherever
+there's no online tile. Tiles you've looked at stay on the phone (200 MB by
+default) and keep working without the internet. The globe button on the map
+turns it off and on.
+
+The bottom line shows the APRS-IS link: **APRS-IS OFF**, **CONNECTING**,
+**RX ONLY** (logged in without sending) or **ON**. The radio card shows what
+the range is centred on and how many packets have come in.
+
+Not yet: H9 OPS IS keeps APRS-IS connected while the app is open; staying
+connected with the app closed is on the [roadmap](ROADMAP.md#h9-ops-is-aprs-is-edition).
 
 ## More features
 
@@ -525,19 +587,28 @@ to another app.
 
 ### Developer mode
 
-**Settings → Developer mode** keeps a log for testing the radio and the app:
+**Settings → Data and developer → Developer mode** keeps a log for testing the radio and the app:
 Bluetooth connection steps and disconnects (with the reason in words), signal
 strength, frames sent to the radio, every message's sends, acks and retries,
 GPS fix quality, radio PIN replies, and the radio's watchdog counters. Message
 text, the PIN and coordinates are never written to it. It stays on the phone
 (about 2 MB at most) until you export or clear it: **⋮ → Developer log**.
+If the app ever stops with an error, the error and where it happened are
+written there too, even with developer mode off, so an export shows it.
 
 ### Look
 
 Under the radio card are two rows: the tabs (**Stations, Messages, Log, Map**)
 and four buttons (**Weather, Tracks, Objects, Alerts**). Everything else is in
-**⋮**. **Settings → Tabs and shortcuts…** moves any of them between row 1,
-row 2 and ⋮. Clearing stations or messages is at the bottom of Settings.
+**⋮**. **Settings → Tabs and shortcuts** moves any of them between row 1,
+row 2 and ⋮. Clearing stations or messages is in **Settings → Data and
+developer**.
+
+**Settings** is a list of sections, each with a one-line summary: **Station**
+(callsign, path, NOGATE, quiet mode), **Map**, **Radio** (PIN, TX delay,
+channel B check), **Tabs and shortcuts** and **Data and developer**. Each
+opens its own page with its own **Save**; leaving with unsaved changes asks
+first. Longer explanations are behind **What's this?**.
 
 True black, amber accent, callsigns in JetBrains Mono. **⋮ → Night red**
 switches everything to red for use in the dark. The font is bundled under the

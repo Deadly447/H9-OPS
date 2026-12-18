@@ -1,0 +1,4 @@
+• Settings as pages: Station, Map, Radio, Tabs and shortcuts, Data and developer, each with its own Save
+• Raw GPS (NMEA) and grid-square positions decoded
+• Errors that stop the app are kept in the developer log
+• New separate app, H9 OPS IS, adds APRS-IS; H9 OPS still has no internet permission

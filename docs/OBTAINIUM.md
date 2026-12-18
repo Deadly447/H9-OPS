@@ -45,6 +45,26 @@ The release APKs are signed with this certificate (SHA-256):
 installed app against it: package `io.github.deadly447.h9ops` with this
 fingerprint. If it doesn't match, don't use that APK.
 
+## H9 OPS IS
+
+H9 OPS IS (the APRS-IS edition) is released from the same repository, under
+tags starting `is-v`. To add it as its own app in Obtainium:
+
+1. **Add App**, paste `https://github.com/Deadly447/H9-OPS` again.
+2. Open **Additional options** and set **Filter release titles by regular
+   expression** to `^H9 OPS IS `. Leave **Include prereleases** off (test
+   builds are prereleases).
+3. Tap **Add**, then **Install**. Obtainium now follows only H9 OPS IS
+   releases for this entry.
+
+For H9 OPS itself, nothing changes: its releases stay the repository's
+"latest" release. If your H9 OPS entry ever offers an H9 OPS IS APK, set its
+release title filter to `^H9 OPS \d`.
+
+H9 OPS IS is signed with the same key, package `io.github.deadly447.h9ops.is`.
+Test builds from the `h9ops-is` branch use a different (debug) key: uninstall
+a test build before installing a release.
+
 ## Without Obtainium
 
 Download `H9-OPS-x.y.z.apk` from the
