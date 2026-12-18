@@ -22,6 +22,7 @@ welcome in the issues.
       once. [H9 OPS Desktop](tools/h9flash/) makes them with no command line.
 - [ ] **Weather warnings.** Recognise National Weather Service warning
       bulletins sent over APRS and alert on them, like emergency packets.
+- [x] **Units** (1.3.6): imperial or metric, °F or °C.
 - [x] **Send beacon now over the radio** (1.3.2): your position for everyone,
       once, when you tap it. H9 OPS still never beacons by itself.
 - [x] **Settings as pages** (1.3.0): one page per section, each with its own

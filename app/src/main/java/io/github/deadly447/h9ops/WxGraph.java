@@ -155,7 +155,8 @@ final class WxGraph extends View {
     }
 
     private static String axis(WxHistory.Field f, double v) {
-        if (f == WxHistory.Field.RAIN_1H || f == WxHistory.Field.RAIN_24H) return String.format(Locale.US, "%.2f", v);
+        if (f == WxHistory.Field.RAIN_1H || f == WxHistory.Field.RAIN_24H)
+            return String.format(Locale.US, io.github.deadly447.h9ops.aprs.Units.metric ? "%.1f" : "%.2f", v);
         if (f == WxHistory.Field.PRESSURE) return String.format(Locale.US, "%.0f", v);
         return Long.toString(Math.round(v));
     }

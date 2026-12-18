@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.3.6
+
+### H9 OPS and H9 OPS IS
+
+- **Settings → Units:** imperial (mi, ft, mph, in) or metric (km, m, km/h, mm), and °F or °C,
+  set separately. Speeds, heights, distances, weather and its graphs, alert areas, tracks,
+  position rounding, SmartBeaconing text, the map-size picker, and the map's elevation and
+  contour lines (10 m steps in metric) follow it. Display only: packets, history and exports
+  keep APRS's own units.
+
 ## 1.3.5
 
 ### H9 OPS IS

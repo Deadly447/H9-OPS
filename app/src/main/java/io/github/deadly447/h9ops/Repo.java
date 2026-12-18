@@ -116,6 +116,8 @@ public final class Repo {
         this.ctx = ctx;
         this.prefs = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE);
         dev = DevLog.get(ctx);
+        io.github.deadly447.h9ops.aprs.Units.metric = prefs.getBoolean("units_metric", false);
+        io.github.deadly447.h9ops.aprs.Units.celsius = prefs.getBoolean("units_celsius", false);
         tracks = new Tracks(new File(ctx.getFilesDir(), "tracks"), io);
         messenger = new Messenger(new Messenger.Config() {
             @Override public String myCall() { return Repo.this.myCall(); }
@@ -369,7 +371,7 @@ public final class Repo {
                             PositionShare.Blur blur, int stopHours) {
         if (myCall() == null) return "Set your callsign first";
         AutoPosition.Plan plan = auto.start(peer, minutes, smart, blur, stopHours, System.currentTimeMillis());
-        dev.log("POS", "timed position to " + peer + " started: " + plan.label() + ", " + blur.label
+        dev.log("POS", "timed position to " + peer + " started: " + plan.label() + ", " + blur.label()
                 + (stopHours > 0 ? ", stops after " + stopHours + " h" : ", no stop time"));
         saveAuto();
         changed();
@@ -395,7 +397,7 @@ public final class Repo {
         String err = sendMessage(plan.peer, PositionShare.encode(lat, lon, plan.blur, fixTime));
         if (err != null) auto.failed(plan, now, err);
         else auto.sent(plan, now);
-        dev.log("POS", "timed position to " + plan.peer + (err != null ? " not sent: " + err : " handed to messaging (" + plan.blur.label + ")"));
+        dev.log("POS", "timed position to " + plan.peer + (err != null ? " not sent: " + err : " handed to messaging (" + plan.blur.label() + ")"));
         saveAuto();
         changed();
     }
@@ -404,7 +406,7 @@ public final class Repo {
     void smartFix(AutoPosition.Plan plan, double lat, double lon, long fixTime, double speedMps, double courseDeg) {
         long now = System.currentTimeMillis();
         String why = plan.smart.check(lat, lon, fixTime, speedMps, courseDeg, plan.lastSent, now);
-        String speed = Math.round(plan.smart.mph()) + " mph";
+        String speed = io.github.deadly447.h9ops.aprs.Units.speedMph(plan.smart.mph());
         if (why == null) {
             auto.checked(plan, now);
             dev.log("POS", "smart position to " + plan.peer + ": " + speed + ", not sending yet");
@@ -879,6 +881,14 @@ public final class Repo {
         p.sentRf = rf;
         p.viaIs = is;
         if (!is) p.rxFreq = 0;
+        changed();
+    }
+
+    /** Settings → Units: how measurements and temperatures are shown (display only). */
+    public void setUnits(boolean metric, boolean celsius) {
+        io.github.deadly447.h9ops.aprs.Units.metric = metric;
+        io.github.deadly447.h9ops.aprs.Units.celsius = celsius;
+        prefs.edit().putBoolean("units_metric", metric).putBoolean("units_celsius", celsius).apply();
         changed();
     }
 

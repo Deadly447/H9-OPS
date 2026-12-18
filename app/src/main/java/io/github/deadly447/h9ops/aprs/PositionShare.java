@@ -21,18 +21,22 @@ public final class PositionShare {
 
     /** How much to blur a position: the size of the grid cell it is rounded to. */
     public enum Blur {
-        EXACT("Exact", 0, ""),
-        TENTH_MILE("About 0.1 mile", 0.1 / 60, "0.1mi"),   // 0.1 minute of latitude
-        ONE_MILE("About 1 mile", 1.0 / 60, "1mi"),         // 1 minute
-        TEN_MILES("About 10 miles", 10.0 / 60, "10mi"),    // 10 minutes
-        SIXTY_MILES("About 60 miles", 1.0, "60mi");        // 1 degree
+        EXACT("Exact", "Exact", 0, ""),
+        TENTH_MILE("About 0.1 mile", "About 200 m", 0.1 / 60, "0.1mi"),   // 0.1 minute of latitude
+        ONE_MILE("About 1 mile", "About 2 km", 1.0 / 60, "1mi"),         // 1 minute
+        TEN_MILES("About 10 miles", "About 20 km", 10.0 / 60, "10mi"),   // 10 minutes
+        SIXTY_MILES("About 60 miles", "About 110 km", 1.0, "60mi");      // 1 degree
 
-        public final String label;
+        private final String imperial, metricLabel;
         final double cellDeg;
         final String tag;
 
-        Blur(String label, double cellDeg, String tag) {
-            this.label = label;
+        /** "About 1 mile" / "About 2 km" (Settings → Units). */
+        public String label() { return Units.metric ? metricLabel : imperial; }
+
+        Blur(String imperial, String metricLabel, double cellDeg, String tag) {
+            this.imperial = imperial;
+            this.metricLabel = metricLabel;
             this.cellDeg = cellDeg;
             this.tag = tag;
         }
@@ -105,7 +109,7 @@ public final class PositionShare {
         a.symTable = '/';
         a.symCode = '[';
         a.comment = "Shared with you by message"
-                + (p.blur == Blur.EXACT ? "" : ", rounded to " + p.blur.label.toLowerCase(Locale.US))
+                + (p.blur == Blur.EXACT ? "" : ", rounded to " + p.blur.label().toLowerCase(Locale.US))
                 + (p.timeUtc != null ? ", fix at " + p.timeUtc : "");
         a.raw = raw;
         a.shared = true;

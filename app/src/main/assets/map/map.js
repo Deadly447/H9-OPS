@@ -51,6 +51,7 @@
   function init(c) {
     cfg = c || {};
     document.body.classList.toggle("night", !!cfg.night);
+    window.H9metric = !!cfg.metric;                  // Settings → Units: contours and elevation in metres
     const root = document.documentElement.style;
     if (cfg.accent) root.setProperty("--accent", cfg.accent);
     if (cfg.text) root.setProperty("--text", cfg.text);
@@ -219,7 +220,9 @@
     const c = map.getCenter();
     terrain.elevation(c.lat, c.lng).then((m) => {
       if (seq !== elevSeq) return;
-      $("elev").textContent = m == null ? "▲ —" : "▲ " + Math.round(m * H9terrain.FT).toLocaleString("en-US") + " ft";
+      $("elev").textContent = m == null ? "▲ —" : window.H9metric
+          ? "▲ " + Math.round(m).toLocaleString("en-US") + " m"
+          : "▲ " + Math.round(m * H9terrain.FT).toLocaleString("en-US") + " ft";
     });
   }
 

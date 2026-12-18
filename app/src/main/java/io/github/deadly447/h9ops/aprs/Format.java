@@ -52,7 +52,7 @@ public final class Format {
 
     public static String speedCourse(double knots, double course) {
         StringBuilder sb = new StringBuilder();
-        if (!Double.isNaN(knots)) sb.append(Math.round(knots * 1.15078)).append(" mph");
+        if (!Double.isNaN(knots)) sb.append(Units.speedKnots(knots));
         if (!Double.isNaN(course) && !(course == 0 && (Double.isNaN(knots) || knots == 0))) {
             if (sb.length() > 0) sb.append(' ');
             sb.append("heading ").append(compass(course)).append(" (").append(Math.round(course)).append("°)");
@@ -61,6 +61,6 @@ public final class Format {
     }
 
     public static String altitude(double m) {
-        return Math.round(m * 3.28084) + " ft";
+        return Units.altitude(m);
     }
 }

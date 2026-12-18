@@ -152,7 +152,7 @@ public class TrackService extends Service {
 
     static String summary(Track t) {
         long m = t.durationMs() / 60_000;
-        return String.format(Locale.US, "%.1f mi, %d h %02d min, %d station%s heard", t.distanceM() / 1609.344,
+        return String.format(Locale.US, "%s, %d h %02d min, %d station%s heard", io.github.deadly447.h9ops.aprs.Units.distance(t.distanceM()),
                 m / 60, m % 60, t.stations(), t.stations() == 1 ? "" : "s");
     }
 

@@ -20,7 +20,8 @@ public final class WxHistory {
         RAIN_24H("Rain, past 24 hours", "\"", true),
         WIND_DIR("Wind from", "°", false);
 
-        public final String label, unit;
+        public final String label;
+        private final String unit;
         /** Buckets show the highest value in them (gusts, rain) rather than the average. */
         public final boolean peak;
 
@@ -30,13 +31,34 @@ public final class WxHistory {
             this.peak = peak;
         }
 
-        /** "47°F", "29.97\"", "1012.3 mb". */
+        /** The unit shown, by Settings → Units: "°F" or "°C", " mph" or " km/h", "\"" or " mm". */
+        public String unit() {
+            switch (this) {
+                case TEMP: return Units.tempUnit();
+                case WIND: case GUST: return Units.speedUnit();
+                case RAIN_1H: case RAIN_24H: return Units.rainUnit();
+                default: return unit;
+            }
+        }
+
+        /** A stored value (°F, mph, inches) in the units shown. */
+        public double display(double v) {
+            switch (this) {
+                case TEMP: return Units.temp(v);
+                case WIND: case GUST: return Units.speed(v);
+                case RAIN_1H: case RAIN_24H: return Units.rain(v);
+                default: return v;
+            }
+        }
+
+        /** A value already in display units: "47°F", "29.97\"", "3.0 mm", "1012.3 mb". */
         public String format(double v) {
             if (Double.isNaN(v)) return "–";
             switch (this) {
                 case PRESSURE: return String.format(java.util.Locale.US, "%.1f", v) + unit;
-                case RAIN_1H: case RAIN_24H: return String.format(java.util.Locale.US, "%.2f", v) + unit;
-                default: return Math.round(v) + unit;
+                case RAIN_1H: case RAIN_24H:
+                    return String.format(java.util.Locale.US, Units.metric ? "%.1f" : "%.2f", v) + unit();
+                default: return Math.round(v) + unit();
             }
         }
     }
@@ -57,6 +79,13 @@ public final class WxHistory {
         }
 
         public double get(Field f) { return v[f.ordinal()]; }
+
+        /** This report in the units shown (Settings → Units), for graphs and their numbers. */
+        public Sample display() {
+            Sample d = new Sample(time);
+            for (Field f : Field.values()) d.v[f.ordinal()] = f.display(v[f.ordinal()]);
+            return d;
+        }
 
         public static Sample of(long time, AprsPacket.Weather w) {
             return new Sample(time)

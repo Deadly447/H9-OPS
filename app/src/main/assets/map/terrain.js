@@ -10,8 +10,18 @@
   const MIN_ZOOM = 9;                 // below this, shading and contours are noise at phone size
   const CACHE = 48;                   // decoded elevation tiles kept
 
-  // Contour spacing by map zoom, feet; every fifth line is an index line.
+  // Units for contours (Settings → Units): feet, or metres when window.H9metric is set.
+  function unitScale() { return window.H9metric ? 1 : FT; }
+
+  // Contour spacing by map zoom, in those units; every fifth line is an index line.
   function interval(z) {
+    if (window.H9metric) {
+      if (z >= 14) return 10;
+      if (z >= 13) return 20;
+      if (z >= 11) return 50;
+      if (z >= 10) return 100;
+      return 250;
+    }
     if (z >= 14) return 40;
     if (z >= 13) return 80;
     if (z >= 11) return 200;
@@ -190,13 +200,13 @@
       }
       g.putImageData(img, 0, 0);
 
-      // Contour lines (marching squares over the grid, in feet).
-      const step = interval(z), index = step * 5;
+      // Contour lines (marching squares over the grid, in feet or metres).
+      const step = interval(z), index = step * 5, U = unitScale();
       const minor = new Path2D(), major = new Path2D();
       for (let j = 0; j < G - 1; j++) {
         for (let i = 0; i < G - 1; i++) {
           const o = j * G + i;
-          const tl0 = grid[o] * FT, tr = grid[o + 1] * FT, br = grid[o + G + 1] * FT, bl = grid[o + G] * FT;
+          const tl0 = grid[o] * U, tr = grid[o + 1] * U, br = grid[o + G + 1] * U, bl = grid[o + G] * U;
           if (!(isFinite(tl0) && isFinite(tr) && isFinite(br) && isFinite(bl))) continue;
           const lo = Math.min(tl0, tr, br, bl), hi = Math.max(tl0, tr, br, bl);
           if (hi - lo < 1e-6) continue;

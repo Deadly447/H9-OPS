@@ -210,6 +210,7 @@ final class MapPane {
         }
         String online = Flavor.onlineMapJson(act);           // H9 OPS IS only
         if (online != null) sb.append(",\"online\":").append(online);
+        sb.append(",\"metric\":").append(io.github.deadly447.h9ops.aprs.Units.metric);
         sb.append(",\"night\":").append(Ui.night)
                 .append(",\"accent\":").append(MapJson.q(css(Ui.accent)))
                 .append(",\"text\":").append(MapJson.q(css(Ui.text)))

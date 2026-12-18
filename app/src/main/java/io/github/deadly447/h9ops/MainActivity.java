@@ -712,6 +712,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         list.addAll(Flavor.settingsSections(this));             // H9 OPS IS: APRS-IS
         list.add(BeaconPage.section(this));
         list.add(SettingsPages.section("Map", this::mapSummary, (a, box) -> mapPage(box)));
+        list.add(SettingsPages.section("Units", this::unitsSummary, (a, box) -> unitsPage(box)));
         list.add(SettingsPages.section("Radio", this::radioSummary, (a, box) -> radioPage(box)));
         list.add(SettingsPages.action("Tabs and shortcuts", () -> "the tab bar, tool buttons and ⋮ menu",
                 this::shortcutsDialog));
@@ -735,6 +736,46 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private String offlineSummary() {
         String off = MapPane.mapFile(this).isFile() ? "offline map loaded" : "no offline map";
         return MapPane.terrainFile(this).isFile() ? off + ", terrain" : off;
+    }
+
+    private String unitsSummary() {
+        return (io.github.deadly447.h9ops.aprs.Units.metric ? "Metric (km, m, km/h, mm)" : "Imperial (mi, ft, mph, in)")
+                + " · " + io.github.deadly447.h9ops.aprs.Units.tempUnit();
+    }
+
+    private Supplier<String> unitsPage(LinearLayout box) {
+        box.addView(SettingsPages.heading(this, "MEASUREMENTS"));
+        android.widget.RadioGroup m = new android.widget.RadioGroup(this);
+        android.widget.RadioButton imp = new android.widget.RadioButton(this), met = new android.widget.RadioButton(this);
+        imp.setId(5000);
+        imp.setText("Imperial: miles, feet, mph, inches");
+        met.setId(5001);
+        met.setText("Metric: kilometres, metres, km/h, millimetres");
+        m.addView(imp);
+        m.addView(met);
+        m.check(io.github.deadly447.h9ops.aprs.Units.metric ? 5001 : 5000);
+        box.addView(m);
+        box.addView(SettingsPages.heading(this, "TEMPERATURE"));
+        android.widget.RadioGroup t = new android.widget.RadioGroup(this);
+        android.widget.RadioButton f = new android.widget.RadioButton(this), c = new android.widget.RadioButton(this);
+        f.setId(5100);
+        f.setText("°F (Fahrenheit)");
+        c.setId(5101);
+        c.setText("°C (Celsius)");
+        t.addView(f);
+        t.addView(c);
+        t.check(io.github.deadly447.h9ops.aprs.Units.celsius ? 5101 : 5100);
+        box.addView(t);
+        box.addView(SettingsPages.whatsThis(this, "Only what you see changes: speeds, heights, distances, weather, "
+                + "graphs, alert areas, tracks and the map's elevation and contour lines. Packets, history and exports "
+                + "keep APRS's own units, so switching back and forth loses nothing. Pressure is in mb (hPa) either way."));
+        return () -> {
+            boolean metric = m.getCheckedRadioButtonId() == 5001, celsius = t.getCheckedRadioButtonId() == 5101;
+            boolean mapChanged = metric != io.github.deadly447.h9ops.aprs.Units.metric;
+            repo.setUnits(metric, celsius);
+            if (mapChanged) reloadMap();
+            return null;
+        };
     }
 
     private String radioSummary() {
@@ -1347,7 +1388,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 b.setMaxWidth((int) (getResources().getDisplayMetrics().widthPixels * 0.78));
                 if (pos != null) {
                     String where = Format.dm(pos.lat, pos.lon);
-                    String how = (pos.blur == PositionShare.Blur.EXACT ? "exact" : pos.blur.label.toLowerCase(Locale.US))
+                    String how = (pos.blur == PositionShare.Blur.EXACT ? "exact" : pos.blur.label().toLowerCase(Locale.US))
                             + " · tap for the map";
                     b.setText("📍 " + where + "\n" + how);
                     b.setTypeface(Ui.mono());
@@ -1403,7 +1444,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         for (int i = 0; i < blurs.length; i++) {
             android.widget.RadioButton rb = new android.widget.RadioButton(this);
             rb.setId(1000 + i);
-            rb.setText(blurs[i].label + (i == 0 ? " (exact GPS position)" : " (rounded)"));
+            rb.setText(blurs[i].label() + (i == 0 ? " (exact GPS position)" : " (rounded)"));
             g.addView(rb);
         }
         g.check(1000 + prefsBlur());
@@ -1461,7 +1502,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             if (id >= 2900) {
                 SmartBeacon.Profile sp = profiles[id - 2900];
                 everyHelp.setText(sp.label + ": checks the GPS every " + (sp.checkMs / 60_000) + " min and sends every "
-                        + (sp.fastMs / 60_000) + " min at " + Math.round(sp.fastMph) + " mph or faster, less often when "
+                        + (sp.fastMs / 60_000) + " min at " + io.github.deadly447.h9ops.aprs.Units.speedMph(sp.fastMph) + " or faster, less often when "
                         + "slower, every " + (sp.slowMs / 60_000) + " min when stopped, and soon after a turn or a stop.");
                 everyHelp.setVisibility(View.VISIBLE);
             } else everyHelp.setVisibility(View.GONE);
@@ -1473,7 +1514,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         for (int i = 0; i < blurs.length; i++) {
             android.widget.RadioButton rb = new android.widget.RadioButton(this);
             rb.setId(1000 + i);
-            rb.setText(blurs[i].label);
+            rb.setText(blurs[i].label());
             prec.addView(rb);
         }
         prec.check(1000 + (now != null ? now.blur.ordinal() : prefsBlur()));
@@ -1490,7 +1531,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         box.addView(label("How precise:")); box.addView(prec);
         box.addView(label("Stop:")); box.addView(stop);
         if (now != null) {
-            TextView st = label("Now: " + now.label() + ", " + now.blur.label.toLowerCase(Locale.US)
+            TextView st = label("Now: " + now.label() + ", " + now.blur.label().toLowerCase(Locale.US)
                     + (now.until == 0 ? ", until turned off" : ", until " + hhmm(now.until))
                     + (now.lastSent > 0 ? ". Last sent " + hhmm(now.lastSent) : "")
                     + (now.problem != null ? ". " + now.problem : "") + ".");
@@ -1602,7 +1643,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
 
     private void sendFix(String peer, PositionShare.Blur blur, android.location.Location l) {
         String text = PositionShare.encode(l.getLatitude(), l.getLongitude(), blur, l.getTime());
-        repo.dev.log("POS", "position to " + peer + " (" + blur.label + "): fix from " + l.getProvider()
+        repo.dev.log("POS", "position to " + peer + " (" + blur.label() + "): fix from " + l.getProvider()
                 + (l.hasAccuracy() ? ", accuracy ±" + Math.round(l.getAccuracy()) + " m" : "")
                 + ", age " + Math.max(0, (System.currentTimeMillis() - l.getTime()) / 1000) + " s");
         String err = repo.sendMessage(peer, text);
@@ -1915,8 +1956,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         List<String> bits = new ArrayList<>();
         if (!Double.isNaN(w.wind)) {
             String dir = Double.isNaN(w.dir) || w.wind < 1 ? "" : Format.compass(w.dir) + " ";
-            bits.add(w.wind < 1 ? "Calm" : "Wind " + dir + Math.round(w.wind) + " mph"
-                    + (!Double.isNaN(w.gust) && w.gust > w.wind + 2 ? ", gusts " + Math.round(w.gust) : ""));
+            bits.add(w.wind < 1 ? "Calm" : "Wind " + dir + io.github.deadly447.h9ops.aprs.Units.speedMph(w.wind)
+                    + (!Double.isNaN(w.gust) && w.gust > w.wind + 2 ? ", gusts " + Math.round(io.github.deadly447.h9ops.aprs.Units.speed(w.gust)) : ""));
         }
         if (!Double.isNaN(w.hum)) bits.add(Math.round(w.hum) + "% humidity");
         if (!bits.isEmpty()) {
@@ -1928,14 +1969,14 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         }
         row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         TextView temp = new TextView(this);
-        temp.setText(Double.isNaN(w.temp) ? "–" : Math.round(w.temp) + "°");
+        temp.setText(Double.isNaN(w.temp) ? "–" : io.github.deadly447.h9ops.aprs.Units.tempF(w.temp));
         temp.setTextSize(30);
         temp.setTypeface(Ui.monoBold());
         temp.setTextColor(Ui.text);
         temp.setPadding(dp(12), 0, 0, 0);
         row.addView(temp);
         row.setContentDescription(w.name + (w.place != null ? ", " + w.place : "") + ", "
-                + (Double.isNaN(w.temp) ? "no temperature" : Math.round(w.temp) + " degrees") + ". " + String.join(", ", bits));
+                + (Double.isNaN(w.temp) ? "no temperature" : Math.round(io.github.deadly447.h9ops.aprs.Units.temp(w.temp)) + " degrees") + ". " + String.join(", ", bits));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = dp(8);
@@ -2000,7 +2041,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         long to = System.currentTimeMillis(), from = to - WX_RANGES[range];
         int n = WX_BUCKETS[range];
         List<WxHistory.Sample> in = new ArrayList<>();
-        for (WxHistory.Sample x : all) if (x.time >= from) in.add(x);
+        for (WxHistory.Sample x : all) if (x.time >= from) in.add(x.display());   // in the units chosen
         if (in.isEmpty()) {
             status.setText("No weather reports from " + name + " in the last " + WX_RANGE_NAMES[range]
                     + (all.isEmpty() ? "." : ". Try a longer time."));
@@ -2239,7 +2280,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             LinearLayout row = new LinearLayout(this);
             row.setGravity(Gravity.CENTER_VERTICAL);
             TextView t = new TextView(this);
-            t.setText("⚑ " + a.name + " · " + String.format(Locale.US, "%.2g mi", a.radiusM / io.github.deadly447.h9ops.aprs.Alerts.M_PER_MILE)
+            t.setText("⚑ " + a.name + " · " + io.github.deadly447.h9ops.aprs.Units.miles(a.radiusM / io.github.deadly447.h9ops.aprs.Alerts.M_PER_MILE)
                     + " · " + (a.calls.isEmpty() ? "any station" : String.join(" ", a.calls)));
             t.setTextColor(Ui.text);
             t.setTextSize(14);
@@ -2280,7 +2321,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         for (int i = 0; i < r.length; i++) {
             android.widget.RadioButton rb = new android.widget.RadioButton(this);
             rb.setId(2000 + i);
-            rb.setText((r[i] < 1 ? String.format(Locale.US, "%.2g", r[i]) : String.format(Locale.US, "%.0f", r[i])) + " mi");
+            rb.setText(io.github.deadly447.h9ops.aprs.Units.miles(r[i]));
             g.addView(rb);
         }
         g.check(2002);
@@ -2753,7 +2794,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         for (int i = 0; i < io.github.deadly447.h9ops.map.MapRecipe.MILES.length; i++) {
             android.widget.RadioButton rb = new android.widget.RadioButton(this);
             rb.setId(4000 + i);
-            rb.setText(io.github.deadly447.h9ops.map.MapRecipe.MILES[i] + " mi");
+            rb.setText(io.github.deadly447.h9ops.aprs.Units.miles(io.github.deadly447.h9ops.map.MapRecipe.MILES[i]));
             area.addView(rb);
         }
         Runnable update = () -> {
@@ -2768,7 +2809,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 current[0] = terrain ? io.github.deadly447.h9ops.map.MapRecipe.terrainCommand(cLat, cLon, miles)
                         : io.github.deadly447.h9ops.map.MapRecipe.command(cLat, cLon, miles, System.currentTimeMillis());
                 cmd.setText(current[0]);
-                size.setText("A box " + miles + " miles each way from " + String.format(Locale.US, "%.2f, %.2f", cLat, cLon)
+                size.setText("A box " + io.github.deadly447.h9ops.aprs.Units.miles(miles) + " each way from " + String.format(Locale.US, "%.2f, %.2f", cLat, cLon)
                         + (mp.contains("lat") ? " (where the map was last looking)" : " (this phone's last GPS fix)")
                         + ". The file will be " + (terrain ? io.github.deadly447.h9ops.map.MapRecipe.roughTerrainSize(miles)
                         : io.github.deadly447.h9ops.map.MapRecipe.roughSize(miles)) + ".");

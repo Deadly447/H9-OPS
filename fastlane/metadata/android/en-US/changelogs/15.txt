@@ -1,0 +1,1 @@
+Settings → Units: imperial or metric, and °F or °C, for speeds, heights, distances, weather, graphs, tracks and the map.

@@ -81,16 +81,16 @@ public final class AprsPacket {
 
         public String summary() {
             StringBuilder sb = new StringBuilder();
-            if (!Double.isNaN(tempF)) sb.append(Math.round(tempF)).append("°F ");
+            if (!Double.isNaN(tempF)) sb.append(Units.tempF(tempF)).append(" ");
             if (!Double.isNaN(windMph)) {
                 sb.append("wind ");
                 if (!Double.isNaN(windDir)) sb.append(Format.compass(windDir)).append(' ');
-                sb.append(Math.round(windMph)).append(" mph ");
+                sb.append(Units.speedMph(windMph)).append(" ");
             }
-            if (!Double.isNaN(gustMph)) sb.append("gust ").append(Math.round(gustMph)).append(" ");
+            if (!Double.isNaN(gustMph)) sb.append("gust ").append(Math.round(Units.speed(gustMph))).append(" ");
             if (!Double.isNaN(humidity)) sb.append(Math.round(humidity)).append("% RH ");
             if (!Double.isNaN(pressureMb)) sb.append(String.format("%.1f mb ", pressureMb));
-            if (!Double.isNaN(rain24hIn)) sb.append(String.format("rain24h %.2f\" ", rain24hIn));
+            if (!Double.isNaN(rain24hIn)) sb.append("rain24h ").append(Units.rainIn(rain24hIn)).append(" ");
             return sb.toString().trim();
         }
     }

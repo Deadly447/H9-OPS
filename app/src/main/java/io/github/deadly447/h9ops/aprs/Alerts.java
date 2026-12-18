@@ -213,9 +213,7 @@ public final class Alerts {
     }
 
     static String distance(double m) {
-        double mi = m / M_PER_MILE;
-        return mi < 0.1 ? String.format(Locale.US, "%.0f ft", m * 3.28084)
-                : String.format(Locale.US, mi < 10 ? "%.1f mi" : "%.0f mi", mi);
+        return Units.distance(m);
     }
 
     public static double metres(double lat1, double lon1, double lat2, double lon2) {
