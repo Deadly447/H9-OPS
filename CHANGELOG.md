@@ -1,5 +1,12 @@
 # Changelog
 
+## APRS decoder beta (D7beta1)
+
+- **`APRS-1.0.15-D7beta1.bin`**: TIDRADIO's APRS chip firmware 1.0.15 with the rewritten "D7"
+  packet decoder, tested on real APRS traffic since November. Optional; flashed on Windows with
+  PTT + 7 and H9 OPS Desktop's APRS CHIP tab or H9 APRS Updater. APRS Info shows `D7beta1`.
+  Details and how to go back: [firmware/README.md](firmware/README.md#aprs-decoder-beta-aprs-chip).
+
 ## H9 OPS Desktop 0.6.1
 
 - **APRS CHIP tab updates the APRS chip on Windows.** Pick the radio's COM port (the TD-H9 is

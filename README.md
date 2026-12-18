@@ -43,6 +43,7 @@ as a message to one station, when you tap 📍 or on a timer you set.
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
 | **H9 OPS app** | `H9-OPS-x.y.z.apk` from the [latest release](https://github.com/Deadly447/H9-OPS/releases/latest) | the Android phone |
+| **H9 OPS APRS decoder, beta** (optional) | [`APRS-1.0.15-D7beta1.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15-D7beta1.bin) | the radio's separate APRS chip: a better packet decoder ([details](firmware/README.md#aprs-decoder-beta-aprs-chip)) |
 | **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
 
 You also need a **USB-C data cable** (one that carries data, not just charge). On Windows, CHIRP
@@ -89,7 +90,8 @@ mode is built into the radio's chip, so it can always be retried. More in
 (*Menu → Radio Info → APRS Info*). To update it on Windows: radio off, hold **PTT + 7** while
 turning it on, then use H9 OPS Desktop's **APRS CHIP** tab (pick the TD-H9's COM port, tick
 PTT + 7, **UPDATE**), or [H9 APRS Updater](tools/aprs-updater/). On Linux the tab checks the
-`.bin` only, for now.
+`.bin` only, for now. The [APRS decoder beta](firmware/README.md#aprs-decoder-beta-aprs-chip),
+`APRS-1.0.15-D7beta1.bin`, is flashed this way.
 
 ### 4. Install CHIRP and the H9 OPS driver
 

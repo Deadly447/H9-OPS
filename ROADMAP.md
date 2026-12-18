@@ -76,6 +76,9 @@ internet permission for that, and having none is one of its promises.
       transmissions, set from the radio or CHIRP.
 - [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
       (0.6.1) and H9 APRS Updater.
+- [x] **APRS decoder beta (D7beta1):** a better packet decoder for the APRS
+      chip, public as a beta.
+- [ ] **APRS decoder out of beta:** after field reports from more radios.
 - [ ] **APRS chip updates from Linux.** Under investigation: an update from
       Linux leaves the radio at *APRS Info: Querying...* (Windows fixes it),
       though USB captures of both look the same. Once found, the APRS CHIP tab
