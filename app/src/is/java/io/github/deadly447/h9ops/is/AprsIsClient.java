@@ -71,6 +71,12 @@ public final class AprsIsClient {
     private volatile OutputStream out;
     private Thread thread;
     private volatile State state = State.OFF;
+    /** Sends happen here, never on the caller's thread: Android stops the app for network use on the main thread. */
+    private final java.util.concurrent.ExecutorService writer = java.util.concurrent.Executors.newSingleThreadExecutor(r -> {
+        Thread t = new Thread(r, "aprs-is-send");
+        t.setDaemon(true);
+        return t;
+    });
 
     public AprsIsClient(Config cfg, Listener listener) {
         this.cfg = cfg;
@@ -90,6 +96,7 @@ public final class AprsIsClient {
         closeSocket();
         Thread t = thread;
         if (t != null) t.interrupt();
+        writer.shutdown();
         setState(State.OFF, "off");
     }
 
@@ -105,13 +112,24 @@ public final class AprsIsClient {
     public boolean send(String line) {
         if (!verified() || line == null || line.isEmpty() || line.startsWith("#")
                 || line.indexOf('\r') >= 0 || line.indexOf('\n') >= 0) return false;
-        return write(line);
+        return writeLater(line);
     }
 
     /** Changes the server-side filter on the open connection (#filter command). */
     public boolean setFilter(String filter) {
         if (state != State.CONNECTED || filter == null) return false;
-        return write("#filter " + filter);
+        return writeLater("#filter " + filter);
+    }
+
+    /** Queues a line for the send thread; true if it was queued on an open connection. */
+    private boolean writeLater(String line) {
+        if (out == null) return false;
+        try {
+            writer.execute(() -> write(line));
+            return true;
+        } catch (java.util.concurrent.RejectedExecutionException e) {     // stopped
+            return false;
+        }
     }
 
     private boolean write(String line) {
