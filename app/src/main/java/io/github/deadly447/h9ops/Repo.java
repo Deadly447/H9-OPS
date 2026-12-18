@@ -29,6 +29,7 @@ import java.util.Set;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import io.github.deadly447.h9ops.aprs.AprsPacket;
+import io.github.deadly447.h9ops.aprs.Units;
 import io.github.deadly447.h9ops.aprs.Alerts;
 import io.github.deadly447.h9ops.aprs.Broadcasts;
 import io.github.deadly447.h9ops.aprs.BulletinBoard;
@@ -116,8 +117,8 @@ public final class Repo {
         this.ctx = ctx;
         this.prefs = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE);
         dev = DevLog.get(ctx);
-        io.github.deadly447.h9ops.aprs.Units.metric = prefs.getBoolean("units_metric", false);
-        io.github.deadly447.h9ops.aprs.Units.celsius = prefs.getBoolean("units_celsius", false);
+        Units.metric = prefs.getBoolean("units_metric", false);
+        Units.celsius = prefs.getBoolean("units_celsius", false);
         tracks = new Tracks(new File(ctx.getFilesDir(), "tracks"), io);
         messenger = new Messenger(new Messenger.Config() {
             @Override public String myCall() { return Repo.this.myCall(); }
@@ -406,7 +407,7 @@ public final class Repo {
     void smartFix(AutoPosition.Plan plan, double lat, double lon, long fixTime, double speedMps, double courseDeg) {
         long now = System.currentTimeMillis();
         String why = plan.smart.check(lat, lon, fixTime, speedMps, courseDeg, plan.lastSent, now);
-        String speed = io.github.deadly447.h9ops.aprs.Units.speedMph(plan.smart.mph());
+        String speed = Units.speedMph(plan.smart.mph());
         if (why == null) {
             auto.checked(plan, now);
             dev.log("POS", "smart position to " + plan.peer + ": " + speed + ", not sending yet");
@@ -886,8 +887,8 @@ public final class Repo {
 
     /** Settings → Units: how measurements and temperatures are shown (display only). */
     public void setUnits(boolean metric, boolean celsius) {
-        io.github.deadly447.h9ops.aprs.Units.metric = metric;
-        io.github.deadly447.h9ops.aprs.Units.celsius = celsius;
+        Units.metric = metric;
+        Units.celsius = celsius;
         prefs.edit().putBoolean("units_metric", metric).putBoolean("units_celsius", celsius).apply();
         changed();
     }

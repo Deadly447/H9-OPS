@@ -663,6 +663,11 @@ developer**.
 opens its own page with its own **Save**; leaving with unsaved changes asks
 first. Longer explanations are behind **What's this?**.
 
+**Units:** imperial (mi, ft, mph, in) or metric (km, m, km/h, mm), and °F or
+°C, set separately. Speeds, heights, distances, weather and its graphs, alert
+areas, tracks and the map's elevation and contour lines follow it. Only the
+display changes: packets, history and exports keep APRS's own units.
+
 True black, amber accent, callsigns in JetBrains Mono. **⋮ → Night red**
 switches everything to red for use in the dark. The font is bundled under the
 SIL Open Font License (`app/src/main/assets/fonts/OFL.txt`).
