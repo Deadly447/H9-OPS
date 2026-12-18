@@ -45,6 +45,10 @@ permission.
       Optional, off by default: sending to APRS-IS (messages, acks, objects,
       bulletins, shared positions) and a position beacon (rounding optional).
       Default server rotate.aprs2.net, or your own.
+- [ ] **Online map as the main map** (in testing): OpenStreetMap by default
+      (or USGS Topo, or your own tile server), with your offline map file
+      underneath wherever there's no online tile. Tiles you've looked at stay on
+      the phone (200 MB by default) and keep working without the internet.
 - [ ] **Releases of H9 OPS IS** next to H9 OPS's, installable with Obtainium.
 - [ ] **Keeps running with the app closed** (in the background service, like
       the radio connection).
