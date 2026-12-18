@@ -866,10 +866,18 @@ public final class Repo {
         addFrame(now, ax25, true, gate);
     }
 
-    private void addFrame(long now, byte[] ax25, boolean viaIs, String gate) {
+    /** H9 OPS IS: our own beacon, sent to APRS-IS (the server doesn't send it back), on our list, map and log. */
+    public void addMyIsBeacon(long now, byte[] ax25) {
+        AprsPacket p = addFrame(now, ax25, true, null);
+        if (p == null) return;
+        p.mine = true;
+        changed();
+    }
+
+    private AprsPacket addFrame(long now, byte[] ax25, boolean viaIs, String gate) {
         if (!viaIs) lastFrameAt = System.currentTimeMillis();
         AprsPacket p = store.add(now, ax25);
-        if (p == null) return;
+        if (p == null) return null;
         if (viaIs) {
             p.viaIs = true;
             p.isGate = gate;
@@ -902,6 +910,7 @@ public final class Repo {
             else saveMessages();
         }
         changed();
+        return p;
     }
 
     // ---- batches (H9 OPS IS: APRS-IS brings many packets a second) ----

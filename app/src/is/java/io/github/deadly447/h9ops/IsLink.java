@@ -326,6 +326,7 @@ final class IsLink {
                     cse, spd, alt);
             byte[] f = Ax25.encode(call, Messenger.TOCALL, Collections.emptyList(), info.getBytes(StandardCharsets.US_ASCII));
             boolean ok = client.send(Tnc2.forIs(f));
+            if (ok) repo.addMyIsBeacon(now, f);                  // show it here too: APRS-IS doesn't send it back
             lastBeacon = now;
             lastBeaconResult = ok ? "sent" : "not sent";
             repo.dev.log("IS", "beacon " + lastBeaconResult + " (" + why + ")");
