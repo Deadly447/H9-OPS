@@ -2,7 +2,7 @@ name: H9 OPS Desktop (Windows)
 
 # Builds H9-OPS-Desktop.exe on a Windows machine, after running every h9flash test there
 # (simulated radio, the Windows SCSI pass-through, the window, and read-only checks against the
-# machine's own disks, the map maker), then starts the .exe once to be sure it opens and reaches
+# machine's own disks, the map maker, the APRS chip file checks), then starts the .exe once to be sure it opens and reaches
 # the map servers. A new VERSION in tools/h9flash/h9flash_gui.py publishes an "H9 OPS Desktop"
 # release with the .exe and its SHA-256.
 # That release is never marked Latest, so the app's own releases stay on top.
@@ -64,6 +64,7 @@ jobs:
           if (-not $p.WaitForExit(120000)) { $p.Kill(); throw "the .exe didn't finish its self-test" }
           Get-Content $out
           if (-not ((Get-Content $out -Raw) -like "*estimate ok*")) { throw "the .exe couldn't reach the map servers" }
+          if (-not ((Get-Content $out -Raw) -like "*aprs page ok*")) { "::error title=self-test::the APRS CHIP tab didn't start"; throw "the APRS CHIP tab didn't start" }
           if (-not ((Get-Content $out -First 1) -like "ok *")) { "::error title=self-test::$(Get-Content $out -Raw)"; throw "self-test failed" }
 
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
@@ -84,7 +85,7 @@ jobs:
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
           "$hash  H9-OPS-Desktop.exe" | Out-File -Encoding ascii SHA256SUMS.txt
           $notes = @"
-          **H9 OPS Desktop $ver**: back up and update the TD-H9's main firmware, and make offline maps for H9 OPS.
+          **H9 OPS Desktop $ver**: back up and update the TD-H9's main firmware, check APRS chip files, and make offline maps for H9 OPS.
 
           - **Windows:** download ``H9-OPS-Desktop.exe`` below and run it (flashing needs administrator: use Restart as administrator on the Firmware tab). SHA-256 ``$hash``.
           - **Linux:** ``bash tools/h9flash/install.sh`` from the repository.

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """H9 OPS Desktop: the firmware flasher (h9flash) and the map maker (h9maps) in one window, on
-Linux and Windows. Firmware tab below; the Maps tab is h9maps_gui.py.
+Linux and Windows. Firmware tab below; the APRS CHIP tab is h9aprs_gui.py (Linux), the Maps tab
+h9maps_gui.py.
 
 Open a .fw file, put the radio in update mode (off, USB-C cable in, hold PTT + 3 while turning
 it on), and the window finds it. Probe asks the radio its name and nothing else; Read info
@@ -32,10 +33,11 @@ from tkinter import filedialog, font as tkfont, ttk
 
 sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import h9flash as hf  # noqa: E402
+import h9aprs_gui  # noqa: E402
 import h9maps_gui  # noqa: E402
 
 APP = "H9 OPS Desktop"
-VERSION = "0.5.0"
+VERSION = "0.6.0"
 
 # the H9 OPS desktop look
 BG, SURFACE, BORDER, CHIP = "#000000", "#0D0D0D", "#262626", "#333333"
@@ -129,13 +131,16 @@ def age(mtime, now=None):
     return time.strftime("%b %d", time.localtime(mtime))
 
 
-def zenity_args(zenity, save, title, initial):
-    """Ubuntu's file window: open a .fw, or save a backup."""
+FW_TYPES = (("TD-H9 firmware (*.fw)", "*.fw *.FW"),)
+
+
+def zenity_args(zenity, save, title, initial, types=FW_TYPES):
+    """Ubuntu's file window: open a file of the given types, or save a backup."""
     a = [zenity, "--file-selection", f"--title={title}", f"--filename={initial}"]
     if save:
         a.append("--save")
     else:
-        a += ["--file-filter=TD-H9 firmware (*.fw) | *.fw *.FW", "--file-filter=All files | *"]
+        a += [f"--file-filter={label} | {pats}" for label, pats in types] + ["--file-filter=All files | *"]
     return a
 
 
@@ -257,7 +262,7 @@ class App:
         self.pages_box = tk.Frame(self.root, bg=BG)
         self.pages_box.pack(fill="x")
         self.pages, self.tab_buttons = {}, {}
-        for key, label in (("firmware", "FIRMWARE"), ("maps", "MAPS")):
+        for key, label in (("firmware", "FIRMWARE"), ("aprs", "APRS CHIP"), ("maps", "MAPS")):
             b = tk.Button(tabs, text=label, command=lambda k=key: self.show_page(k), font=self.f_bold,
                           relief="flat", bd=0, highlightthickness=0, padx=16, pady=6, cursor="hand2",
                           bg=SURFACE, fg=MUTED, activebackground=BORDER, activeforeground=TEXT)
@@ -339,6 +344,7 @@ class App:
         self.l_pct = tk.Label(prow, text="", bg=SURFACE, fg=TEXT, font=self.f_body, width=5, anchor="e")
         self.l_pct.pack(side="left")
 
+        self.aprs = h9aprs_gui.AprsPage(self, self.pages["aprs"], FW_ROOTS)
         self.maps = h9maps_gui.MapsPage(self, self.pages["maps"])
         self.show_page(self.config.get("page", "firmware"))
 
@@ -356,6 +362,7 @@ class App:
         self.t_log.pack(side="left", fill="both", expand=True)
         for tag, col in (("ok", OK), ("err", RED), ("warn", WARN), ("muted", MUTED), ("accent", ACCENT)):
             self.t_log.tag_configure(tag, foreground=col)
+        self.aprs.start()
 
     # ---------------------------------------------------------------- helpers
     colors = {"BG": BG, "SURFACE": SURFACE, "BORDER": BORDER, "CHIP": CHIP, "TEXT": TEXT, "MUTED": MUTED,
@@ -701,7 +708,7 @@ class App:
         self._run(f"check {os.path.basename(path)}", self._task_check_fw, path)
 
     # ---------------------------------------------------------------- file windows
-    def _pick(self, save, title, initial, done):
+    def _pick(self, save, title, initial, done, types=FW_TYPES):
         """Ubuntu's file window (zenity), or Tk's if zenity isn't installed; done(path or None)."""
         zen = None if hf.IS_WINDOWS else shutil.which("zenity")
         if not zen:
@@ -712,12 +719,12 @@ class App:
             else:
                 path = filedialog.askopenfilename(parent=self.root, title=title,
                                                   initialdir=os.path.dirname(initial),
-                                                  filetypes=[("TD-H9 firmware", "*.fw"), ("All files", "*")])
+                                                  filetypes=list(types) + [("All files", "*")])
             done(path or None)
             return
         self.picking = True
         self._refresh()
-        proc = subprocess.Popen(zenity_args(zen, save, title, initial), stdout=subprocess.PIPE,
+        proc = subprocess.Popen(zenity_args(zen, save, title, initial, types), stdout=subprocess.PIPE,
                                 stderr=subprocess.DEVNULL, stdin=subprocess.DEVNULL, text=True)
 
         def poll():
@@ -834,7 +841,14 @@ class App:
         return answer["v"]
 
     def _on_close(self):
-        if self.writing:
+        if getattr(self, "aprs", None) and self.aprs.working:
+            if not self._ask("Updating the APRS chip", "The APRS chip is being updated right now.",
+                             "Closing cuts it off part way: the APRS side won't work until the update is run "
+                             "again (radio in APRS update mode, PTT + 7).", "CLOSE ANYWAY", "KEEP GOING",
+                             danger=True, default_yes=False):
+                return
+            self.aprs.stop.set()
+        elif self.writing:
             if not self._ask("Writing to the radio", "The radio is being written right now.",
                              "Closing can leave it without working firmware (fixable by running the update "
                              "again with the radio still in update mode).", "CLOSE ANYWAY", "KEEP WRITING",
@@ -870,6 +884,10 @@ def selftest(out_path):
     app.maps.v_place.set("37.87, -109.34")
     root.update()
     maps_ok = app.maps.area is not None and str(app.maps.b_make.cget("state")) == "normal"
+    app.show_page("aprs")
+    root.update()
+    aprs = (f"aprs page ok: ports {[p for p, _ in app.aprs.ports]}, "
+            f"file {os.path.basename(app.aprs.fw.path) if app.aprs.fw else 'none'}")
     app.show_page("firmware")
     try:                                         # the map servers, over HTTPS, from inside the .exe
         import h9maps as M
@@ -878,7 +896,7 @@ def selftest(out_path):
     except Exception as ex:
         net = f"street map estimate FAILED: {type(ex).__name__}: {ex}"
     lines = [f"ok {APP} {VERSION} (flasher {hf.VERSION})", f"platform {sys.platform}", f"admin {hf.is_admin()}",
-             f"maps page {'ok' if maps_ok else 'NOT READY'}: {app.maps.l_area.cget('text')}", net,
+             f"maps page {'ok' if maps_ok else 'NOT READY'}: {app.maps.l_area.cget('text')}", aprs, net,
              f"title {root.title()}", f"radio {radio}", f"recent {len(app.recent)}",
              "log " + app.t_log.get("1.0", "end").strip().replace("\n", " | ")]
     root.destroy()

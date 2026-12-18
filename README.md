@@ -39,10 +39,11 @@ as a message to one station, when you tap 📍 or on a timer you set.
 |---|---|---|
 | **H9 OPS firmware P2.4** | [`TD-H9-V1.0.38.P2.4.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.4.fw) | the radio |
 | **Official TD-H9 firmware V1.0.38** | [`TD-H9-V1.0.38.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.fw) | going back to stock, if you ever want to |
-| **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.5.0/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
+| **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.0/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
 | **H9 OPS app** | `H9-OPS-x.y.z.apk` from the [latest release](https://github.com/Deadly447/H9-OPS/releases/latest) | the Android phone |
+| **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
 
 You also need a **USB-C data cable** (one that carries data, not just charge). On Windows, CHIRP
 works most reliably with a **K1 programming cable** instead of the radio's USB-C port.
@@ -83,6 +84,12 @@ Then open **H9 OPS Desktop** from the app menu.
 If anything goes wrong, just put the radio in update mode again and click UPDATE again: update
 mode is built into the radio's chip, so it can always be retried. More in
 [firmware/README.md](firmware/README.md#flashing).
+
+**APRS chip (optional).** The radio's APRS side is a separate chip with its own firmware
+(*Menu → Radio Info → APRS Info*). To update it, use
+**H9 APRS Updater** on Windows: radio off, hold **PTT + 7** while turning it on, then follow
+[tools/aprs-updater](tools/aprs-updater/). H9 OPS Desktop's **APRS CHIP** tab checks the
+`.bin` first.
 
 ### 4. Install CHIRP and the H9 OPS driver
 

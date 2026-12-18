@@ -3,3 +3,9 @@
 # Must sort before 73-seat-late.rules, which is where systemd applies the "uaccess" tag.
 SUBSYSTEM=="scsi_generic", SUBSYSTEMS=="usb", ATTRS{idVendor}=="4c4a", MODE="0660", GROUP="plugdev", TAG+="uaccess"
 SUBSYSTEM=="block", SUBSYSTEMS=="usb", ATTRS{idVendor}=="4c4a", ENV{UDISKS_IGNORE}="1"
+# Its serial port (normal mode and APRS update mode, PTT + 7): the logged-in user may use it, and
+# ModemManager must not probe it with AT commands (that could land in the middle of an APRS update).
+SUBSYSTEM=="tty", SUBSYSTEMS=="usb", ATTRS{idVendor}=="4c4a", MODE="0660", GROUP="dialout", TAG+="uaccess", ENV{ID_MM_DEVICE_IGNORE}="1"
+# Its USB device node: h9aprs talks to the radio directly in APRS update mode (not through
+# cdc_acm, which polls the radio's notification endpoint every few ms with failing transfers).
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="4c4a", MODE="0660", GROUP="plugdev", TAG+="uaccess"

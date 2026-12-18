@@ -1,19 +1,16 @@
 # H9 OPS Desktop
 
-One program for **Linux and Windows** with two tabs:
+One program for **Linux and Windows** with three tabs:
 
 - **Firmware:** update the TD-H9's **main firmware** (h9flash): backs up the whole flash, writes
   only the firmware area, reads everything back and compares, and restarts the radio. Not the
-  APRS chip: that has its own tool.
+  APRS chip: that's the next tab.
+- **APRS chip:** check TIDRADIO's `APRS-x.y.z.bin` for the TD-H9's separate APRS chip (h9aprs).
+  The update itself is done on Windows with H9-APRS-Updater for now (see below).
 - **Maps:** make the offline map files H9 OPS uses (h9maps): pick an area and the map types,
   see how big they'll be, and save them to a folder. Copy them to the phone yourself.
 
-Free software under the GPL-3.0, like the rest of H9 OPS.
-
 ## Linux: install (once)
-
-Get the repository ([download ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip)
-or `git clone https://github.com/Deadly447/H9-OPS`), then from its folder:
 
 ```bash
 bash tools/h9flash/install.sh
@@ -27,8 +24,7 @@ downloads the BR23 flash loader (pinned version, checksum checked).
 
 ## Windows
 
-Download `H9-OPS-Desktop.exe` from the newest **H9 OPS Desktop** release on the
-[Releases page](https://github.com/Deadly447/H9-OPS/releases) and run it. Nothing to install.
+Download `H9-OPS-Desktop.exe` and run it. Nothing to install.
 
 - Making maps needs nothing special. **Flashing needs administrator**: Windows only lets programs
   send the radio its update commands with that. Click **RESTART AS ADMINISTRATOR** on the
@@ -68,6 +64,33 @@ Open **H9 OPS Firmware Flasher** from the app menu (or run `h9flash-gui`); on Wi
   that names the file.
 - **LOG**: everything it did, same wording as the command line.
 
+## APRS chip
+
+The TD-H9's APRS side is its own small ARM chip with its own firmware: TIDRADIO's
+`APRS-x.y.z.bin` (not a `.fw`). Updating it doesn't touch the main firmware or the radio's
+settings.
+
+**For now, the update itself is done on Windows** with **H9-APRS-Updater** (in H9 OPS,
+[`tools/aprs-updater`](../aprs-updater/)). Updates sent from Linux left the radio at *APRS Info: Querying...*, while
+the same file sent from Windows works, and USB captures of both show the same traffic. Until
+that's understood, this tab only checks the file:
+
+- The newest `APRS*.bin` in your downloads is loaded for you (or **OPEN…**). It's checked: size,
+  and that it's an ARM program built for the APRS chip; a `.fw` is refused. The SHA-256 shows
+  underneath, to compare with the file you'll use on Windows.
+
+**On Windows:** radio off, USB-C cable in, **hold PTT + 7** while turning it on (APRS update
+screen). Run `H9-APRS-Updater.bat`, pick the radio's COM port (38400) and the `.bin`, click
+**Update**. The radio says the update was successful and restarts by itself; then check
+*Menu → Radio Info → APRS Info*. If a radio ever shows *Querying...* there, running the Windows
+updater again fixes it.
+
+For testing on Linux only (and only if you can recover the radio from Windows):
+`h9aprs flash APRS-1.0.15.bin --experimental`, or start H9 OPS Desktop with
+`H9OPS_APRS_SEND=1`. On Linux it talks to the radio straight over USB, not through `cdc_acm`
+(which polls the radio's notification endpoint every few ms with failing transfers; Windows polls
+it once), and sends the same requests Windows does. That alone didn't fix it.
+
 ## Maps
 
 1. **Area.** Type or paste a place: coordinates (`37.87, -109.34`), a box (west,south,east,north,
@@ -103,10 +126,13 @@ Rough sizes for a 30 × 30 mile area in open country: street map 3 MB (zoom 15),
 ```bash
 h9maps --area "37.87, -109.34" --miles 40 --street 15 --terrain 12 --estimate   # sizes only
 h9maps --area "37.87, -109.34" --miles 40 --street 15 --terrain 12 --name abajos # make them
+h9aprs check APRS-1.0.15.bin           # check an APRS chip file (nothing is sent)
+h9aprs ports                           # serial ports, the TD-H9's first
+h9aprs flash APRS-1.0.15.bin --experimental   # testing only: see "APRS chip"
 h9flash probe                          # is the radio there, and what does it call itself (name only)
 h9flash check TD-H9-V1.0.38.P1.fw      # check a file (no radio needed)
 h9flash info                           # identify the radio (writes nothing to flash)
-h9flash backup ~/TD-H9-backup.bin      # save the whole 1 MiB flash
+h9flash backup ~/TD-H9-4795.bin        # save the whole 1 MiB flash
 h9flash flash TD-H9-V1.0.38.P1.fw      # back up, write, read back and compare, restart
 ```
 
@@ -142,7 +168,7 @@ update mode is in the chip's ROM, so it can always be retried, or the stock
 
 ## Tested on real hardware
 
-2026-12-15, Ubuntu laptop:
+2026-12-15, TD-H9-4795, Ubuntu laptop:
 
 - Update mode (PTT + 3) shows up as USB `4c4a:2342`, disk name `BR23UBOOT1.00` (the chip's ROM
   update mode), as `/dev/sgN`.
@@ -151,7 +177,7 @@ update mode is in the chip's ROM, so it can always be retried, or the stock
 - Two full backups were byte-identical.
 - Stock `TD-H9-V1.0.38.fw` written, verified and restarted; then P2 the same way.
 
-2026-12-16, Windows 11 PC, the `.exe`:
+2026-12-16, Windows 11 PC, flasher 0.4.2 `.exe`:
 
 - Found by itself as `\\.\PhysicalDrive2` (reports `BR23 / UBOOT1.00`). Loader downloaded once,
   uploaded and run; chip key `0xF181`, 1 MiB flash, 4096-byte transfers.

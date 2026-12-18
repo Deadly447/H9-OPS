@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
-# Install h9flash for this user: the h9flash and h9flash-gui commands, an "H9 Flash" app-menu
-# entry, the udev rule, the sg driver at boot, and the BR23 flash loader.
+# Install H9 OPS Desktop for this user: the h9ops-desktop, h9flash, h9aprs and h9maps commands, an
+# "H9 OPS Desktop" app-menu entry, the udev rules, the sg driver at boot, and the BR23 flash loader.
 # Run from anywhere: bash tools/h9flash/install.sh
 set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
@@ -19,23 +19,26 @@ if ! command -v zenity >/dev/null; then
 fi
 
 install -d "$app" ~/.local/bin "$share/applications" "$share/icons/hicolor/scalable/apps"
-install -m 755 "$here/h9flash.py" "$here/h9flash_gui.py" "$here/h9maps.py" "$app/"
-install -m 644 "$here/h9maps_gui.py" "$here/pmtiles_tile.py" "$here/h9flash.png" "$app/"
+install -m 755 "$here/h9flash.py" "$here/h9flash_gui.py" "$here/h9maps.py" "$here/h9aprs.py" "$app/"
+install -m 644 "$here/h9maps_gui.py" "$here/h9aprs_gui.py" "$here/pmtiles_tile.py" "$here/h9flash.png" "$app/"
 ln -sf "$app/h9flash.py" ~/.local/bin/h9flash
 ln -sf "$app/h9maps.py" ~/.local/bin/h9maps
+ln -sf "$app/h9aprs.py" ~/.local/bin/h9aprs
 ln -sf "$app/h9flash_gui.py" ~/.local/bin/h9flash-gui
 ln -sf "$app/h9flash_gui.py" ~/.local/bin/h9ops-desktop
 install -m 644 "$here/h9flash.svg" "$share/icons/hicolor/scalable/apps/h9flash.svg"
 sed "s|@BIN@|$HOME/.local/bin/h9flash-gui|" "$here/h9flash.desktop" > "$share/applications/h9flash.desktop"
 command -v update-desktop-database >/dev/null && update-desktop-database "$share/applications" 2>/dev/null || true
-echo "installed h9ops-desktop (also h9flash, h9maps) in ~/.local/bin, and H9 OPS Desktop in the app menu"
+echo "installed h9ops-desktop (also h9flash, h9aprs, h9maps) in ~/.local/bin, and H9 OPS Desktop in the app menu"
 case ":$PATH:" in *":$HOME/.local/bin:"*) ;; *) echo "  (add ~/.local/bin to your PATH, or run ~/.local/bin/h9flash)";; esac
 
 sudo rm -f /etc/udev/rules.d/99-h9flash.rules        # 0.1/0.2 put it too late for uaccess
 sudo install -m 644 "$here/70-h9flash.rules" /etc/udev/rules.d/70-h9flash.rules
 sudo udevadm control --reload-rules
 sudo udevadm trigger --subsystem-match=scsi_generic --action=change
-echo "installed the udev rule (no sudo needed for h9flash)"
+sudo udevadm trigger --subsystem-match=tty --action=change
+sudo udevadm trigger --subsystem-match=usb --attr-match=idVendor=4c4a --action=change
+echo "installed the udev rules (no sudo needed for h9flash or h9aprs; ModemManager leaves the radio's port alone)"
 
 echo sg | sudo tee /etc/modules-load.d/h9flash-sg.conf >/dev/null
 sudo modprobe sg

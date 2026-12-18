@@ -1,5 +1,17 @@
 # Changelog
 
+## H9 OPS Desktop 0.6.0 and H9 APRS Updater
+
+- **H9 APRS Updater** ([`tools/aprs-updater/`](tools/aprs-updater/)): updates the TD-H9's
+  separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` from **Windows** (radio on with PTT + 7).
+  A small PowerShell window: nothing to install.
+- **H9 OPS Desktop: APRS CHIP tab** (between Firmware and Maps). Checks an `APRS-x.y.z.bin`
+  (size, that it's built for the APRS chip, refuses a `.fw`) and shows its SHA-256. Sending the
+  update from H9 OPS Desktop is off for now: updates from Linux left the radio at *APRS Info:
+  Querying...*, though the same file from Windows works. Use H9 APRS Updater for the update.
+- Linux installer: the radio's serial port is kept away from ModemManager, and the logged-in user
+  can use it without the `dialout` group.
+
 ## H9 OPS Desktop 0.5.0
 
 - The Firmware Flasher is now **H9 OPS Desktop**, with two tabs: **Firmware** (the flasher, as
