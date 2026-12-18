@@ -23,6 +23,11 @@ final class Flavor {
         return l == null ? radio : l.transmitter(radio);
     }
 
+    static String footer(Repo repo) {
+        IsLink l = IsLink.get();
+        return l == null ? "APRS-IS OFF" : l.footer();
+    }
+
     static String status(Repo repo) {
         IsLink l = IsLink.get();
         return l == null ? null : l.statusLine();

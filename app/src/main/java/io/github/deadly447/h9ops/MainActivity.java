@@ -200,7 +200,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         radioCard.update(s, repo.radioInfo(), radio, link == null ? repo.stateText() : repo.stateText() + "\n" + link,
                 repo.quietHint());
         labelSlots();
-        footer.setText("NO INTERNET  ·  " + (repo.rfOnly() ? "NOGATE ON" : "NOGATE OFF")
+        String net = Flavor.footer(repo);                     // H9 OPS IS: the APRS-IS link
+        footer.setText((net == null ? "NO INTERNET" : net) + "  ·  " + (repo.rfOnly() ? "NOGATE ON" : "NOGATE OFF")
                 + (repo.quiet() ? "  ·  QUIET" : "") + (repo.dev.on() ? "  ·  DEV LOG" : "")
                 + (repo.tracks.recording() ? "  ·  ● REC" : "") + "  ·  " + repo.store.size() + " HEARD");
         refreshList();

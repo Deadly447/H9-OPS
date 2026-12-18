@@ -57,7 +57,7 @@ final class IsLink {
     private AprsIsClient client;
     private String state = "off";
     private Location filterCenter;
-    private int generation;                 // callbacks from a replaced connection are ignored
+    private volatile int generation;        // callbacks from a replaced connection are ignored
     private android.location.LocationListener locListener;
     private long lastBeacon;
     private String lastBeaconResult;
@@ -98,6 +98,7 @@ final class IsLink {
     void apply() {
         generation++;
         received = skipped = 0;
+        synchronized (pending) { pending.clear(); }
         if (client != null) {
             client.stop();
             client = null;
@@ -121,7 +122,7 @@ final class IsLink {
         final int gen = generation;
         client = new AprsIsClient(new AprsIsClient.Config(host(), port(), call, pass, filter, BuildConfig.VERSION_NAME),
                 new AprsIsClient.Listener() {
-                    @Override public void onLine(String line) { main.post(() -> { if (gen == generation) received(line); }); }
+                    @Override public void onLine(String line) { queue(gen, line); }
 
                     @Override public void onState(AprsIsClient.State st, String text) {
                         main.post(() -> { if (gen == generation) setState("APRS-IS: " + text); });
@@ -187,6 +188,50 @@ final class IsLink {
 
     private int received, skipped;
 
+    // Lines arrive on the socket thread, many a second with a wide range. They wait here and go to the
+    // app in one batch a second: one screen refresh per batch, not one per packet (which froze the app).
+    private final java.util.ArrayDeque<String> pending = new java.util.ArrayDeque<>();
+    private boolean drainPosted;
+    private static final int MAX_PENDING = 3000;
+    private static final long DRAIN_MS = 1000;
+
+    private void queue(int gen, String line) {
+        synchronized (pending) {
+            if (gen != generation) return;
+            pending.addLast(line);
+            while (pending.size() > MAX_PENDING) {
+                pending.removeFirst();                           // far behind: drop the oldest
+                skipped++;
+            }
+            if (drainPosted) return;
+            drainPosted = true;
+        }
+        main.postDelayed(this::drain, DRAIN_MS);
+    }
+
+    private void drain() {
+        java.util.List<String> batch;
+        synchronized (pending) {
+            drainPosted = false;
+            batch = new java.util.ArrayList<>(pending);
+            pending.clear();
+        }
+        if (batch.isEmpty()) return;
+        repo.beginBatch();
+        try {
+            for (String line : batch) {
+                try {
+                    received(line);
+                } catch (RuntimeException e) {                   // one odd packet must not stop the rest
+                    skipped++;
+                    repo.dev.log("IS", "packet not shown: " + e.getClass().getSimpleName());
+                }
+            }
+        } finally {
+            repo.endBatch();
+        }
+    }
+
     private void received(String line) {
         Tnc2.In in = Tnc2.parse(line);
         if (in == null) {
@@ -196,6 +241,13 @@ final class IsLink {
         received++;
         heardMine(in);
         repo.addIsFrame(System.currentTimeMillis(), in.frame, in.gate);
+    }
+
+    /** The bottom line's first item: APRS-IS OFF / CONNECTING / RX ONLY / ON. */
+    String footer() {
+        if (!on() || client == null) return "APRS-IS OFF";
+        if (client.state() != AprsIsClient.State.CONNECTED) return "APRS-IS CONNECTING";
+        return client.verified() && send() ? "APRS-IS ON" : "APRS-IS RX ONLY";
     }
 
     private void setState(String s) {

@@ -19,6 +19,9 @@ final class Flavor {
 
     static String status(Repo repo) { return null; }
 
+    /** The first item of the bottom line; null = "NO INTERNET". */
+    static String footer(Repo repo) { return null; }
+
     /** The online map: none (H9 OPS never goes online). */
     static byte[] onlineTile(Context c, int z, int x, int y) { return null; }
 

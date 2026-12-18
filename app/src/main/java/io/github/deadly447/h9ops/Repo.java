@@ -64,6 +64,12 @@ public final class Repo {
     public static Repo get(Context c) {
         if (instance == null) {
             instance = new Repo(c.getApplicationContext());
+            final DevLog log = instance.dev;
+            final Thread.UncaughtExceptionHandler was = Thread.getDefaultUncaughtExceptionHandler();
+            Thread.setDefaultUncaughtExceptionHandler((t, e) -> {     // keep why it stopped for the dev log
+                try { log.crash(t, e); } catch (Throwable ignored) { }
+                if (was != null) was.uncaughtException(t, e);
+            });
             Flavor.start(instance, c.getApplicationContext());     // H9 OPS IS: APRS-IS; H9 OPS: nothing
         }
         return instance;
@@ -891,8 +897,30 @@ public final class Repo {
             applySharedPosition(in, true);
             notifyMessage(in);
         }
-        if (p.type == AprsPacket.Type.MESSAGE) saveMessages();
+        if (p.type == AprsPacket.Type.MESSAGE) {
+            if (batchDepth > 0) batchMessages = true;
+            else saveMessages();
+        }
         changed();
+    }
+
+    // ---- batches (H9 OPS IS: APRS-IS brings many packets a second) ----
+    private int batchDepth;
+    private boolean batchChanged, batchMessages;
+
+    /** Many packets in a row: one screen refresh and one message save at {@link #endBatch()}. Main thread. */
+    public void beginBatch() { batchDepth++; }
+
+    public void endBatch() {
+        if (batchDepth == 0 || --batchDepth > 0) return;
+        if (batchMessages) {
+            batchMessages = false;
+            saveMessages();
+        }
+        if (batchChanged) {
+            batchChanged = false;
+            changed();
+        }
     }
 
     /**
@@ -1049,6 +1077,10 @@ public final class Repo {
     private void changed() {
         if (Looper.myLooper() != Looper.getMainLooper()) {
             main.post(this::changed);
+            return;
+        }
+        if (batchDepth > 0) {                                // one refresh at the end of the batch
+            batchChanged = true;
             return;
         }
         for (Listener l : new ArrayList<>(listeners)) l.onRepoChanged();
