@@ -21,8 +21,11 @@ installs from your browser or file manager once).
    https://github.com/Deadly447/H9-OPS
    ```
 
-3. Tap **Add**. Obtainium finds the latest release and its APK.
-4. Tap **Install**, and allow Obtainium to install apps when Android asks.
+3. Open **Additional options** and set **Filter release titles by regular
+   expression** to `^H9 OPS \d`. The same repository also releases H9 OPS IS
+   and H9 OPS Desktop; this keeps this entry on H9 OPS.
+4. Tap **Add**. Obtainium finds the latest H9 OPS release and its APK.
+5. Tap **Install**, and allow Obtainium to install apps when Android asks.
 
 ## 3. Updates
 
@@ -57,9 +60,10 @@ tags starting `is-v`. To add it as its own app in Obtainium:
 3. Tap **Add**, then **Install**. Obtainium now follows only H9 OPS IS
    releases for this entry.
 
-For H9 OPS itself, nothing changes: its releases stay the repository's
-"latest" release. If your H9 OPS entry ever offers an H9 OPS IS APK, set its
-release title filter to `^H9 OPS \d`.
+Want both apps? Add the repository twice: once with the H9 OPS filter above,
+once with the H9 OPS IS filter. Obtainium keeps one app per entry. If an
+existing H9 OPS entry offers the H9 OPS IS APK, edit it (tap the app, then the
+settings icon) and add the `^H9 OPS \d` title filter.
 
 H9 OPS IS is signed with the same key, package `io.github.deadly447.h9ops.is`.
 Test builds from the `h9ops-is` branch use a different (debug) key: uninstall
