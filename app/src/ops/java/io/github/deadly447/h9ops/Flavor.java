@@ -19,6 +19,21 @@ final class Flavor {
 
     static String status(Repo repo) { return null; }
 
+    // ---- beacon: H9 OPS sends one over the radio only, when you tap Send beacon now ----
+    static String beaconPrefs() { return "beacon"; }
+
+    static boolean hasAprsIs() { return false; }
+
+    static boolean canBeaconIs(Repo repo) { return false; }
+
+    static boolean sendBeaconIs(Repo repo, byte[] frame) { return false; }
+
+    /** First part of the Beacon line in Settings; null: "By hand". */
+    static String beaconSummary(Beacon b) { return null; }
+
+    /** Extra parts of Settings → Beacon (H9 OPS IS: automatic, where to send); null: none. */
+    static java.util.function.Supplier<String> beaconSettings(MainActivity a, LinearLayout box, Beacon b) { return null; }
+
     /** An extra ⋮ menu item (null: none) and what it does. */
     static String menuItem() { return null; }
 

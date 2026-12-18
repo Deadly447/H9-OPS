@@ -184,7 +184,7 @@ public final class Repo {
         return null;
     }
 
-    List<String> txPath() {
+    public List<String> txPath() {
         List<String> l = new ArrayList<>();
         String p = pathText();
         if (!p.isEmpty()) l.addAll(Arrays.asList(p.split(",")));
@@ -867,11 +867,31 @@ public final class Repo {
     }
 
     /** H9 OPS IS: our own beacon, sent to APRS-IS (the server doesn't send it back), on our list, map and log. */
-    public void addMyIsBeacon(long now, byte[] ax25) {
-        AprsPacket p = addFrame(now, ax25, true, null);
+    /**
+     * Our own beacon, on our list, map and log (the radio doesn't hear itself, and APRS-IS doesn't
+     * send it back). rf: went out over the radio; is: went to APRS-IS.
+     */
+    public void addMyBeacon(long now, byte[] ax25, boolean rf, boolean is) {
+        AprsPacket p = addFrame(now, ax25, true, null);         // not "heard by the radio": no RX frequency
         if (p == null) return;
         p.mine = true;
+        p.sentRf = rf;
+        p.viaIs = is;
+        if (!is) p.rxFreq = 0;
         changed();
+    }
+
+    /** A beacon went out (or didn't): refresh the screens. */
+    public void beaconSent() { changed(); }
+
+    /** The radio is connected (it can transmit). */
+    public boolean radioConnected() { return radioTx != null; }
+
+    /** Sends one frame over the radio only (never APRS-IS). False if not connected or paused. */
+    public boolean sendRf(byte[] ax25) {
+        if (radioTx == null) return false;
+        if (pinHold) { dev.log("PIN", "not sending: paused after the radio reported a wrong PIN"); return false; }
+        return radioTx.transmit(ax25);
     }
 
     private AprsPacket addFrame(long now, byte[] ax25, boolean viaIs, String gate) {

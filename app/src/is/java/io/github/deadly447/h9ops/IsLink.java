@@ -16,7 +16,7 @@ import io.github.deadly447.h9ops.aprs.Ax25;
 import io.github.deadly447.h9ops.aprs.Messenger;
 import io.github.deadly447.h9ops.aprs.SmartBeacon;
 import io.github.deadly447.h9ops.is.AprsIsClient;
-import io.github.deadly447.h9ops.is.IsBeacon;
+import io.github.deadly447.h9ops.aprs.BeaconText;
 import io.github.deadly447.h9ops.is.Passcode;
 import io.github.deadly447.h9ops.is.Tnc2;
 
@@ -59,8 +59,6 @@ final class IsLink {
     private Location filterCenter;
     private volatile int generation;        // callbacks from a replaced connection are ignored
     private android.location.LocationListener locListener;
-    private long lastBeacon;
-    private String lastBeaconResult;
 
     private IsLink(Repo repo, Context c) {
         this.repo = repo;
@@ -77,7 +75,7 @@ final class IsLink {
     /** Passcode typed in, or -2: work it out from the callsign. */
     int passcodeSetting() { return prefs.getInt("passcode", -2); }
     boolean beaconOn() { return prefs.getBoolean("beacon", false); }
-    int beaconMinutes() { return Math.max(IsBeacon.MIN_MINUTES, prefs.getInt("beacon_min", 30)); }
+    int beaconMinutes() { return Math.max(BeaconText.MIN_MINUTES, prefs.getInt("beacon_min", 30)); }
     int beaconAmbiguity() { return prefs.getInt("beacon_amb", 0); }
     String beaconSymbol() { return prefs.getString("beacon_sym", "/["); }
     String beaconComment() { return prefs.getString("beacon_comment", "H9 OPS IS"); }
@@ -106,10 +104,13 @@ final class IsLink {
         main.removeCallbacks(tick);
         stopLocationUpdates();
         stopFix();
-        stopTap();
         String call = repo.myCall();
         if (!on()) {
             setState("APRS-IS off");
+            if (beaconOn() && !Beacon.get(ctx).via().equals("is")) {   // the automatic beacon over the radio still runs
+                if (!fixedPosition()) startLocationUpdates();
+                main.postDelayed(tick, 30_000);
+            }
             return;
         }
         if (call == null) {
@@ -184,7 +185,8 @@ final class IsLink {
             s += send() ? (b == null ? " · sending" : " · not sending: " + b) : "";
             if (beaconOn()) s += " · beacon " + (fixedPosition() || beaconMode().equals("fixed")
                     ? "every " + beaconMinutes() + " min" : "smart (" + (beaconMode().equals("foot") ? "on foot" : "driving") + ")")
-                    + (lastBeacon > 0 ? ", last " + ((System.currentTimeMillis() - lastBeacon) / 60_000) + " min ago (" + lastBeaconResult + ")" : "");
+                    + (Beacon.get(ctx).lastBeacon() > 0 ? ", last " + ((System.currentTimeMillis() - Beacon.get(ctx).lastBeacon()) / 60_000)
+                    + " min ago (" + Beacon.get(ctx).lastResult() + ")" : "");
         }
         if (lastHeard > 0) {
             s += "\nYour last packet heard on RF: " + ((System.currentTimeMillis() - lastHeard) / 60_000) + " min ago, " + lastHeardText;
@@ -297,7 +299,7 @@ final class IsLink {
     private void beaconTick(long now) {
         String mode = fixedPosition() ? "fixed" : beaconMode();
         if (mode.equals("fixed")) {
-            if (now - lastBeacon >= beaconMinutes() * 60_000L) beacon(now, "every " + beaconMinutes() + " min");
+            if (now - Beacon.get(ctx).lastBeacon() >= beaconMinutes() * 60_000L) beacon(now, "every " + beaconMinutes() + " min");
             return;
         }
         SmartBeacon.Profile prof = mode.equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
@@ -310,119 +312,23 @@ final class IsLink {
         Location l = location();
         if (l == null || now - l.getTime() > 2 * prof.checkMs + 60_000) return;     // no current fix
         String why = smart.check(l.getLatitude(), l.getLongitude(), l.getTime(),
-                l.hasSpeed() ? l.getSpeed() : Double.NaN, l.hasBearing() ? l.getBearing() : Double.NaN, lastBeacon, now);
-        if (why != null && now - lastBeacon >= 60_000 && beacon(now, why)) smart.sent();
+                l.hasSpeed() ? l.getSpeed() : Double.NaN, l.hasBearing() ? l.getBearing() : Double.NaN, Beacon.get(ctx).lastBeacon(), now);
+        if (why != null && now - Beacon.get(ctx).lastBeacon() >= 60_000 && beacon(now, why)) smart.sent();
     }
 
-    /** Sends the position report now; true if it went out. */
+    /** The automatic beacon: over the radio and/or to APRS-IS, as Settings → Beacon says. True if it went out. */
     private boolean beacon(long now, String why) {
-        String call = repo.myCall();
-        if (call == null || client == null || repo.rfOnly() || !client.verified()) return false;
-        double lat, lon, cse = Double.NaN, spd = Double.NaN, alt = Double.NaN;
-        if (fixedPosition()) {
-            lat = fixedLat();
-            lon = fixedLon();
-            if (Double.isNaN(lat) || Double.isNaN(lon)) return false;
-        } else {
-            Location here = location();
-            if (here == null || now - here.getTime() > 15 * 60_000L) {
-                repo.dev.log("IS", "beacon waiting for a current location");
-                return false;                                  // never beacon an old position
-            }
-            lat = here.getLatitude();
-            lon = here.getLongitude();
-            if (beaconCourseSpeed() && here.hasSpeed()) {
-                spd = here.getSpeed() * 1.943844;             // m/s to knots
-                cse = here.hasBearing() && spd >= 1 ? here.getBearing() : Double.NaN;
-                if (Double.isNaN(cse)) spd = Double.NaN;
-            }
-            if (beaconAltitude() && here.hasAltitude()) alt = here.getAltitude();
-        }
-        String sym = beaconSymbol();
-        try {
-            String info = IsBeacon.info(lat, lon, beaconAmbiguity(),
-                    sym.length() > 0 ? sym.charAt(0) : '/', sym.length() > 1 ? sym.charAt(1) : '[', beaconComment(),
-                    cse, spd, alt);
-            byte[] f = Ax25.encode(call, Messenger.TOCALL, Collections.emptyList(), info.getBytes(StandardCharsets.US_ASCII));
-            boolean ok = client.send(Tnc2.forIs(f));
-            if (ok) repo.addMyIsBeacon(now, f);                  // show it here too: APRS-IS doesn't send it back
-            lastBeacon = now;
-            lastBeaconResult = ok ? "sent" : "not sent";
-            repo.dev.log("IS", "beacon " + lastBeaconResult + " (" + why + ")");
-            return ok;
-        } catch (IllegalArgumentException e) {
-            repo.dev.log("IS", "beacon not sent: " + e.getMessage());
-            return false;
-        }
+        String via = Beacon.get(ctx).via();
+        return Beacon.get(ctx).send(now, why, !via.equals("is"), !via.equals("rf")).sent();
     }
 
-    // ---- "Send beacon now" ----
-    private long lastTapped;
-    private android.location.LocationListener tapListener;
-    static final long TAP_GAP_MS = 30_000;
+    /** A beacon can go to APRS-IS now: logged in with the passcode, NOGATE off. */
+    boolean canBeacon() { return on() && client != null && client.verified() && !repo.rfOnly(); }
 
-    /** One beacon now, from the menu or Settings. Main thread; {@code then} gets what happened (maybe twice). */
-    void beaconNow(java.util.function.Consumer<String> then) {
-        long now = System.currentTimeMillis();
-        if (!on()) { then.accept("APRS-IS is off: turn it on in Settings"); return; }
-        if (repo.myCall() == null) { then.accept("Set your callsign in Settings first"); return; }
-        if (!send() && !beaconOn()) {
-            then.accept("Turn on sending or the beacon under APRS-IS in Settings: only then does the app log in with your passcode");
-            return;
-        }
-        String b = sendBlocker();
-        if (b != null) { then.accept("Beacon not sent: " + b); return; }
-        if (now - lastTapped < TAP_GAP_MS) {
-            then.accept("A beacon went out " + (now - lastTapped) / 1000 + " s ago: wait 30 s between beacons");
-            return;
-        }
-        if (fixedPosition()) { tapSend(now, then); return; }
-        Location l = location();
-        if (l != null && now - l.getTime() < 120_000) { tapSend(now, then); return; }
-        if (tapListener != null) { then.accept("Still getting a location fix…"); return; }
-        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
-        if (lm == null || ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
-            then.accept("No location: allow location for this app, or set a fixed position under APRS-IS");
-            return;
-        }
-        String prov = lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ? LocationManager.GPS_PROVIDER
-                : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
-        if (prov == null) { then.accept("Turn on location in the phone's settings"); return; }
-        final android.location.LocationListener[] me = new android.location.LocationListener[1];
-        me[0] = loc -> {
-            if (tapListener != me[0]) return;
-            stopTap();
-            tapSend(System.currentTimeMillis(), then);
-        };
-        try {
-            lm.requestLocationUpdates(prov, 0, 0, me[0], Looper.getMainLooper());
-            tapListener = me[0];
-            then.accept("Getting a location fix…");
-            main.postDelayed(() -> {
-                if (tapListener != me[0]) return;
-                stopTap();
-                then.accept("Beacon not sent: no location fix within a minute");
-            }, 60_000);
-        } catch (SecurityException | IllegalArgumentException e) {
-            then.accept("Beacon not sent: couldn't get a location");
-        }
-    }
-
-    private void stopTap() {
-        if (tapListener == null) return;
-        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
-        if (lm != null) lm.removeUpdates(tapListener);
-        tapListener = null;
-    }
-
-    private void tapSend(long now, java.util.function.Consumer<String> then) {
-        String b = sendBlocker();                            // the link may have changed while waiting
-        if (b != null) { then.accept("Beacon not sent: " + b); return; }
-        boolean ok = beacon(now, "sent by hand");
-        if (ok) lastTapped = now;
-        then.accept(ok ? "Beacon sent to APRS-IS" : fixedPosition()
-                ? "Beacon not sent: check the fixed position under APRS-IS" : "Beacon not sent: no current location");
-        repo.transmittersChanged();
+    /** One of our own frames to APRS-IS (path left off). */
+    boolean sendToIs(byte[] frame) {
+        String line = Tnc2.forIs(frame);
+        return client != null && line != null && client.send(line);
     }
 
     /** The APRS-IS filter for this spot (null: no position for the range parts). */
@@ -514,27 +420,11 @@ final class IsLink {
         lastHeardText = "gated by " + in.gate + (via == null ? " (heard you direct)" : " (via " + via + ")");
         repo.dev.log("IS", "my packet heard: " + lastHeardText);
         if (heardAlerts()) HeardNotice.show(ctx, "Your packet was heard",
-                "On APRS-IS: " + lastHeardText + ". " + IsBeacon.cleanForNotice(f.infoLatin1()));
+                "On APRS-IS: " + lastHeardText + ". " + BeaconText.cleanForNotice(f.infoLatin1()));
     }
 
-    /** The phone's newest known position (GPS, network or other apps'), no older than 10 minutes, or null. */
-    Location location() {
-        if (ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
-                && ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
-            return null;
-        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
-        if (lm == null) return null;
-        Location best = null;
-        for (String prov : new String[]{LocationManager.GPS_PROVIDER, LocationManager.NETWORK_PROVIDER,
-                LocationManager.PASSIVE_PROVIDER}) {
-            try {
-                Location l = lm.getLastKnownLocation(prov);
-                if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
-            } catch (SecurityException | IllegalArgumentException ignored) { }
-        }
-        if (best != null && System.currentTimeMillis() - best.getTime() > 10 * 60_000L) return null;
-        return best;
-    }
+    /** The phone's newest known position, no older than 10 minutes, or null. */
+    Location location() { return Beacon.get(ctx).location(); }
 
     /** While the beacon is on: GPS fixes about as often as the beacon needs them. */
     private void startLocationUpdates() {

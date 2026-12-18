@@ -38,7 +38,7 @@ public final class Station {
          *  and the frequency is unknown. */
         public String tag() {
             AprsPacket q = packet;
-            if (q.viaIs && q.mine) return "SENT · APRS-IS";
+            if (q.sentVia() != null) return "SENT · " + q.sentVia();
             if (q.viaIs) {
                 String t = q.isGate == null ? "APRS-IS" : "APRS-IS · " + q.isGate.toUpperCase(java.util.Locale.US);
                 return again ? "AGAIN · " + t : t;
@@ -55,7 +55,7 @@ public final class Station {
         /** For the packet's details: "heard direct", "via RIDGE", "internet, gated by RIDGE", plus a note if heard again. */
         public String describe() {
             AprsPacket q = packet;
-            if (q.viaIs && q.mine) return "your beacon, sent to APRS-IS";
+            if (q.sentVia() != null) return "your beacon, sent " + sentWords(q);
             return (q.viaIs || q.thirdParty ? q.route()
                     : q.heardVia == null ? (rfLabels ? "heard direct on RF" : "heard direct")
                     : (rfLabels ? "on RF via " : "via ") + q.heardVia)
@@ -72,7 +72,7 @@ public final class Station {
      */
     public String routeTag() {
         AprsPacket q = last;
-        if (q != null && q.viaIs && q.mine) return "SENT · APRS-IS";
+        if (q != null && q.sentVia() != null) return "SENT · " + q.sentVia();
         if (q != null && q.viaIs) return q.isGate == null ? "APRS-IS" : "APRS-IS · " + q.isGate.toUpperCase(java.util.Locale.US);
         if (q != null && q.thirdParty && q.gatedBy != null) {
             return (q.fromInternet ? "NET · " : "GATED · ") + q.gatedBy.toUpperCase(java.util.Locale.US);
@@ -84,7 +84,7 @@ public final class Station {
     /** One line for the station's details: "Heard direct", "Heard via RIDGE", "From the internet, gated by RIDGE". */
     public String routeLine() {
         AprsPacket q = last;
-        if (q != null && q.viaIs && q.mine) return "Your beacon, sent to APRS-IS";
+        if (q != null && q.sentVia() != null) return "Your beacon, sent " + sentWords(q);
         if (q != null && q.viaIs) return "Heard on APRS-IS" + (q.isGate == null ? "" : ", gated by " + q.isGate);
         if (q != null && q.thirdParty && q.gatedBy != null) {
             return (q.fromInternet ? "From the internet, gated by " : "Gated by ") + q.gatedBy
@@ -97,7 +97,7 @@ public final class Station {
     /** For the map: how the last packet came, or null for the plain "direct" / "via X". */
     public String mapHow() {
         AprsPacket q = last;
-        if (q != null && q.viaIs && q.mine) return "your beacon (APRS-IS)";
+        if (q != null && q.sentVia() != null) return "your beacon (" + q.sentVia() + ")";
         if (q != null && q.viaIs) return q.isGate == null ? "APRS-IS" : "APRS-IS, gated by " + q.isGate;
         if (!rfLabels || (q != null && q.mine)) return null;
         return lastVia == null ? "RF direct" : "RF via " + lastVia;
@@ -170,5 +170,10 @@ public final class Station {
                 if (p.comment != null) sb.append(p.comment);
         }
         return sb.toString().trim();
+    }
+
+    /** "over the radio", "to APRS-IS", "over the radio and to APRS-IS". */
+    static String sentWords(AprsPacket q) {
+        return q.sentRf && q.viaIs ? "over the radio and to APRS-IS" : q.sentRf ? "over the radio" : "to APRS-IS";
     }
 }

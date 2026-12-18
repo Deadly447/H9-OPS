@@ -413,7 +413,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         mm.add(1, 3, 1, Ui.night ? "Night red: on" : "Night red: off");
         String extra = Flavor.menuItem();                    // H9 OPS IS: Send beacon now
         if (extra != null) mm.add(1, 8, 2, extra);
-        mm.add(2, 6, 2, "Export packet log…");
+        mm.add(1, 9, 2, "Send beacon now");
+        mm.add(2, 6, 3, "Export packet log…");
         if (repo.dev.on()) mm.add(2, 7, 3, "Developer log");
         List<Shortcuts.Item> more = shortcuts.menu();
         for (int i = 0; i < more.size(); i++) mm.add(3, 100 + more.get(i).ordinal(), 10 + i, menuLabel(more.get(i)));
@@ -431,6 +432,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 case 6: exportPackets(); return true;
                 case 7: showDevLog(); return true;
                 case 8: Flavor.menuAction(this); return true;
+                case 9: BeaconPage.sendNow(this); return true;
                 default: return false;
             }
         });
@@ -707,7 +709,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private void showSettings() {
         List<SettingsPages.Section> list = new ArrayList<>();
         list.add(SettingsPages.section("Station", this::stationSummary, (a, box) -> stationPage(box)));
-        list.addAll(Flavor.settingsSections(this));             // H9 OPS IS: APRS-IS, Beacon
+        list.addAll(Flavor.settingsSections(this));             // H9 OPS IS: APRS-IS
+        list.add(BeaconPage.section(this));
         list.add(SettingsPages.section("Map", this::mapSummary, (a, box) -> mapPage(box)));
         list.add(SettingsPages.section("Radio", this::radioSummary, (a, box) -> radioPage(box)));
         list.add(SettingsPages.action("Tabs and shortcuts", () -> "the tab bar, tool buttons and ⋮ menu",

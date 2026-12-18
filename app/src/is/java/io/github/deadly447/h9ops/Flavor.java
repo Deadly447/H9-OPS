@@ -24,9 +24,32 @@ final class Flavor {
         return l == null ? radio : l.transmitter(radio);
     }
 
-    static String menuItem() { return "Send beacon now"; }
+    static String menuItem() { return null; }                 // Send beacon now is in both apps' menus
 
-    static void menuAction(MainActivity a) { IsSettings.beaconNow(a); }
+    static void menuAction(MainActivity a) { }
+
+    // ---- beacon: over the radio and/or to APRS-IS, by hand or automatic ----
+    /** The beacon settings have always been in the APRS-IS file here: keep them. */
+    static String beaconPrefs() { return "aprs_is"; }
+
+    static boolean hasAprsIs() { return true; }
+
+    static boolean canBeaconIs(Repo repo) {
+        IsLink l = IsLink.get();
+        return l != null && l.canBeacon();
+    }
+
+    static boolean sendBeaconIs(Repo repo, byte[] frame) {
+        IsLink l = IsLink.get();
+        return l != null && l.sendToIs(frame);
+    }
+
+    static String beaconSummary(Beacon b) { return IsSettings.beaconSummary(b); }
+
+    static java.util.function.Supplier<String> beaconSettings(MainActivity a, LinearLayout box, Beacon b) {
+        IsLink l = IsLink.get();
+        return l == null ? null : IsSettings.beaconPage(a, box, l, b);
+    }
 
     static String footer(Repo repo) {
         IsLink l = IsLink.get();

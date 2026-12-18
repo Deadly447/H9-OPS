@@ -42,6 +42,14 @@ public final class AprsPacket {
     public double radiusM = Double.NaN;
     /** An object this phone placed (shown from what it sends: the radio doesn't hear itself). */
     public boolean mine;
+    /** Our own beacon went out over the radio (with {@link #viaIs}: and to APRS-IS). */
+    public boolean sentRf;
+
+    /** How our own beacon went: "RF", "APRS-IS", "RF + APRS-IS", or null if it isn't one. */
+    public String sentVia() {
+        if (!mine || (!sentRf && !viaIs)) return null;
+        return sentRf && viaIs ? "RF + APRS-IS" : sentRf ? "RF" : "APRS-IS";
+    }
 
     public boolean killed;       // object/item deleted
     public String status;

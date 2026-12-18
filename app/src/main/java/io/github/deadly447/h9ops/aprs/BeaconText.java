@@ -1,17 +1,17 @@
-package io.github.deadly447.h9ops.is;
+package io.github.deadly447.h9ops.aprs;
 
 import java.util.Locale;
 
 /**
- * The position report for the APRS-IS beacon: "=DDMM.mmN/DDDMM.mmW" + symbol + comment
+ * The position report for a beacon (over the radio or to APRS-IS): "=DDMM.mmN/DDDMM.mmW" + symbol + comment
  * ("=": a station that can take messages).
  *
  * <p>Ambiguity (APRS's own way of rounding a position): 0 exact, 1 to 0.1' (~180 m), 2 to 1'
  * (~1.8 km), 3 to 10' (~18 km), 4 to 1 degree (~110 km). The position is rounded first and the
  * hidden digits are sent as spaces, so even a careful reader can't get more than that.
  */
-public final class IsBeacon {
-    private IsBeacon() {}
+public final class BeaconText {
+    private BeaconText() {}
 
     public static final int MIN_MINUTES = 10;
     public static final int MAX_COMMENT = 43;
