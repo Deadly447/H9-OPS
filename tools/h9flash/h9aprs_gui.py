@@ -19,14 +19,14 @@ import tkinter as tk
 import h9aprs as A
 
 HOW = "Radio off, USB-C cable in, hold PTT + 7 while turning it on (APRS update mode)."
-# Sending is off: after an update from Linux the radio stayed at "APRS Info: Querying..." (the
+# Sending is off on Linux (Windows sends): after an update from Linux the radio stayed at "APRS Info: Querying..." (the
 # same file from Windows is fine), with identical USB traffic. Until that's understood, the tab
 # checks the file and the Windows updater does the update. H9OPS_APRS_SEND=1 turns it on (testing).
 SENDING = os.environ.get("H9OPS_APRS_SEND") == "1"
-OFF_NOTE = ("Sending APRS updates from here is off for now: after an update from Linux the radio stayed at "
-            "\"APRS Info: Querying...\" (the same file from Windows is fine). Update the APRS chip with "
-            "H9-APRS-Updater on Windows (tools/aprs-updater in H9 OPS). This tab checks the file and shows "
-            "its SHA-256.")
+OFF_NOTE = ("Updating the APRS chip from Linux is off for now: after an update from Linux the radio stayed "
+            "at \"APRS Info: Querying...\" (the same file from Windows is fine). Update it from Windows, with "
+            "this tab in H9 OPS Desktop for Windows or with H9-APRS-Updater (tools/aprs-updater in H9 OPS). "
+            "Here the tab checks the file and shows its SHA-256.")
 TYPES = (("TD-H9 APRS firmware (APRS*.bin)", "APRS*.bin aprs*.bin *.bin *.BIN"),)
 PORT_SCAN_MS = 2000
 
@@ -160,7 +160,7 @@ class AprsPage:
     # ------------------------------------------------------------------ state
     @property
     def supported(self):
-        return SENDING and sys.platform != "win32"
+        return sys.platform == "win32" or SENDING
 
     def can_update(self):
         return (self.supported and not self.working and not self.app.busy and self.fw is not None

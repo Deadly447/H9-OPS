@@ -5,8 +5,8 @@ One program for **Linux and Windows** with three tabs:
 - **Firmware:** update the TD-H9's **main firmware** (h9flash): backs up the whole flash, writes
   only the firmware area, reads everything back and compares, and restarts the radio. Not the
   APRS chip: that's the next tab.
-- **APRS chip:** check TIDRADIO's `APRS-x.y.z.bin` for the TD-H9's separate APRS chip (h9aprs).
-  The update itself is done on Windows with H9-APRS-Updater for now (see below).
+- **APRS chip:** update the TD-H9's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` (h9aprs).
+  Windows; on Linux the tab checks the file only, for now (see below).
 - **Maps:** make the offline map files H9 OPS uses (h9maps): pick an area and the map types,
   see how big they'll be, and save them to a folder. Copy them to the phone yourself.
 
@@ -68,24 +68,31 @@ Open **H9 OPS Firmware Flasher** from the app menu (or run `h9flash-gui`); on Wi
 
 The TD-H9's APRS side is its own small ARM chip with its own firmware: TIDRADIO's
 `APRS-x.y.z.bin` (not a `.fw`). Updating it doesn't touch the main firmware or the radio's
-settings.
+settings. **The update works from Windows; on Linux this tab only checks the file** (see below).
 
-**For now, the update itself is done on Windows** with **H9-APRS-Updater** (in H9 OPS,
-[`tools/aprs-updater`](../aprs-updater/)). Updates sent from Linux left the radio at *APRS Info: Querying...*, while
-the same file sent from Windows works, and USB captures of both show the same traffic. Until
-that's understood, this tab only checks the file:
+1. **APRS FIRMWARE.** The newest `APRS*.bin` in your downloads is loaded for you (or **OPEN…**).
+   It's checked: size, and that it's an ARM program built for the APRS chip; a `.fw` is refused.
+   The SHA-256 shows underneath.
+2. **APRS update mode.** Radio off, USB-C cable in, **hold PTT + 7** while turning it on (APRS
+   update screen). The radio's COM port shows in **PORT**, marked **TD-H9**.
+3. Tick **The radio was turned on holding PTT + 7**. Normal mode uses the same port, so the
+   window can't tell the two apart: that's what the tick is for. Unplugging clears it.
+4. **UPDATE.** The file goes in 128-byte blocks; the radio answers each one and confirms at the
+   end. The radio then says the update was successful and restarts by itself. Check
+   *Menu → Radio Info → APRS Info*.
 
-- The newest `APRS*.bin` in your downloads is loaded for you (or **OPEN…**). It's checked: size,
-  and that it's an ARM program built for the APRS chip; a `.fw` is refused. The SHA-256 shows
-  underneath, to compare with the file you'll use on Windows.
+If the radio doesn't answer the first block, nothing was sent (not in APRS update mode). If an
+update stops part way, or a radio ever shows *APRS Info: Querying...*, put it in APRS update mode
+again and run the update again from Windows. [H9-APRS-Updater](../aprs-updater/) does the same
+update in a small PowerShell window, if you'd rather not use this tab.
 
-**On Windows:** radio off, USB-C cable in, **hold PTT + 7** while turning it on (APRS update
-screen). Run `H9-APRS-Updater.bat`, pick the radio's COM port (38400) and the `.bin`, click
-**Update**. The radio says the update was successful and restarts by itself; then check
-*Menu → Radio Info → APRS Info*. If a radio ever shows *Querying...* there, running the Windows
-updater again fixes it.
+TIDRADIO's protocol has no read-back, so like their updater this checks the radio's answer to
+every block and the final "done", not the chip's contents. The COM port is opened the way the
+Windows updaters open it (38400 8N1, DTR and RTS on; DTR off at the end).
 
-For testing on Linux only (and only if you can recover the radio from Windows):
+**Linux.** Updates sent from Linux left the radio at *APRS Info: Querying...*, while the same
+file sent from Windows works, and USB captures of both look the same. Until that's understood the
+tab only checks the file on Linux. For testing only, if you can recover the radio from Windows:
 `h9aprs flash APRS-1.0.15.bin --experimental`, or start H9 OPS Desktop with
 `H9OPS_APRS_SEND=1`. On Linux it talks to the radio straight over USB, not through `cdc_acm`
 (which polls the radio's notification endpoint every few ms with failing transfers; Windows polls

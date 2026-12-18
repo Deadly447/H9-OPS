@@ -108,6 +108,7 @@ def test_unplugging_clears_the_tick(aprs_bin, app, monkeypatch):
     assert p.v_port.get() == "" and not p.v_ready.get() and "no serial port" in p.v_show.get()
 
 
+@linux_only
 def test_sending_is_off_and_the_tab_says_where_to_update(aprs_bin, app, monkeypatch):
     """Linux updates left the radio at APRS Info: Querying...; the tab checks, Windows updates."""
     p = app.aprs
@@ -120,3 +121,14 @@ def test_sending_is_off_and_the_tab_says_where_to_update(aprs_bin, app, monkeypa
     assert not p.working
     texts = [w.cget("text") for w in p.c_ready.master.winfo_children() if isinstance(w, tk.Label)]
     assert any("H9-APRS-Updater" in t and "Querying" in t for t in texts)
+
+
+@pytest.mark.skipif(sys.platform != "win32", reason="Windows page")
+def test_windows_tab_sends(aprs_bin, app, monkeypatch):
+    p = app.aprs
+    monkeypatch.setattr(A, "find_ports", lambda: [("COM5", "COM5  (TD-H9)")])
+    p.scan_ports()
+    assert p.supported and p.v_port.get() == "COM5" and "TD-H9" in p.v_show.get()
+    assert str(p.b_update.cget("state")) == "disabled"
+    p.v_ready.set(True)
+    assert str(p.b_update.cget("state")) == "normal"

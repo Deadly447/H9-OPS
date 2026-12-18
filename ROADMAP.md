@@ -74,8 +74,8 @@ internet permission for that, and having none is one of its promises.
       write, read back and compare) and makes offline maps.
 - [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
       transmissions, set from the radio or CHIRP.
-- [x] **APRS chip updates from Windows:** H9 APRS Updater, and a file check
-      in H9 OPS Desktop's APRS CHIP tab.
+- [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
+      (0.6.1) and H9 APRS Updater.
 - [ ] **APRS chip updates from Linux.** Under investigation: an update from
       Linux leaves the radio at *APRS Info: Querying...* (Windows fixes it),
       though USB captures of both look the same. Once found, the APRS CHIP tab

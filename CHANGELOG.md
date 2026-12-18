@@ -1,5 +1,11 @@
 # Changelog
 
+## H9 OPS Desktop 0.6.1
+
+- **APRS CHIP tab updates the APRS chip on Windows.** Pick the radio's COM port (the TD-H9 is
+  listed first), tick PTT + 7, **UPDATE**. The COM port is opened the way the Windows updaters
+  open it. On Linux the tab still checks the file only.
+
 ## H9 OPS Desktop 0.6.0 and H9 APRS Updater
 
 - **H9 APRS Updater** ([`tools/aprs-updater/`](tools/aprs-updater/)): updates the TD-H9's

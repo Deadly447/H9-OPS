@@ -384,8 +384,199 @@ class ctypes_buffer:
         return self._b.raw
 
 
+# --- Windows serial port (kernel32) ------------------------------------------------------------------------
+# Updates from Windows work (TIDRADIO's tool and H9-APRS-Updater, both .NET SerialPort on Windows'
+# usbser driver). This opens the COM port the way .NET's SerialPort does: SetupComm 4096/2048,
+# a DCB with 38400 8N1, DTR and RTS enabled, binary; then the input is cleared and the port read
+# by polling what has arrived (as H9-APRS-Updater does, every 5 ms). Closing turns DTR off.
+import ctypes as _ct
+
+
+class _DCB(_ct.Structure):
+    _fields_ = [("DCBlength", _ct.c_uint32), ("BaudRate", _ct.c_uint32),
+                ("fBinary", _ct.c_uint32, 1), ("fParity", _ct.c_uint32, 1),
+                ("fOutxCtsFlow", _ct.c_uint32, 1), ("fOutxDsrFlow", _ct.c_uint32, 1),
+                ("fDtrControl", _ct.c_uint32, 2), ("fDsrSensitivity", _ct.c_uint32, 1),
+                ("fTXContinueOnXoff", _ct.c_uint32, 1), ("fOutX", _ct.c_uint32, 1),
+                ("fInX", _ct.c_uint32, 1), ("fErrorChar", _ct.c_uint32, 1), ("fNull", _ct.c_uint32, 1),
+                ("fRtsControl", _ct.c_uint32, 2), ("fAbortOnError", _ct.c_uint32, 1),
+                ("fDummy2", _ct.c_uint32, 17),
+                ("wReserved", _ct.c_uint16), ("XonLim", _ct.c_uint16), ("XoffLim", _ct.c_uint16),
+                ("ByteSize", _ct.c_uint8), ("Parity", _ct.c_uint8), ("StopBits", _ct.c_uint8),
+                ("XonChar", _ct.c_char), ("XoffChar", _ct.c_char), ("ErrorChar", _ct.c_char),
+                ("EofChar", _ct.c_char), ("EvtChar", _ct.c_char), ("wReserved1", _ct.c_uint16)]
+
+
+class _COMMTIMEOUTS(_ct.Structure):
+    _fields_ = [("ReadIntervalTimeout", _ct.c_uint32), ("ReadTotalTimeoutMultiplier", _ct.c_uint32),
+                ("ReadTotalTimeoutConstant", _ct.c_uint32), ("WriteTotalTimeoutMultiplier", _ct.c_uint32),
+                ("WriteTotalTimeoutConstant", _ct.c_uint32)]
+
+
+class _COMSTAT(_ct.Structure):
+    _fields_ = [("flags", _ct.c_uint32), ("cbInQue", _ct.c_uint32), ("cbOutQue", _ct.c_uint32)]
+
+
+_GENERIC_RW = 0xC0000000
+_OPEN_EXISTING = 3
+_INVALID = _ct.c_void_p(-1).value
+_PURGE_RX = 0x0008 | 0x0002          # PURGE_RXCLEAR | PURGE_RXABORT
+_PURGE_TX = 0x0004 | 0x0001          # PURGE_TXCLEAR | PURGE_TXABORT
+_SETRTS, _CLRRTS, _SETDTR, _CLRDTR = 3, 4, 5, 6
+_MAXDWORD = 0xFFFFFFFF
+
+
+def _last_error(kernel=None) -> int:
+    if kernel is not None and hasattr(kernel, "last_error"):
+        return kernel.last_error
+    return getattr(_ct, "get_last_error", lambda: 0)()
+
+
+def _kernel32():
+    k = _ct.WinDLL("kernel32", use_last_error=True)
+    k.CreateFileW.restype = _ct.c_void_p
+    k.CreateFileW.argtypes = [_ct.c_wchar_p, _ct.c_uint32, _ct.c_uint32, _ct.c_void_p, _ct.c_uint32,
+                              _ct.c_uint32, _ct.c_void_p]
+    for name in ("CloseHandle", "GetCommState", "SetCommState", "SetupComm", "SetCommTimeouts",
+                 "PurgeComm", "EscapeCommFunction", "ClearCommError", "ReadFile", "WriteFile"):
+        getattr(k, name).restype = _ct.c_int
+    return k
+
+
+class WinSerialPort:
+    """A COM port opened like .NET's SerialPort(port, 38400, None, 8, One) with DtrEnable and
+    RtsEnable: what the working Windows updaters use."""
+
+    def __init__(self, name: str, baud: int = BAUD, kernel=None):
+        self.k = kernel or _kernel32()
+        self.path = name
+        dev = name if name.startswith("\\\\.\\") else "\\\\.\\" + name
+        h = self.k.CreateFileW(dev, _GENERIC_RW, 0, None, _OPEN_EXISTING, 0, None)
+        if h is None or h == _INVALID:
+            err = _last_error(kernel)
+            if err == 5:
+                raise AprsError(f"{name} is in use by another program (close it, or CHIRP, and try again)")
+            if err == 2:
+                raise AprsError(f"{name} isn't there any more: is the radio still plugged in?")
+            raise AprsError(f"can't open {name} (Windows error {err})")
+        h = _ct.c_void_p(h)                    # a HANDLE is pointer-sized: never pass it as a C int
+        self.h = h
+        try:
+            self._ok(self.k.SetupComm(h, 4096, 2048), "SetupComm")
+            dcb = _DCB()
+            dcb.DCBlength = _ct.sizeof(_DCB)
+            self._ok(self.k.GetCommState(h, _ct.byref(dcb)), "GetCommState")
+            dcb.BaudRate = baud
+            dcb.ByteSize, dcb.Parity, dcb.StopBits = 8, 0, 0          # 8N1
+            dcb.fBinary, dcb.fParity = 1, 0
+            dcb.fOutxCtsFlow = dcb.fOutxDsrFlow = dcb.fDsrSensitivity = 0
+            dcb.fOutX = dcb.fInX = dcb.fNull = dcb.fErrorChar = dcb.fAbortOnError = 0
+            dcb.fDtrControl = 1                                        # DTR_CONTROL_ENABLE
+            dcb.fRtsControl = 1                                        # RTS_CONTROL_ENABLE
+            self._ok(self.k.SetCommState(h, _ct.byref(dcb)), "SetCommState")
+            t = _COMMTIMEOUTS(_MAXDWORD, 0, 0, 0, 3000)                # reads return at once
+            self._ok(self.k.SetCommTimeouts(h, _ct.byref(t)), "SetCommTimeouts")
+        except Exception:
+            self.k.CloseHandle(h)
+            self.h = None
+            raise
+
+    def _ok(self, r, what):
+        if not r:
+            raise AprsError(f"{self.path}: {what} failed (Windows error {_last_error(self.k)})")
+
+    def _waiting(self) -> int:
+        errs, st = _ct.c_uint32(0), _COMSTAT()
+        self._ok(self.k.ClearCommError(self.h, _ct.byref(errs), _ct.byref(st)), "ClearCommError")
+        return st.cbInQue
+
+    def clear(self) -> None:
+        self.k.PurgeComm(self.h, _PURGE_RX | _PURGE_TX)
+
+    def write(self, data: bytes) -> None:
+        data = bytes(data)
+        done = _ct.c_uint32(0)
+        if not self.k.WriteFile(self.h, data, len(data), _ct.byref(done), None) or done.value != len(data):
+            raise AprsError(f"the radio isn't taking data ({self.path}: wrote {done.value} of {len(data)} bytes)")
+
+    def read(self, n: int, timeout: float) -> bytes:
+        """Wait until n bytes have arrived (polling every 5 ms, like H9-APRS-Updater) or time out."""
+        end = time.monotonic() + timeout
+        while self._waiting() < n and time.monotonic() < end:
+            time.sleep(0.005)
+        want = min(n, self._waiting())
+        if not want:
+            return b""
+        buf = _ct.create_string_buffer(want)
+        got = _ct.c_uint32(0)
+        self._ok(self.k.ReadFile(self.h, buf, want, _ct.byref(got), None), "ReadFile")
+        return buf.raw[:got.value]
+
+    def close(self) -> None:
+        """DTR off (RTS stays on), as the USB captures show for the Windows updater."""
+        if self.h is None:
+            return
+        self.k.EscapeCommFunction(self.h, _CLRDTR)
+        self.k.CloseHandle(self.h)
+        self.h = None
+
+
+def _windows_ports():
+    """[(COM name, label, is TD-H9)] for the serial ports Windows has now."""
+    import winreg
+    names = []
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DEVICEMAP\SERIALCOMM") as k:
+            i = 0
+            while True:
+                try:
+                    names.append(winreg.EnumValue(k, i)[1])
+                except OSError:
+                    break
+                i += 1
+    except OSError:
+        return []
+    radio = set()
+    base = r"SYSTEM\CurrentControlSet\Enum\USB"
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, base) as usb:
+            i = 0
+            while True:
+                try:
+                    dev = winreg.EnumKey(usb, i)
+                except OSError:
+                    break
+                i += 1
+                if not dev.upper().startswith(f"VID_{JIELI_VID:04X}&"):
+                    continue
+                with winreg.OpenKey(usb, dev) as d:
+                    j = 0
+                    while True:
+                        try:
+                            inst = winreg.EnumKey(d, j)
+                        except OSError:
+                            break
+                        j += 1
+                        try:
+                            with winreg.OpenKey(d, inst + r"\Device Parameters") as dp:
+                                radio.add(str(winreg.QueryValueEx(dp, "PortName")[0]).upper())
+                        except OSError:
+                            pass
+    except OSError:
+        pass
+    key = lambda c: (int(c[3:]) if c.upper().startswith("COM") and c[3:].isdigit() else 999)
+    out = []
+    for c in sorted(set(names), key=key):
+        is_radio = c.upper() in radio
+        out.append((c, f"{c}  (TD-H9)" if is_radio else c, is_radio))
+    return out
+
+
 def open_port(path: str, log=None):
-    """The radio's link: straight over USB when possible (Linux, a ttyACM), else the serial port."""
+    """The radio's link: on Windows its COM port; on Linux straight over USB when possible (a ttyACM),
+    else the serial port."""
+    if sys.platform == "win32":
+        return WinSerialPort(path)
     if path.startswith("/dev/ttyACM") and usb_node_for(path):
         port = UsbPort(path)
         if log:
@@ -415,7 +606,9 @@ def _usb_ids(tty: str):
 def find_ports() -> list[tuple[str, str]]:
     """Serial ports that could be the radio, the TD-H9's (JieLi USB) first: [(path, label)]."""
     if sys.platform == "win32":
-        return []
+        ports = _windows_ports()
+        ports.sort(key=lambda p: not p[2])
+        return [(p, l) for p, l, _ in ports]
     ports = []
     for path in sorted(glob.glob("/dev/ttyACM*") + glob.glob("/dev/ttyUSB*")):
         ids = _usb_ids(path)

@@ -37,7 +37,7 @@ import h9aprs_gui  # noqa: E402
 import h9maps_gui  # noqa: E402
 
 APP = "H9 OPS Desktop"
-VERSION = "0.6.0"
+VERSION = "0.6.1"
 
 # the H9 OPS desktop look
 BG, SURFACE, BORDER, CHIP = "#000000", "#0D0D0D", "#262626", "#333333"

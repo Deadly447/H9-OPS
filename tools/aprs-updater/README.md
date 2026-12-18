@@ -5,7 +5,9 @@ TIDRADIO's `APRS-x.y.z.bin`. That's not the main firmware: the main firmware (`.
 with [H9 OPS Desktop](../h9flash/). Updating the APRS chip doesn't touch the main firmware, your
 channels or your settings.
 
-It's a PowerShell script with a small window: nothing to install on Windows 10 or 11. It speaks
+[H9 OPS Desktop](../h9flash/)'s **APRS CHIP** tab does the same update on Windows; this is the
+stand-alone version. It's a PowerShell script with a small window: nothing to install on Windows
+10 or 11. It speaks
 the same protocol as TIDRADIO's own updater (written from scratch; none of its code).
 
 ## Use
