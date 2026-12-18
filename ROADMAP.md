@@ -33,7 +33,22 @@ welcome in the issues.
       built from this source (and F-Droid can ship the same signed APK).
 - [x] Obtainium install and update guide: [docs/OBTAINIUM.md](docs/OBTAINIUM.md).
 
-## Other apps and radios
+## H9 OPS IS (APRS-IS edition)
+
+A second app from the same code, for when the internet is up: **H9 OPS IS**. It
+installs next to H9 OPS, which stays exactly as it is, with no internet
+permission.
+
+- [ ] **H9 OPS IS, first test build** (in testing): the radio over Bluetooth
+      plus APRS-IS. Stations, weather and messages around the phone from
+      APRS-IS, marked "APRS-IS", on the same map and lists as the radio.
+      Optional, off by default: sending to APRS-IS (messages, acks, objects,
+      bulletins, shared positions) and a position beacon (rounding optional).
+      Default server rotate.aprs2.net, or your own.
+- [ ] **Releases of H9 OPS IS** next to H9 OPS's, installable with Obtainium.
+- [ ] **Keeps running with the app closed** (in the background service, like
+      the radio connection).
+
 
 The firmware already offers the standard BLE KISS service, so other BLE KISS
 apps can receive through a TD-H9 today. These would open it up further, and let
@@ -65,8 +80,9 @@ H9 OPS work with radios and TNCs other than the TD-H9.
       known quirks of popular radios handled (for example switching a radio
       into KISS mode and back).
 
-Not planned: KISS over the network (a TNC on a PC or Pi). The app would need
-internet permission for that, and having none is one of its promises.
+Not planned for H9 OPS: KISS over the network (a TNC on a PC or Pi). The app would
+need internet permission for that, and having none is one of its promises. It
+would fit H9 OPS IS.
 
 ## Firmware
 
