@@ -60,6 +60,11 @@ permission.
       radio packets shows up on APRS-IS, saying which iGate heard you and through
       which digipeater.
 - [ ] **aprs.fi and QRZ.com links** on a station (in testing).
+- [ ] **Send beacon now** (in testing): one beacon to APRS-IS on demand, from
+      the ⋮ menu or Settings.
+- [ ] **Smoother with busy areas** (in testing): APRS-IS packets reach the
+      screen once a second in a batch; stations marked APRS-IS or RF (direct
+      or via a digipeater); the bottom line shows the APRS-IS link.
 - [ ] **Releases of H9 OPS IS** next to H9 OPS's, installable with Obtainium.
 - [ ] **Keeps running with the app closed** (in the background service, like
       the radio connection).
