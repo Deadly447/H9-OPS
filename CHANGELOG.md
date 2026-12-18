@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.1
+
+### H9 OPS IS
+
+- **Acks for messages from APRS-IS.** With "Send to APRS-IS" off and the beacon on, messages
+  that reached you over APRS-IS were never acked, so the sender kept retrying. Acks and
+  rejects now go to APRS-IS whenever you're logged in with your passcode and "Keep my messages
+  off the internet" is off. The status line says when messages from APRS-IS can't be acked.
+
+### H9 OPS
+
+- No changes (same version number as H9 OPS IS).
+
 ## 1.3.0
 
 ### H9 OPS IS: the APRS-IS edition (new app)
