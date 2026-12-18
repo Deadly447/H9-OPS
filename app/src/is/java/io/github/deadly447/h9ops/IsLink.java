@@ -104,6 +104,8 @@ final class IsLink {
         main.removeCallbacks(tick);
         stopLocationUpdates();
         stopFix();
+        if (wantsBackground()) IsService.start(ctx);           // keeps running with the app closed
+        else IsService.stop(ctx);
         String call = repo.myCall();
         if (!on()) {
             setState("APRS-IS off");
@@ -321,6 +323,9 @@ final class IsLink {
         String via = Beacon.get(ctx).via();
         return Beacon.get(ctx).send(now, why, !via.equals("is"), !via.equals("rf")).sent();
     }
+
+    /** APRS-IS or the automatic beacon is on: run with the app closed too. */
+    boolean wantsBackground() { return on() || beaconOn(); }
 
     /** A beacon can go to APRS-IS now: logged in with the passcode, NOGATE off. */
     boolean canBeacon() { return on() && client != null && client.verified() && !repo.rfOnly(); }

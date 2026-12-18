@@ -1,0 +1,1 @@
+No changes in H9 OPS. H9 OPS IS 1.3.5 keeps APRS-IS running with the app closed.

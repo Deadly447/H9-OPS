@@ -48,7 +48,7 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 | **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.1/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
-| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.4.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.4/H9-OPS-1.3.4.apk) · [`H9-OPS-IS-1.3.4.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.4/H9-OPS-IS-1.3.4.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
+| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.5.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.5/H9-OPS-1.3.5.apk) · [`H9-OPS-IS-1.3.5.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.5/H9-OPS-IS-1.3.5.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
 | **H9 OPS APRS decoder, beta** (optional) | [`APRS-1.0.15-D7beta1.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15-D7beta1.bin) | the radio's separate APRS chip: a better packet decoder ([details](firmware/README.md#aprs-decoder-beta-aprs-chip)) |
 | **Official APRS chip firmware 1.0.15** | [`APRS-1.0.15.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15.bin) | going back to TIDRADIO's APRS decoder, if you ever want to |
 | **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
@@ -574,8 +574,11 @@ The bottom line shows the APRS-IS link: **APRS-IS OFF**, **CONNECTING**,
 **RX ONLY** (logged in without sending) or **ON**. The radio card shows what
 the range is centred on and how many packets have come in.
 
-Not yet: H9 OPS IS keeps APRS-IS connected while the app is open; staying
-connected with the app closed is on the [roadmap](ROADMAP.md#h9-ops-is-aprs-is-edition).
+**With the app closed:** while APRS-IS or the automatic beacon is on, H9 OPS
+IS keeps running in the background and after the phone restarts, with an
+"APRS-IS" notification (status, and Turn off). Phones that put apps to sleep
+(Samsung especially) need **Settings → APRS-IS → Let it run in the
+background** (battery: unrestricted).
 
 ## More features
 

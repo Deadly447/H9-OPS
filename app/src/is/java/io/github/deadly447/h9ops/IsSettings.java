@@ -62,6 +62,20 @@ final class IsSettings {
         server.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
         box.addView(server);
 
+        box.addView(a.label("While APRS-IS or the automatic beacon is on, it keeps running with the app closed and "
+                + "after the phone restarts, with an \"APRS-IS\" notification (Turn off is there too)."));
+        android.os.PowerManager pm = (android.os.PowerManager) a.getSystemService(android.content.Context.POWER_SERVICE);
+        if (pm != null && !pm.isIgnoringBatteryOptimizations(a.getPackageName())) {
+            SettingsPages.fullButton(a, box, "Let it run in the background (battery: unrestricted)…", v -> {
+                try {
+                    a.startActivity(new android.content.Intent(android.provider.Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS,
+                            android.net.Uri.parse("package:" + a.getPackageName())));
+                } catch (RuntimeException e) {
+                    a.toast("Open the phone's Settings → Apps → H9 OPS IS → Battery and choose Unrestricted");
+                }
+            });
+        }
+
         box.addView(SettingsPages.heading(a, "WHAT TO SHOW"));
         box.addView(a.label("Range around you, km (1 to 500)"));
         EditText range = a.edit(String.valueOf(l.rangeKm()), String.valueOf(IsLink.DEFAULT_RANGE_KM));

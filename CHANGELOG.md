@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.3.5
+
+### H9 OPS IS
+
+- **Runs with the app closed.** While APRS-IS or the automatic beacon is on, they keep running
+  in the background with an "APRS-IS" notification (status, and Turn off), so messages arrive
+  and beacons go out with the app closed. They come back after the phone restarts.
+- Settings → APRS-IS: a button to let H9 OPS IS run unrestricted on battery, so Android doesn't
+  pause it while the phone sleeps.
+
+### H9 OPS
+
+- No changes (same version number as H9 OPS IS).
+
 ## 1.3.4
 
 - **H9 OPS:** back to never acking messages an iGate brings from the internet (as before 1.3.3):

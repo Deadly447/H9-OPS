@@ -59,8 +59,8 @@ permission.
       with Obtainium.
 - [ ] **Callsign lookup:** a station's licence details (name, class, grid,
       dates) from public databases, with what the app has heard of it.
-- [ ] **Keeps running with the app closed** (in the background service, like
-      the radio connection).
+- [x] **Keeps running with the app closed (1.3.5):** APRS-IS and the automatic
+      beacon in a background service, back after a restart.
 
 ## Other apps and radios
 
