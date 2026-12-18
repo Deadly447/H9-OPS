@@ -101,7 +101,7 @@ The TD-H9's APRS side is a separate small chip with its own firmware (TIDRADIO's
 `APRS-1.0.15.bin`). [`APRS-1.0.15-D7beta1.bin`](../APRS-1.0.15-D7beta1.bin) is that firmware with
 a rewritten **packet decoder** (the receive side): the "D7" decoder, tested on real APRS traffic
 since November. Everything else in the APRS chip is TIDRADIO's, and the radio's main firmware,
-channels and settings aren't touched. It works with stock V1.0.38 and with P2.4.
+channels and settings aren't touched. It has been tested on radios running P2.x.
 
 - **SHA-256:** `bbf8a9d4e6385ce104c15276cf98df37f9f2cc20fff29fc5c863a88c654b4dab`
 - **Beta:** it works on the radios it's been tested on; reports of what it decodes (and misses)
