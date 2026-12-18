@@ -19,6 +19,12 @@ final class Flavor {
         return l == null ? null : l.statusLine();
     }
 
+    static byte[] onlineTile(Context c, int z, int x, int y) { return OnlineMap.get(c).tile(z, x, y); }
+
+    static String onlineMapJson(Context c) { return OnlineMap.get(c).json(); }
+
+    static void setOnlineMap(Context c, boolean on) { OnlineMap.get(c).setOn(on); }
+
     static java.util.function.Supplier<String> settings(MainActivity a, LinearLayout box) {
         IsLink l = IsLink.get();
         return l == null ? null : IsSettings.add(a, box, l);

@@ -92,3 +92,6 @@ body.has-elev #track { top: 56px; }
   box-shadow: 0 0 0 1px rgba(0,0,0,.7); }
 #cross::before { left: 8px; top: 0; width: 2px; height: 18px; }
 #cross::after { top: 8px; left: 0; height: 2px; width: 18px; }
+
+/* H9 OPS IS: the online map, darkened to match the app (Settings → Online map → Dark) */
+.h9-online-dark { filter: invert(1) hue-rotate(180deg) brightness(.85) contrast(.9) saturate(.6); }

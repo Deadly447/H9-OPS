@@ -16,6 +16,13 @@ final class Flavor {
 
     static String status(Repo repo) { return null; }
 
+    /** The online map: none (H9 OPS never goes online). */
+    static byte[] onlineTile(Context c, int z, int x, int y) { return null; }
+
+    static String onlineMapJson(Context c) { return null; }
+
+    static void setOnlineMap(Context c, boolean on) { }
+
     /** Extra settings: none. */
     static java.util.function.Supplier<String> settings(MainActivity a, LinearLayout box) { return null; }
 }

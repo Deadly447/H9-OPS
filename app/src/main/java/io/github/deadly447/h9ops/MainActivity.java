@@ -694,6 +694,11 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         refreshList();
     }
 
+    /** Rebuilds the map page (H9 OPS IS: after the online map settings change). */
+    void reloadMap() {
+        if (mapPane != null) mapPane.load();
+    }
+
     private void showSettings() {
         LinearLayout box = new LinearLayout(this);
         box.setOrientation(LinearLayout.VERTICAL);

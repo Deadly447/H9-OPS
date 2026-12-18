@@ -71,7 +71,56 @@ final class IsSettings {
         EditText comment = a.edit(l.beaconComment(), "H9 OPS IS");
         box.addView(comment);
 
+        // ---- online map ----
+        OnlineMap om = OnlineMap.get(a);
+        TextView mhead = a.label("ONLINE MAP");
+        mhead.setTextColor(Ui.accent);
+        mhead.setTypeface(Typeface.DEFAULT_BOLD);
+        mhead.setPadding(0, a.dp(20), 0, a.dp(2));
+        box.addView(mhead);
+        box.addView(a.label("The main map, with your offline map file underneath wherever there's no online "
+                + "tile. Tiles you've looked at stay on the phone and keep working without the internet. The globe "
+                + "button on the map turns it off and on."));
+        android.widget.RadioGroup srcGroup = new android.widget.RadioGroup(a);
+        String[][] choices = {{"osm", "OpenStreetMap (worldwide)"}, {"usgs", "USGS Topo (US only, public domain)"},
+                {"custom", "My own tile server"}};
+        for (int i = 0; i < choices.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            rb.setId(1000 + i);
+            rb.setText(choices[i][1]);
+            srcGroup.addView(rb);
+            if (choices[i][0].equals(om.sourceId())) srcGroup.check(rb.getId());
+        }
+        if (srcGroup.getCheckedRadioButtonId() == -1) srcGroup.check(1000);
+        box.addView(srcGroup);
+        box.addView(a.label("Own tile server address, with {z} {x} {y}"));
+        EditText custom = a.edit(om.custom(), "https://example.org/{z}/{x}/{y}.png");
+        custom.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        box.addView(custom);
+        CheckBox dark = check(a, "Dark online map (matches the app)", om.dark());
+        box.addView(dark);
+        box.addView(a.label("Tiles kept on the phone, MB (now " + (om.cache.size() / (1024 * 1024)) + " MB)"));
+        EditText cacheMb = a.edit(String.valueOf(om.cacheMb()), String.valueOf(OnlineMap.DEFAULT_CACHE_MB));
+        cacheMb.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(cacheMb);
+        box.addView(a.button("Clear the online map tiles", v -> {
+            new Thread(() -> om.cache.clear()).start();
+            android.widget.Toast.makeText(a, "Online map tiles cleared", android.widget.Toast.LENGTH_SHORT).show();
+        }));
+
         return () -> {
+            String srcId = choices[Math.max(0, srcGroup.getCheckedRadioButtonId() - 1000)][0];
+            String tmpl = custom.getText().toString().trim();
+            if (srcId.equals("custom") && !OnlineMap.validTemplate(tmpl))
+                return "Own tile server: an http(s) address with {z}, {x} and {y} in it";
+            int mb = num(cacheMb, -1);
+            if (mb < 10 || mb > 5000) return "Online map tiles: 10 to 5000 MB";
+            boolean mapChanged = !srcId.equals(om.sourceId()) || !tmpl.equals(om.custom()) || dark.isChecked() != om.dark();
+            om.prefs.edit().putString("source", srcId).putString("custom", tmpl).putBoolean("dark", dark.isChecked())
+                    .putInt("cache_mb", mb).apply();
+            new Thread(() -> om.cache.setMaxBytes(mb * 1024L * 1024L)).start();   // may delete files: off the main thread
+            if (mapChanged) a.reloadMap();
+
             String host = server.getText().toString().trim();
             int port = AprsIsClient.DEFAULT_PORT;
             if (host.isEmpty()) host = AprsIsClient.DEFAULT_HOST;
