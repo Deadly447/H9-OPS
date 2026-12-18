@@ -1,0 +1,132 @@
+package io.github.deadly447.h9ops;
+
+import android.graphics.Typeface;
+import android.text.InputType;
+import android.widget.CheckBox;
+import android.widget.EditText;
+import android.widget.LinearLayout;
+import android.widget.TextView;
+
+import java.util.Locale;
+import java.util.function.Supplier;
+
+import io.github.deadly447.h9ops.is.AprsIsClient;
+import io.github.deadly447.h9ops.is.IsBeacon;
+
+/** Settings → APRS-IS (H9 OPS IS only). */
+final class IsSettings {
+    private IsSettings() {}
+
+    static Supplier<String> add(MainActivity a, LinearLayout box, IsLink l) {
+        TextView head = a.label("APRS-IS (INTERNET)");
+        head.setTextColor(Ui.accent);
+        head.setTypeface(Typeface.DEFAULT_BOLD);
+        head.setPadding(0, a.dp(20), 0, a.dp(2));
+        box.addView(head);
+        String st = l.statusLine();
+        box.addView(a.label(st == null ? "Off." : st));
+
+        CheckBox on = check(a, "Connect to APRS-IS: stations, weather and messages around you from the internet, "
+                + "next to what the radio hears (marked APRS-IS)", l.on());
+        box.addView(on);
+        box.addView(a.label("Server (host or host:port)"));
+        boolean defPort = l.port() == AprsIsClient.DEFAULT_PORT;
+        EditText server = a.edit(l.host() + (defPort ? "" : ":" + l.port()), AprsIsClient.DEFAULT_HOST);
+        server.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        box.addView(server);
+        box.addView(a.label("Range around the phone, km"));
+        EditText range = a.edit(String.valueOf(l.rangeKm()), String.valueOf(IsLink.DEFAULT_RANGE_KM));
+        range.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(range);
+
+        CheckBox send = check(a, "Send to APRS-IS too: my messages, acknowledgements, objects, bulletins and shared "
+                + "positions also go to APRS-IS", l.send());
+        box.addView(send);
+        TextView warn = a.label("Anything sent to APRS-IS is public: it shows on sites like aprs.fi for anyone to see "
+                + "and keep, and can't be taken back. That's the opposite of keeping it local. Sending also needs "
+                + "\"Keep my messages off the internet\" (above) turned off, and works only with your own callsign.");
+        warn.setTextColor(Ui.accent);
+        box.addView(warn);
+        box.addView(a.label("Passcode (leave empty: worked out from your callsign)"));
+        int pc = l.passcodeSetting();
+        EditText pass = a.edit(pc >= 0 ? String.valueOf(pc) : "", "automatic");
+        pass.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(pass);
+
+        CheckBox beacon = check(a, "Position beacon to APRS-IS (the phone's GPS position, public)", l.beaconOn());
+        box.addView(beacon);
+        box.addView(a.label("Every how many minutes (at least " + IsBeacon.MIN_MINUTES + ")"));
+        EditText minutes = a.edit(String.valueOf(l.beaconMinutes()), "30");
+        minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(minutes);
+        box.addView(a.label("Rounding: 0 exact, 1 ≈ 200 m, 2 ≈ 2 km, 3 ≈ 20 km, 4 ≈ 110 km"));
+        EditText amb = a.edit(String.valueOf(l.beaconAmbiguity()), "0");
+        amb.setInputType(InputType.TYPE_CLASS_NUMBER);
+        box.addView(amb);
+        box.addView(a.label("Symbol (table and code, e.g. /[ person, /> car, /- house)"));
+        EditText sym = a.edit(l.beaconSymbol(), "/[");
+        sym.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        box.addView(sym);
+        box.addView(a.label("Comment"));
+        EditText comment = a.edit(l.beaconComment(), "H9 OPS IS");
+        box.addView(comment);
+
+        return () -> {
+            String host = server.getText().toString().trim();
+            int port = AprsIsClient.DEFAULT_PORT;
+            if (host.isEmpty()) host = AprsIsClient.DEFAULT_HOST;
+            int colon = host.lastIndexOf(':');
+            if (colon > 0) {
+                try {
+                    port = Integer.parseInt(host.substring(colon + 1));
+                } catch (NumberFormatException e) {
+                    return "APRS-IS server: the port after : must be a number";
+                }
+                host = host.substring(0, colon);
+            }
+            if (port < 1 || port > 65535 || !host.matches("[A-Za-z0-9.-]+")) return "APRS-IS server isn't valid";
+            int km = num(range, -1);
+            if (km < 1 || km > 500) return "APRS-IS range: 1 to 500 km";
+            String p = pass.getText().toString().trim();
+            int passcode = p.isEmpty() ? -2 : num(pass, -3);
+            if (passcode < -2 || passcode > 32767) return "APRS-IS passcode: a number 0 to 32767, or empty";
+            int every = num(minutes, -1);
+            if (every < IsBeacon.MIN_MINUTES || every > 1440) return "Beacon: every " + IsBeacon.MIN_MINUTES + " to 1440 minutes";
+            int a2 = num(amb, -1);
+            if (a2 < 0 || a2 > 4) return "Beacon rounding: 0 to 4";
+            String s = sym.getText().toString();
+            if (s.length() != 2 || s.charAt(0) < 0x21 || s.charAt(0) > 0x7E || s.charAt(1) < 0x21 || s.charAt(1) > 0x7E)
+                return "Beacon symbol: two characters, e.g. /[";
+            l.prefs.edit()
+                    .putBoolean("on", on.isChecked())
+                    .putString("host", host.toLowerCase(Locale.US))
+                    .putInt("port", port)
+                    .putInt("range_km", km)
+                    .putBoolean("send", send.isChecked())
+                    .putInt("passcode", passcode)
+                    .putBoolean("beacon", beacon.isChecked())
+                    .putInt("beacon_min", every)
+                    .putInt("beacon_amb", a2)
+                    .putString("beacon_sym", s)
+                    .putString("beacon_comment", comment.getText().toString())
+                    .apply();
+            l.apply();
+            return null;
+        };
+    }
+
+    private static CheckBox check(MainActivity a, String text, boolean on) {
+        CheckBox c = new CheckBox(a);
+        c.setText(text);
+        c.setChecked(on);
+        return c;
+    }
+
+    private static int num(EditText e, int bad) {
+        try {
+            return Integer.parseInt(e.getText().toString().trim());
+        } catch (NumberFormatException x) {
+            return bad;
+        }
+    }
+}

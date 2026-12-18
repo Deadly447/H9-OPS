@@ -15,6 +15,8 @@ public final class AprsPacket {
     public boolean thirdParty;   // came wrapped in a } packet (relayed by an iGate)
     public String gatedBy;       // third-party: the station that put it on the air (RIDGE)
     public boolean fromInternet; // third-party from APRS-IS (TCPIP in the inner path)
+    public boolean viaIs;        // H9 OPS IS: came from APRS-IS, not from the radio
+    public String isGate;        // viaIs: the iGate that put it on APRS-IS from RF (qAR), or null
     /** The packet's content without third-party wrappers: copies by other routes compare equal. */
     public String content;
 
@@ -54,6 +56,7 @@ public final class AprsPacket {
     /** How it reached us: "direct", "via RIDGE", "internet, gated by RIDGE". */
     public String route() {
         String rf = heardVia == null ? "direct" : "via " + heardVia;
+        if (viaIs) return isGate == null ? "APRS-IS" : "APRS-IS, gated by " + isGate + " (" + rf + ")";
         if (!thirdParty) return rf;
         String r = (fromInternet ? "internet, gated by " : "gated by ") + gatedBy;
         return heardVia == null ? r : r + ", " + rf;

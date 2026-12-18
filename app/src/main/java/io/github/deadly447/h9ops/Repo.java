@@ -62,7 +62,10 @@ public final class Repo {
     private static Repo instance;
 
     public static Repo get(Context c) {
-        if (instance == null) instance = new Repo(c.getApplicationContext());
+        if (instance == null) {
+            instance = new Repo(c.getApplicationContext());
+            Flavor.start(instance, c.getApplicationContext());     // H9 OPS IS: APRS-IS; H9 OPS: nothing
+        }
         return instance;
     }
 
@@ -318,11 +321,25 @@ public final class Repo {
     }
 
     public void setTransmitter(Transmitter t) {
-        transmitter = t;
+        radioTx = t;
+        transmitter = Flavor.transmitter(this, t);
         if (t == null) pendingPin = null;
         if (t != null) sendTxDelay();
-        if (t != null && messenger.tick(System.currentTimeMillis())) messagesChanged();
+        if (transmitter != null && messenger.tick(System.currentTimeMillis())) messagesChanged();
     }
+
+    /** The radio's transmitter (null when not connected); {@link #transmitter} may add APRS-IS. */
+    private Transmitter radioTx;
+
+    /** H9 OPS IS: APRS-IS became able (or unable) to send. Main thread. */
+    public void transmittersChanged() {
+        transmitter = Flavor.transmitter(this, radioTx);
+        if (transmitter != null && messenger.tick(System.currentTimeMillis())) messagesChanged();
+        changed();
+    }
+
+    /** Status of the extra link (H9 OPS IS: APRS-IS), or null. */
+    public String linkStatus() { return Flavor.status(this); }
 
     public boolean canTransmit() { return transmitter != null; }
 
@@ -835,12 +852,27 @@ public final class Repo {
     // ---- packets ----
     /** Records one AX.25 frame received from the radio. */
     public void addFrame(long now, byte[] ax25) {
-        lastFrameAt = System.currentTimeMillis();
+        addFrame(now, ax25, false, null);
+    }
+
+    /** H9 OPS IS: one packet from APRS-IS (as an AX.25 frame); gate = the iGate, if gated from RF. */
+    public void addIsFrame(long now, byte[] ax25, String gate) {
+        addFrame(now, ax25, true, gate);
+    }
+
+    private void addFrame(long now, byte[] ax25, boolean viaIs, String gate) {
+        if (!viaIs) lastFrameAt = System.currentTimeMillis();
         AprsPacket p = store.add(now, ax25);
         if (p == null) return;
-        // where the radio was listening (its last report, every 30 s; firmware P2 and later)
-        RadioInfo ri = radioInfo();
-        if (ri != null) p.rxFreq = ri.aprsRxFreq();
+        if (viaIs) {
+            p.viaIs = true;
+            p.isGate = gate;
+            p.rxFreq = IS_FREQ;                                  // kept in the history as "APRS-IS"
+        } else {
+            // where the radio was listening (its last report, every 30 s; firmware P2 and later)
+            RadioInfo ri = radioInfo();
+            if (ri != null) p.rxFreq = ri.aprsRxFreq();
+        }
         if (board.add(p, now)) dev.log("BLN", "bulletin " + p.msgTo.trim() + " from " + p.sender);
         Station st = store.get(p.name == null || p.name.isEmpty() ? p.sender : p.name);
         for (Alerts.Alert a : alerts.check(p, st == null ? 0 : st.prevHeard, now)) notifyAlert(a, now);
@@ -888,6 +920,7 @@ public final class Repo {
                     history.forEach(since, r -> {
                         AprsPacket p = parse(r.frame);
                         if (p == null) return;
+                        p.viaIs = r.freq == IS_FREQ;
                         w.write(f.format(new java.util.Date(r.time)) + "\t"
                                 + p.route() + (r.again ? " (again)" : "") + "\t"
                                 + nz(freqText(r.freq)) + "\t"
@@ -909,6 +942,9 @@ public final class Repo {
         q.rxFreq = f10;
         return q.freqText();
     }
+
+    /** History "frequency" of packets that came from APRS-IS (H9 OPS IS). */
+    static final long IS_FREQ = -1;
 
     private static AprsPacket parse(byte[] frame) {
         Ax25 f = Ax25.parse(frame);

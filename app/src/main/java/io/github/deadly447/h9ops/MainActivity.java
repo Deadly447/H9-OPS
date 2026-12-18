@@ -196,7 +196,9 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         String name = repo.radioName(), mac = repo.radioAddress();
         String radio = mac == null ? "No radio chosen" : (name != null ? name.replace("(BLE)", "").trim() : mac)
                 + " · BLE" + (repo.radioPin() != null ? " · PIN LOCKED" : "");
-        radioCard.update(s, repo.radioInfo(), radio, repo.stateText(), repo.quietHint());
+        String link = repo.linkStatus();                     // H9 OPS IS: APRS-IS status
+        radioCard.update(s, repo.radioInfo(), radio, link == null ? repo.stateText() : repo.stateText() + "\n" + link,
+                repo.quietHint());
         labelSlots();
         footer.setText("NO INTERNET  ·  " + (repo.rfOnly() ? "NOGATE ON" : "NOGATE OFF")
                 + (repo.quiet() ? "  ·  QUIET" : "") + (repo.dev.on() ? "  ·  DEV LOG" : "")
@@ -271,7 +273,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
 
     // ---------------------------------------------------------------- layout
 
-    private int dp(float v) {
+    int dp(float v) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
     }
 
@@ -661,7 +663,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 .show();
     }
 
-    private Button button(String text, View.OnClickListener l) {
+    Button button(String text, View.OnClickListener l) {
         Button b = new Button(this);
         b.setText(text);
         Ui.plain(b);
@@ -788,6 +790,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 + "checklist when you press Connect (and at most every 8 hours on automatic reconnects). Either "
                 + "way the status line turns to a hint after 15 minutes with nothing heard.");
         box.addView(chb); box.addView(chbNote);
+        java.util.function.Supplier<String> flavorSave = Flavor.settings(this, box);   // H9 OPS IS: APRS-IS
         box.addView(label("Data on this phone"));
         LinearLayout clearRow = new LinearLayout(this);
         clearRow.addView(button("Clear stations…", v -> confirmClear()), weight());
@@ -814,6 +817,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             if (err == null) repo.setChannelReminder(chb.isChecked());
             if (err == null) err = repo.useRadioPin(pin.getText().toString().trim());
             if (err == null) repo.setTxDelay(delay.getProgress() == 0 ? -1 : delay.getProgress() * 10);
+            if (err == null && flavorSave != null) err = flavorSave.get();
             if (err != null) toast(err);
             else d.dismiss();
         }));
@@ -1058,7 +1062,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         return sb.toString();
     }
 
-    private TextView label(String s) {
+    TextView label(String s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextColor(Ui.muted);
@@ -1067,7 +1071,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         return t;
     }
 
-    private EditText edit(String value, String hint) {
+    EditText edit(String value, String hint) {
         EditText e = new EditText(this);
         e.setText(value);
         e.setHint(hint);
