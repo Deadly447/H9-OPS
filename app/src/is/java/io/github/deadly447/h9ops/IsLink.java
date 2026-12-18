@@ -97,12 +97,14 @@ final class IsLink {
     /** (Re)starts the connection with the current settings. */
     void apply() {
         generation++;
+        received = skipped = 0;
         if (client != null) {
             client.stop();
             client = null;
         }
         main.removeCallbacks(tick);
         stopLocationUpdates();
+        stopFix();
         String call = repo.myCall();
         if (!on()) {
             setState("APRS-IS off");
@@ -152,6 +154,11 @@ final class IsLink {
         if (!on()) return null;
         String s = state;
         if (client != null && client.state() == AprsIsClient.State.CONNECTED) {
+            s += centre.isEmpty()
+                    ? (filterExtra().trim().isEmpty() ? " · nothing around you to show yet: allow location, or open the map at your area"
+                    : " · showing your filter only")
+                    : " · showing " + rangeKm() + " km around " + centre;
+            s += " · " + received + (received == 1 ? " packet" : " packets") + (skipped > 0 ? " (+" + skipped + " not shown)" : "");
             String b = sendBlocker();
             s += send() ? (b == null ? " · sending" : " · not sending: " + b) : "";
             if (beaconOn()) s += " · beacon " + (fixedPosition() || beaconMode().equals("fixed")
@@ -178,9 +185,15 @@ final class IsLink {
         };
     }
 
+    private int received, skipped;
+
     private void received(String line) {
         Tnc2.In in = Tnc2.parse(line);
-        if (in == null) return;
+        if (in == null) {
+            skipped++;                                           // not AX.25 (internet-only names) or malformed
+            return;
+        }
+        received++;
         heardMine(in);
         repo.addIsFrame(System.currentTimeMillis(), in.frame, in.gate);
     }
@@ -276,16 +289,74 @@ final class IsLink {
                 here != null, rangeKm(), filterExtra());
     }
 
-    /** Where to centre the range: the fixed position when the beacon uses one, else the phone. */
+    /** What the receive range is centred on, for the status line. */
+    private String centre = "";
+
+    /**
+     * Where to centre the range: the fixed position when the beacon uses one, else the phone,
+     * else wherever the map was last showing (so moving the map to your area is enough).
+     */
     private Location filterLocation() {
         if (fixedPosition() && !Double.isNaN(fixedLat()) && !Double.isNaN(fixedLon())) {
-            Location l = new Location("fixed");
-            l.setLatitude(fixedLat());
-            l.setLongitude(fixedLon());
-            l.setTime(System.currentTimeMillis());
+            centre = "your fixed position";
+            return point("fixed", fixedLat(), fixedLon());
+        }
+        Location l = location();
+        if (l != null) {
+            centre = "the phone";
             return l;
         }
-        return location();
+        requestFix();
+        SharedPreferences map = ctx.getSharedPreferences("map", Context.MODE_PRIVATE);
+        if (map.contains("lat") && map.contains("lon")) {
+            centre = "the map (no phone location yet)";
+            return point("map", map.getFloat("lat", 0), map.getFloat("lon", 0));
+        }
+        centre = "";
+        return null;
+    }
+
+    private static Location point(String prov, double lat, double lon) {
+        Location l = new Location(prov);
+        l.setLatitude(lat);
+        l.setLongitude(lon);
+        l.setTime(System.currentTimeMillis());
+        return l;
+    }
+
+    /** Asks for one location fix (network first: quick), if there's none newer than 10 minutes. */
+    private android.location.LocationListener fixListener;
+
+    private void requestFix() {
+        if (fixListener != null) return;
+        if (ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
+                && ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
+            return;
+        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
+        if (lm == null) return;
+        String prov = lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER
+                : LocationManager.GPS_PROVIDER;
+        fixListener = loc -> {
+            stopFix();
+            Location here = filterLocation();
+            if (client != null && here != null && client.setFilter(filterFor(here))) {
+                filterCenter = here;
+                repo.transmittersChanged();                         // status line
+            }
+        };
+        try {
+            lm.requestLocationUpdates(prov, 0, 0, fixListener, Looper.getMainLooper());
+            main.postDelayed(this::stopFix, 120_000);               // give up after 2 minutes
+        } catch (SecurityException | IllegalArgumentException e) {
+            fixListener = null;
+        }
+    }
+
+    private void stopFix() {
+        if (fixListener == null) return;
+        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
+        if (lm != null) lm.removeUpdates(fixListener);
+        fixListener = null;
     }
 
     // ---- "your packet was heard": my own RF packets showing up on APRS-IS through an iGate ----
@@ -304,7 +375,7 @@ final class IsLink {
                 "On APRS-IS: " + lastHeardText + ". " + IsBeacon.cleanForNotice(f.infoLatin1()));
     }
 
-    /** The phone's newest known position (GPS, network or other apps'), or null. */
+    /** The phone's newest known position (GPS, network or other apps'), no older than 10 minutes, or null. */
     Location location() {
         if (ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED
                 && ctx.checkSelfPermission(Manifest.permission.ACCESS_COARSE_LOCATION) != PackageManager.PERMISSION_GRANTED)
@@ -319,6 +390,7 @@ final class IsLink {
                 if (l != null && (best == null || l.getTime() > best.getTime())) best = l;
             } catch (SecurityException | IllegalArgumentException ignored) { }
         }
+        if (best != null && System.currentTimeMillis() - best.getTime() > 10 * 60_000L) return null;
         return best;
     }
 
