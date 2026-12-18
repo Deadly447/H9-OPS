@@ -28,7 +28,8 @@ android {
             dimension 'edition'
             buildConfigField 'boolean', 'APRS_IS', 'false'
         }
-        is {
+        // create('is'): a bare "is { }" would call Groovy's Object.is() instead of making the flavor
+        create('is') {
             dimension 'edition'
             applicationIdSuffix '.is'
             buildConfigField 'boolean', 'APRS_IS', 'true'
