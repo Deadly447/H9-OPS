@@ -136,4 +136,18 @@ public class AprsIsClientTest {
     @Test public void rangeFilter() {
         assertEquals("r/37.87/-109.34/50", AprsIsClient.rangeFilter(37.8712, -109.3421, 50));
     }
+
+    @Test public void wholeFilter() {
+        assertEquals("r/37.87/-109.34/100 m/100 b/N0CALL* t/w",
+                AprsIsClient.filter(37.8712, -109.3421, true, 100, "  b/N0CALL*   t/w "));
+        assertEquals("m/50", AprsIsClient.filter(0, 0, false, 50, ""));
+    }
+
+    @Test public void filterCheck() {
+        assertEquals(null, AprsIsClient.checkFilter("b/N0CALL* p/K7/W7 t/poimqstunw -t/n a/38/-110/37/-109 g/BLN*"));
+        assertEquals(null, AprsIsClient.checkFilter(""));
+        assertTrue(AprsIsClient.checkFilter("buddies N0CALL").contains("buddies"));
+        assertTrue(AprsIsClient.checkFilter("z/1").contains("z/1"));
+        assertTrue(AprsIsClient.checkFilter("x".repeat(201)).contains("too long"));
+    }
 }

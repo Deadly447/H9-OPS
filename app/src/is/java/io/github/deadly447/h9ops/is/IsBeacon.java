@@ -17,12 +17,38 @@ public final class IsBeacon {
     public static final int MAX_COMMENT = 43;
 
     public static String info(double lat, double lon, int ambiguity, char table, char code, String comment) {
+        return info(lat, lon, ambiguity, table, code, comment, Double.NaN, Double.NaN, Double.NaN);
+    }
+
+    /**
+     * With optional course and speed ("ccc/sss" right after the symbol: degrees, knots) and
+     * altitude ("/A=aaaaaa" feet, at the start of the comment). NaN leaves one out. With
+     * rounding (ambiguity) on, they're left out too: a precise heading and speed give away more
+     * than the rounded position.
+     */
+    public static String info(double lat, double lon, int ambiguity, char table, char code, String comment,
+                              double courseDeg, double speedKnots, double altitudeM) {
         if (Double.isNaN(lat) || Double.isNaN(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180)
             throw new IllegalArgumentException("no position");
         if (ambiguity < 0 || ambiguity > 4) throw new IllegalArgumentException("ambiguity 0 to 4");
         String la = coord(Math.abs(lat), 2, ambiguity) + (lat >= 0 ? 'N' : 'S');
         String lo = coord(Math.abs(lon), 3, ambiguity) + (lon >= 0 ? 'E' : 'W');
-        return "=" + la + table + lo + code + clean(comment);
+        StringBuilder b = new StringBuilder("=").append(la).append(table).append(lo).append(code);
+        int room = MAX_COMMENT;
+        if (ambiguity == 0 && !Double.isNaN(courseDeg) && !Double.isNaN(speedKnots)) {
+            long c = Math.round(((courseDeg % 360) + 360) % 360);
+            if (c == 0) c = 360;                                   // 000 means "unknown"
+            long sp = Math.max(0, Math.min(999, Math.round(speedKnots)));
+            b.append(String.format(Locale.US, "%03d/%03d", c, sp));
+            room -= 7;
+        }
+        if (ambiguity == 0 && !Double.isNaN(altitudeM)) {
+            long ft = Math.max(-99999, Math.min(999999, Math.round(altitudeM / 0.3048)));
+            b.append(ft < 0 ? String.format(Locale.US, "/A=-%05d", -ft) : String.format(Locale.US, "/A=%06d", ft));
+            room -= 9;
+        }
+        String c = clean(comment);
+        return b.append(c.length() > room ? c.substring(0, room) : c).toString();
     }
 
     /** DDMM.mm (or DDDMM.mm), rounded to the ambiguity and with the hidden digits as spaces. */
@@ -37,6 +63,14 @@ public final class IsBeacon {
         int[] hide = {c.length - 1, c.length - 2, c.length - 4, c.length - 5};   // .x5 .4x 3x. x2.
         for (int i = 0; i < ambiguity; i++) c[hide[i]] = ' ';
         return new String(c);
+    }
+
+    /** A packet's text for a notification: printable, at most 60 characters. */
+    public static String cleanForNotice(String info) {
+        StringBuilder b = new StringBuilder();
+        for (char ch : (info == null ? "" : info).toCharArray()) if (ch >= 0x20 && ch < 0x7F) b.append(ch);
+        String t = b.toString().trim();
+        return t.length() > 60 ? t.substring(0, 57) + "..." : t;
     }
 
     /** Printable ASCII only, at most 43 characters (the comment field's size). */

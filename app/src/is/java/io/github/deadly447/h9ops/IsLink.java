@@ -14,6 +14,7 @@ import java.util.Collections;
 
 import io.github.deadly447.h9ops.aprs.Ax25;
 import io.github.deadly447.h9ops.aprs.Messenger;
+import io.github.deadly447.h9ops.aprs.SmartBeacon;
 import io.github.deadly447.h9ops.is.AprsIsClient;
 import io.github.deadly447.h9ops.is.IsBeacon;
 import io.github.deadly447.h9ops.is.Passcode;
@@ -80,6 +81,18 @@ final class IsLink {
     int beaconAmbiguity() { return prefs.getInt("beacon_amb", 0); }
     String beaconSymbol() { return prefs.getString("beacon_sym", "/["); }
     String beaconComment() { return prefs.getString("beacon_comment", "H9 OPS IS"); }
+    /** The user's own APRS-IS filter parts, added to the range. */
+    String filterExtra() { return prefs.getString("filter_extra", ""); }
+    /** "fixed" (every N minutes), "drive" or "foot" (SmartBeaconing). */
+    String beaconMode() { return prefs.getString("beacon_mode", "fixed"); }
+    /** Beacon a fixed position (home station, no GPS) instead of the phone's. */
+    boolean fixedPosition() { return prefs.getBoolean("fixed_pos", false); }
+    double fixedLat() { return prefs.getFloat("fixed_lat", Float.NaN); }
+    double fixedLon() { return prefs.getFloat("fixed_lon", Float.NaN); }
+    boolean beaconCourseSpeed() { return prefs.getBoolean("beacon_cse", false); }
+    boolean beaconAltitude() { return prefs.getBoolean("beacon_alt", false); }
+    /** Notify when my own RF packets show up on APRS-IS through an iGate. */
+    boolean heardAlerts() { return prefs.getBoolean("heard_alerts", true); }
 
     /** (Re)starts the connection with the current settings. */
     void apply() {
@@ -99,9 +112,9 @@ final class IsLink {
             setState("APRS-IS: set your callsign first");
             return;
         }
-        Location here = location();
+        Location here = filterLocation();
         filterCenter = here;
-        String filter = here == null ? "" : AprsIsClient.rangeFilter(here.getLatitude(), here.getLongitude(), rangeKm());
+        String filter = filterFor(here);
         int pass = send() || beaconOn() ? passcode(call) : AprsIsClient.RECEIVE_ONLY;
         final int gen = generation;
         client = new AprsIsClient(new AprsIsClient.Config(host(), port(), call, pass, filter, BuildConfig.VERSION_NAME),
@@ -113,8 +126,9 @@ final class IsLink {
                     }
                 });
         client.start();
-        if (beaconOn()) startLocationUpdates();
-        if (here == null) setState("APRS-IS: no phone location yet, so nothing around you to receive");
+        if (beaconOn() && !fixedPosition()) startLocationUpdates();
+        if (here == null && filterExtra().trim().isEmpty())
+            setState("APRS-IS: no phone location yet, so nothing around you to receive (yet)");
         main.postDelayed(tick, 30_000);
     }
 
@@ -140,8 +154,12 @@ final class IsLink {
         if (client != null && client.state() == AprsIsClient.State.CONNECTED) {
             String b = sendBlocker();
             s += send() ? (b == null ? " · sending" : " · not sending: " + b) : "";
-            if (beaconOn()) s += " · beacon every " + beaconMinutes() + " min"
-                    + (lastBeacon > 0 ? " (last " + ((System.currentTimeMillis() - lastBeacon) / 60_000) + " min ago, " + lastBeaconResult + ")" : "");
+            if (beaconOn()) s += " · beacon " + (fixedPosition() || beaconMode().equals("fixed")
+                    ? "every " + beaconMinutes() + " min" : "smart (" + (beaconMode().equals("foot") ? "on foot" : "driving") + ")")
+                    + (lastBeacon > 0 ? ", last " + ((System.currentTimeMillis() - lastBeacon) / 60_000) + " min ago (" + lastBeaconResult + ")" : "");
+        }
+        if (lastHeard > 0) {
+            s += "\nYour last packet heard on RF: " + ((System.currentTimeMillis() - lastHeard) / 60_000) + " min ago, " + lastHeardText;
         }
         return s;
     }
@@ -162,7 +180,9 @@ final class IsLink {
 
     private void received(String line) {
         Tnc2.In in = Tnc2.parse(line);
-        if (in != null) repo.addIsFrame(System.currentTimeMillis(), in.frame, in.gate);
+        if (in == null) return;
+        heardMine(in);
+        repo.addIsFrame(System.currentTimeMillis(), in.frame, in.gate);
     }
 
     private void setState(String s) {
@@ -173,38 +193,115 @@ final class IsLink {
     // ---- every 30 s: move the range with the phone, send the beacon when due ----
     private final Runnable tick = new Runnable() {
         @Override public void run() {
-            Location here = location();
+            Location here = filterLocation();
             if (client != null && here != null
                     && (filterCenter == null || filterCenter.distanceTo(here) > REFILTER_M)) {
-                if (client.setFilter(AprsIsClient.rangeFilter(here.getLatitude(), here.getLongitude(), rangeKm())))
-                    filterCenter = here;
+                if (client.setFilter(filterFor(here))) filterCenter = here;
             }
             long now = System.currentTimeMillis();
-            if (beaconOn() && now - lastBeacon >= beaconMinutes() * 60_000L) beacon(now, here);
+            if (beaconOn()) beaconTick(now);
             main.postDelayed(this, 30_000);
         }
     };
 
-    private void beacon(long now, Location here) {
+    private SmartBeacon smart;
+    private String smartMode;
+    private long lastCheck;
+
+    /** Every 30 s: is a beacon due? Fixed interval, or SmartBeaconing from the GPS. */
+    private void beaconTick(long now) {
+        String mode = fixedPosition() ? "fixed" : beaconMode();
+        if (mode.equals("fixed")) {
+            if (now - lastBeacon >= beaconMinutes() * 60_000L) beacon(now, "every " + beaconMinutes() + " min");
+            return;
+        }
+        SmartBeacon.Profile prof = mode.equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
+        if (smart == null || !mode.equals(smartMode)) {
+            smart = new SmartBeacon(prof);
+            smartMode = mode;
+        }
+        if (now - lastCheck < prof.checkMs - 5_000) return;
+        lastCheck = now;
+        Location l = location();
+        if (l == null || now - l.getTime() > 2 * prof.checkMs + 60_000) return;     // no current fix
+        String why = smart.check(l.getLatitude(), l.getLongitude(), l.getTime(),
+                l.hasSpeed() ? l.getSpeed() : Double.NaN, l.hasBearing() ? l.getBearing() : Double.NaN, lastBeacon, now);
+        if (why != null && now - lastBeacon >= 60_000 && beacon(now, why)) smart.sent();
+    }
+
+    /** Sends the position report now; true if it went out. */
+    private boolean beacon(long now, String why) {
         String call = repo.myCall();
-        if (call == null || client == null || repo.rfOnly() || !client.verified()) return;
-        if (here == null || now - here.getTime() > 15 * 60_000L) {
-            repo.dev.log("IS", "beacon waiting for a current location");
-            return;                                            // never beacon an old position
+        if (call == null || client == null || repo.rfOnly() || !client.verified()) return false;
+        double lat, lon, cse = Double.NaN, spd = Double.NaN, alt = Double.NaN;
+        if (fixedPosition()) {
+            lat = fixedLat();
+            lon = fixedLon();
+            if (Double.isNaN(lat) || Double.isNaN(lon)) return false;
+        } else {
+            Location here = location();
+            if (here == null || now - here.getTime() > 15 * 60_000L) {
+                repo.dev.log("IS", "beacon waiting for a current location");
+                return false;                                  // never beacon an old position
+            }
+            lat = here.getLatitude();
+            lon = here.getLongitude();
+            if (beaconCourseSpeed() && here.hasSpeed()) {
+                spd = here.getSpeed() * 1.943844;             // m/s to knots
+                cse = here.hasBearing() && spd >= 1 ? here.getBearing() : Double.NaN;
+                if (Double.isNaN(cse)) spd = Double.NaN;
+            }
+            if (beaconAltitude() && here.hasAltitude()) alt = here.getAltitude();
         }
         String sym = beaconSymbol();
-        String info;
         try {
-            info = IsBeacon.info(here.getLatitude(), here.getLongitude(), beaconAmbiguity(),
-                    sym.length() > 0 ? sym.charAt(0) : '/', sym.length() > 1 ? sym.charAt(1) : '[', beaconComment());
+            String info = IsBeacon.info(lat, lon, beaconAmbiguity(),
+                    sym.length() > 0 ? sym.charAt(0) : '/', sym.length() > 1 ? sym.charAt(1) : '[', beaconComment(),
+                    cse, spd, alt);
             byte[] f = Ax25.encode(call, Messenger.TOCALL, Collections.emptyList(), info.getBytes(StandardCharsets.US_ASCII));
             boolean ok = client.send(Tnc2.forIs(f));
             lastBeacon = now;
             lastBeaconResult = ok ? "sent" : "not sent";
-            repo.dev.log("IS", "beacon " + lastBeaconResult);
+            repo.dev.log("IS", "beacon " + lastBeaconResult + " (" + why + ")");
+            return ok;
         } catch (IllegalArgumentException e) {
             repo.dev.log("IS", "beacon not sent: " + e.getMessage());
+            return false;
         }
+    }
+
+    /** The APRS-IS filter for this spot (null: no position for the range parts). */
+    private String filterFor(Location here) {
+        return AprsIsClient.filter(here == null ? 0 : here.getLatitude(), here == null ? 0 : here.getLongitude(),
+                here != null, rangeKm(), filterExtra());
+    }
+
+    /** Where to centre the range: the fixed position when the beacon uses one, else the phone. */
+    private Location filterLocation() {
+        if (fixedPosition() && !Double.isNaN(fixedLat()) && !Double.isNaN(fixedLon())) {
+            Location l = new Location("fixed");
+            l.setLatitude(fixedLat());
+            l.setLongitude(fixedLon());
+            l.setTime(System.currentTimeMillis());
+            return l;
+        }
+        return location();
+    }
+
+    // ---- "your packet was heard": my own RF packets showing up on APRS-IS through an iGate ----
+    private long lastHeard;
+    private String lastHeardText;
+
+    private void heardMine(Tnc2.In in) {
+        Ax25 f = Ax25.parse(in.frame);
+        String me = repo.myCall();
+        if (f == null || me == null || in.gate == null || !f.source.equalsIgnoreCase(me)) return;
+        String via = f.heardVia();
+        lastHeard = System.currentTimeMillis();
+        lastHeardText = "gated by " + in.gate + (via == null ? " (heard you direct)" : " (via " + via + ")");
+        repo.dev.log("IS", "my packet heard: " + lastHeardText);
+        if (heardAlerts()) HeardNotice.show(ctx, "Your packet was heard",
+                "On APRS-IS: " + lastHeardText + ". " + IsBeacon.cleanForNotice(f.infoLatin1()));
     }
 
     /** The phone's newest known position (GPS, network or other apps'), or null. */
@@ -231,7 +328,8 @@ final class IsLink {
         LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
         if (lm == null) return;
         locListener = loc -> { };                           // fixes land in getLastKnownLocation
-        long every = Math.max(60_000L, beaconMinutes() * 60_000L / 2);
+        long every = beaconMode().equals("fixed") ? Math.max(60_000L, beaconMinutes() * 60_000L / 2)
+                : (beaconMode().equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING).checkMs / 2;
         try {
             lm.requestLocationUpdates(LocationManager.GPS_PROVIDER, every, 50f, locListener, Looper.getMainLooper());
         } catch (SecurityException | IllegalArgumentException e) {

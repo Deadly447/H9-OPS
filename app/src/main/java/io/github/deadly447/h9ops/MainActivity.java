@@ -1766,9 +1766,18 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         sb.append("Recent packets:\n");
         for (Station.Heard h : s.history) sb.append(time(h.time)).append("  ").append(h.packet.raw).append("\n");
 
+        View body = textBlock(sb.toString());
+        View links = Flavor.stationLinks(this, s.name, s.object && s.last != null ? s.last.sender : s.name);
+        if (links != null) {                                  // H9 OPS IS: aprs.fi, QRZ.com
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.addView(links);
+            col.addView(body);
+            body = col;
+        }
         AlertDialog.Builder b = new AlertDialog.Builder(this)
                 .setTitle(Symbols.icon(s.symTable(), s.symCode()) + "  " + s.name)
-                .setView(textBlock(sb.toString()))
+                .setView(body)
                 .setNegativeButton("Close", null);
         if (pos != null) {
             final double la = pos.lat, lo = pos.lon;
@@ -2769,7 +2778,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     @Override public void mapGetMap() { getMapDialog(false); }
 
     /** Opens a web page in the phone's browser (the app itself has no internet access). */
-    private void openLink(String url) {
+    void openLink(String url) {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
         catch (ActivityNotFoundException e) { toast("No browser on this phone: " + url); }
     }

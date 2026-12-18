@@ -60,7 +60,9 @@ final class MapPane {
 
     static final String HOST = "appassets.androidplatform.net";
     private static final String PAGE = "https://" + HOST + "/map/index.html";
-    private static final long PUSH_DELAY_MS = 400;
+    /** Stations reach the page at most this often (H9 OPS IS: longer, for the APRS-IS stream). */
+    private static final long PUSH_DELAY_MS = Flavor.mapPushMs();
+    private boolean pushPending;
 
     static File mapFile(Context c) {
         return new File(new File(c.getFilesDir(), "maps"), "area.pmtiles");
@@ -249,12 +251,13 @@ final class MapPane {
     /** New packets: the stations are sent to the page shortly (a burst becomes one update). */
     void stationsChanged() {
         dirty = true;
-        if (!ready || !shown) return;
-        ui.removeCallbacks(push);
+        if (!ready || !shown || pushPending) return;    // one update per interval, however steady the stream
+        pushPending = true;
         ui.postDelayed(push, PUSH_DELAY_MS);
     }
 
     private void pushStations() {
+        pushPending = false;
         if (!ready || !shown) return;
         dirty = false;
         web.evaluateJavascript("H9map.setAreas(" + areas.get() + ");H9map.setStations(" + stations.get() + ")", null);
@@ -285,6 +288,7 @@ final class MapPane {
 
     void destroy() {
         ui.removeCallbacks(push);
+        pushPending = false;
         web.destroy();
         MapFile f = file;
         file = null;

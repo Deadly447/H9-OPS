@@ -214,6 +214,35 @@ public final class AprsIsClient {
         listener.onState(st, text);
     }
 
+    /**
+     * The whole filter: everything within km of the phone (r/), everything within km of where the
+     * server last saw our own position (m/, works once we've beaconed), and the user's own filter
+     * (b/ buddies, p/ prefixes, t/ types, g/ groups, a/ areas, o/ objects ...).
+     */
+    public static String filter(double lat, double lon, boolean haveHere, int km, String extra) {
+        StringBuilder b = new StringBuilder();
+        if (haveHere) b.append(rangeFilter(lat, lon, km));
+        b.append(b.length() > 0 ? " " : "").append("m/").append(km);
+        String x = extra == null ? "" : extra.trim().replaceAll("\\s+", " ");
+        if (!x.isEmpty()) b.append(' ').append(x);
+        return b.toString();
+    }
+
+    /**
+     * Checks a user filter: space-separated parts like b/N0CALL* p/K7 t/w -t/n a/38/-110/37/-109.
+     * Null if it's fine, otherwise what's wrong. (The server ignores parts it doesn't understand,
+     * but a typo would silently show nothing, so catch the obvious ones here.)
+     */
+    public static String checkFilter(String extra) {
+        if (extra == null || extra.trim().isEmpty()) return null;
+        if (extra.length() > 200) return "too long (200 characters at most)";
+        for (String part : extra.trim().split("\\s+")) {
+            if (!part.matches("-?[abdefgmopqrstu]/[A-Za-z0-9/*.,+#_-]+"))
+                return "\"" + part + "\" isn't a filter part (like b/N0CALL* or t/w)";
+        }
+        return null;
+    }
+
     /** "r/lat/lon/km": everything within km of a point (the server's range filter). */
     public static String rangeFilter(double lat, double lon, int km) {
         return String.format(Locale.US, "r/%.2f/%.2f/%d", lat, lon, km);

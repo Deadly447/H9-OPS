@@ -12,6 +12,9 @@ final class Flavor {
 
     static void start(Repo repo, Context c) { }
 
+    /** How often new stations reach the map, at most. */
+    static long mapPushMs() { return 400; }
+
     static Repo.Transmitter transmitter(Repo repo, Repo.Transmitter radio) { return radio; }
 
     static String status(Repo repo) { return null; }
@@ -22,6 +25,9 @@ final class Flavor {
     static String onlineMapJson(Context c) { return null; }
 
     static void setOnlineMap(Context c, boolean on) { }
+
+    /** Links on a station's details (H9 OPS: none; it has no internet). */
+    static android.view.View stationLinks(MainActivity a, String name, String owner) { return null; }
 
     /** Extra settings: none. */
     static java.util.function.Supplier<String> settings(MainActivity a, LinearLayout box) { return null; }

@@ -46,4 +46,17 @@ public class IsBeaconTest {
         assertEquals("ab", IsBeacon.clean(" a\u00e9\nb|~ "));
         assertEquals(43, IsBeacon.clean("x".repeat(60)).length());
     }
+
+    @Test public void courseSpeedAltitude() {
+        String i = IsBeacon.info(37.87117, -109.34083, 0, '/', '>', "car", 90.4, 35.6, 2134.0);
+        assertEquals("=3752.27N/10920.45W>090/036/A=007001car", i);
+        byte[] f = Ax25.encode("N0CALL-9", "APZH9M", Collections.emptyList(), i.getBytes(StandardCharsets.US_ASCII));
+        AprsPacket p = AprsParser.parse(Ax25.parse(f));
+        assertEquals(90, p.courseDeg, 0.5);
+        assertEquals(36, p.speedKnots, 0.5);
+        assertEquals(2134, p.altitudeM, 1);
+        assertEquals("car", p.comment);
+        assertTrue(IsBeacon.info(1, 1, 0, '/', '>', "", 0.2, 1, Double.NaN).contains(">360/001"));   // 000 = unknown
+        assertEquals("=3752.  N/10920.  W>car", IsBeacon.info(37.87117, -109.34083, 2, '/', '>', "car", 90, 35, 2000));
+    }
 }

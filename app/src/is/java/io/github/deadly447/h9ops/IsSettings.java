@@ -38,6 +38,16 @@ final class IsSettings {
         EditText range = a.edit(String.valueOf(l.rangeKm()), String.valueOf(IsLink.DEFAULT_RANGE_KM));
         range.setInputType(InputType.TYPE_CLASS_NUMBER);
         box.addView(range);
+        box.addView(a.label("More to show (APRS-IS filter, added to the range): e.g. b/N0CALL* buddies, "
+                + "p/K7 callsigns starting K7, t/w all weather, g/BLN* bulletins, a/38/-110/37/-108 an area box. "
+                + "Leave empty for just the range."));
+        EditText extra = a.edit(l.filterExtra(), "b/N0CALL* t/w");
+        extra.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        box.addView(extra);
+        box.addView(a.button("Filter guide (aprs-is.net)…", v -> a.openLink("https://www.aprs-is.net/javAPRSFilter.aspx")));
+        CheckBox heard = check(a, "Tell me when my own radio packets show up on APRS-IS (which iGate heard me, and via "
+                + "which digipeater)", l.heardAlerts());
+        box.addView(heard);
 
         CheckBox send = check(a, "Send to APRS-IS too: my messages, acknowledgements, objects, bulletins and shared "
                 + "positions also go to APRS-IS", l.send());
@@ -53,9 +63,22 @@ final class IsSettings {
         pass.setInputType(InputType.TYPE_CLASS_NUMBER);
         box.addView(pass);
 
-        CheckBox beacon = check(a, "Position beacon to APRS-IS (the phone's GPS position, public)", l.beaconOn());
+        CheckBox beacon = check(a, "Position beacon to APRS-IS (public)", l.beaconOn());
         box.addView(beacon);
-        box.addView(a.label("Every how many minutes (at least " + IsBeacon.MIN_MINUTES + ")"));
+        android.widget.RadioGroup mode = new android.widget.RadioGroup(a);
+        String[][] modes = {{"fixed", "Every N minutes"}, {"drive", "Smart: driving (more often when fast, at corners)"},
+                {"foot", "Smart: on foot"}};
+        for (int i = 0; i < modes.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            rb.setId(2000 + i);
+            rb.setText(modes[i][1]);
+            mode.addView(rb);
+            if (modes[i][0].equals(l.beaconMode())) mode.check(rb.getId());
+        }
+        if (mode.getCheckedRadioButtonId() == -1) mode.check(2000);
+        box.addView(mode);
+        box.addView(a.label("Every how many minutes (at least " + IsBeacon.MIN_MINUTES + "; also the most often "
+                + "for a fixed position)"));
         EditText minutes = a.edit(String.valueOf(l.beaconMinutes()), "30");
         minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
         box.addView(minutes);
@@ -70,6 +93,18 @@ final class IsSettings {
         box.addView(a.label("Comment"));
         EditText comment = a.edit(l.beaconComment(), "H9 OPS IS");
         box.addView(comment);
+        CheckBox cse = check(a, "Include course and speed (only when not rounded)", l.beaconCourseSpeed());
+        box.addView(cse);
+        CheckBox alt = check(a, "Include altitude (only when not rounded)", l.beaconAltitude());
+        box.addView(alt);
+        CheckBox fixed = check(a, "Use a fixed position instead of the GPS (a home station, or no GPS)", l.fixedPosition());
+        box.addView(fixed);
+        box.addView(a.label("Fixed position: latitude, longitude (decimal degrees, e.g. 37.871, -109.342)"));
+        double fla = l.fixedLat(), flo = l.fixedLon();
+        EditText fixedAt = a.edit(Double.isNaN(fla) || Double.isNaN(flo) ? ""
+                : String.format(Locale.US, "%.5f, %.5f", fla, flo), "37.871, -109.342");
+        fixedAt.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        box.addView(fixedAt);
 
         // ---- online map ----
         OnlineMap om = OnlineMap.get(a);
@@ -146,6 +181,23 @@ final class IsSettings {
             String s = sym.getText().toString();
             if (s.length() != 2 || s.charAt(0) < 0x21 || s.charAt(0) > 0x7E || s.charAt(1) < 0x21 || s.charAt(1) > 0x7E)
                 return "Beacon symbol: two characters, e.g. /[";
+            String ferr = AprsIsClient.checkFilter(extra.getText().toString());
+            if (ferr != null) return "APRS-IS filter: " + ferr;
+            float flat = Float.NaN, flon = Float.NaN;
+            String fa = fixedAt.getText().toString().trim();
+            if (!fa.isEmpty()) {
+                String[] ll = fa.split("[,\\s]+");
+                try {
+                    if (ll.length != 2) throw new NumberFormatException();
+                    flat = Float.parseFloat(ll[0]);
+                    flon = Float.parseFloat(ll[1]);
+                } catch (NumberFormatException e) {
+                    return "Fixed position: latitude, longitude in decimal degrees";
+                }
+                if (Math.abs(flat) > 90 || Math.abs(flon) > 180) return "Fixed position: out of range";
+            }
+            if (fixed.isChecked() && Float.isNaN(flat)) return "Fixed position: enter latitude, longitude";
+            String bm = modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0];
             l.prefs.edit()
                     .putBoolean("on", on.isChecked())
                     .putString("host", host.toLowerCase(Locale.US))
@@ -158,6 +210,14 @@ final class IsSettings {
                     .putInt("beacon_amb", a2)
                     .putString("beacon_sym", s)
                     .putString("beacon_comment", comment.getText().toString())
+                    .putString("filter_extra", extra.getText().toString().trim().replaceAll("\\s+", " "))
+                    .putBoolean("heard_alerts", heard.isChecked())
+                    .putString("beacon_mode", bm)
+                    .putBoolean("beacon_cse", cse.isChecked())
+                    .putBoolean("beacon_alt", alt.isChecked())
+                    .putBoolean("fixed_pos", fixed.isChecked())
+                    .putFloat("fixed_lat", flat)
+                    .putFloat("fixed_lon", flon)
                     .apply();
             l.apply();
             return null;
