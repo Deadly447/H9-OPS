@@ -5,10 +5,13 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
-import com.sun.net.httpserver.HttpServer;
-
 import java.io.File;
-import java.net.InetSocketAddress;
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.ServerSocket;
+import java.net.Socket;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;
@@ -23,7 +26,7 @@ import org.junit.rules.TemporaryFolder;
 /** Against a fake tile server on localhost. */
 public class TileCacheTest {
     @Rule public TemporaryFolder tmp = new TemporaryFolder();
-    private HttpServer server;
+    private ServerSocket server;
     private final List<String> requests = new CopyOnWriteArrayList<>();
     private final List<String> agents = new CopyOnWriteArrayList<>();
     private volatile int status = 200;
@@ -39,29 +42,51 @@ public class TileCacheTest {
 
     @Before public void setUp() throws Exception {
         TileCache.BACKOFF_MS = 30_000;
-        server = HttpServer.create(new InetSocketAddress("127.0.0.1", 0), 0);
-        server.setExecutor(java.util.concurrent.Executors.newFixedThreadPool(8));
-        server.createContext("/", ex -> {
-            int now = busy.incrementAndGet();
-            mostAtOnce.accumulateAndGet(now, Math::max);
-            requests.add(ex.getRequestURI().getPath());
-            agents.add(ex.getRequestHeaders().getFirst("User-Agent"));
-            try { Thread.sleep(30); } catch (InterruptedException ignored) { }
-            byte[] body = ex.getRequestURI().getPath().contains("/html/") ? "<html>blocked</html>".getBytes() : png(1000);
-            if (status == 200) {
-                ex.sendResponseHeaders(200, body.length);
-                ex.getResponseBody().write(body);
-            } else {
-                ex.sendResponseHeaders(status, -1);
+        // a tiny HTTP server (the JDK's com.sun.net.httpserver isn't on Android's test classpath)
+        server = new ServerSocket(0);
+        Thread acceptor = new Thread(() -> {
+            while (!server.isClosed()) {
+                try {
+                    Socket sock = server.accept();
+                    new Thread(() -> serve(sock)).start();
+                } catch (Exception e) {
+                    return;
+                }
             }
-            ex.close();
-            busy.decrementAndGet();
         });
-        server.start();
-        src = new TileCache.Source("test", "http://127.0.0.1:" + server.getAddress().getPort() + "/{z}/{x}/{y}.png", "test", 19);
+        acceptor.setDaemon(true);
+        acceptor.start();
+        src = new TileCache.Source("test", "http://127.0.0.1:" + server.getLocalPort() + "/{z}/{x}/{y}.png", "test", 19);
     }
 
-    @After public void tearDown() { server.stop(0); }
+    private void serve(Socket sock) {
+        try (Socket s = sock) {
+            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.ISO_8859_1));
+            String path = in.readLine().split(" ")[1];
+            String agent = null, h;
+            while ((h = in.readLine()) != null && !h.isEmpty())
+                if (h.toLowerCase(java.util.Locale.US).startsWith("user-agent:")) agent = h.substring(11).trim();
+            int now = busy.incrementAndGet();
+            mostAtOnce.accumulateAndGet(now, Math::max);
+            requests.add(path);
+            agents.add(agent);
+            Thread.sleep(30);
+            byte[] body = path.contains("/html/") ? "<html>blocked</html>".getBytes(StandardCharsets.US_ASCII) : png(1000);
+            OutputStream o = s.getOutputStream();
+            if (status == 200) {
+                o.write(("HTTP/1.1 200 OK\r\nContent-Length: " + body.length + "\r\nConnection: close\r\n\r\n")
+                        .getBytes(StandardCharsets.US_ASCII));
+                o.write(body);
+            } else {
+                o.write(("HTTP/1.1 " + status + " X\r\nContent-Length: 0\r\nConnection: close\r\n\r\n")
+                        .getBytes(StandardCharsets.US_ASCII));
+            }
+            o.flush();
+            busy.decrementAndGet();
+        } catch (Exception ignored) { }
+    }
+
+    @After public void tearDown() throws Exception { server.close(); }
 
     @Test public void downloadsOnceThenFromTheCache() throws Exception {
         TileCache c = new TileCache(tmp.getRoot(), 10_000_000, "H9OPSIS/1.3.0 (+https://github.com/Deadly447/H9-OPS)");
