@@ -152,9 +152,28 @@ final class IsLink {
 
     private boolean canSend() { return send() && sendBlocker() == null; }
 
+    /**
+     * Acks (and rejects) go to APRS-IS whenever we're logged in with the passcode (sending or the
+     * beacon on) and "Keep my messages off the internet" is off, even with "Send to APRS-IS" off:
+     * a message that reached us over APRS-IS can only be acked there, or the sender keeps retrying.
+     */
+    private boolean canAck() { return client != null && client.verified() && !repo.rfOnly(); }
+
+    /** An APRS ack or reject: ":ADDRESSEE:ack12" / ":ADDRESSEE:rej12". */
+    static boolean isAck(byte[] ax25) {
+        io.github.deadly447.h9ops.aprs.Ax25 f = io.github.deadly447.h9ops.aprs.Ax25.parse(ax25);
+        if (f == null) return false;
+        String i = f.infoLatin1();
+        return i.length() > 14 && i.charAt(0) == ':' && i.charAt(10) == ':'
+                && (i.startsWith("ack", 11) || i.startsWith("rej", 11));
+    }
+
     String statusLine() {
         if (!on()) return null;
         String s = state;
+        if (client != null && client.state() == AprsIsClient.State.CONNECTED && !canAck())
+            s += repo.rfOnly() ? " · messages from APRS-IS aren't acked (\"Keep my messages off the internet\" is on)"
+                    : " · messages from APRS-IS aren't acked (turn on sending or the beacon, with your passcode)";
         if (client != null && client.state() == AprsIsClient.State.CONNECTED) {
             s += centre.isEmpty()
                     ? (filterExtra().trim().isEmpty() ? " · nothing around you to show yet: allow location, or open the map at your area"
@@ -175,11 +194,11 @@ final class IsLink {
 
     /** The radio's transmitter plus APRS-IS when sending is on; null if neither can send. */
     Repo.Transmitter transmitter(Repo.Transmitter radio) {
-        if (radio == null && !canSend()) return null;
+        if (radio == null && !canSend() && !canAck()) return null;
         return new Repo.Transmitter() {
             @Override public boolean transmit(byte[] ax25) {
                 boolean ok = radio != null && radio.transmit(ax25);
-                if (canSend()) ok |= client.send(Tnc2.forIs(ax25));
+                if (canSend() || (canAck() && isAck(ax25))) ok |= client.send(Tnc2.forIs(ax25));
                 return ok;
             }
 
