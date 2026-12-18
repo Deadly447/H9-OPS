@@ -19,7 +19,8 @@ import java.io.FileNotFoundException;
  * grants it read access to that one file).
  */
 public class ShareProvider extends ContentProvider {
-    static final String AUTHORITY = "io.github.deadly447.h9ops.share";
+    /** "<app ID>.share": H9 OPS and H9 OPS IS each have their own. */
+    static final String AUTHORITY = BuildConfig.APPLICATION_ID + ".share";
 
     /** The folder for the file being shared; anything older in it is deleted. */
     static File freshDir(Context c) {

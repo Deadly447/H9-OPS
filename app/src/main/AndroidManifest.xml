@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- No INTERNET permission: this app cannot reach any server. -->
+    <!-- No INTERNET permission: H9 OPS cannot reach any server. (H9 OPS IS adds it in src/is.) -->
 
     <!-- Android 12 and later -->
     <uses-permission
@@ -33,7 +33,7 @@
         android:dataExtractionRules="@xml/no_backup"
         android:fullBackupContent="false"
         android:icon="@mipmap/ic_launcher"
-        android:label="H9 OPS"
+        android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
 
@@ -50,7 +50,7 @@
         <!-- Share… for exports: read-only, one cache file, only to the app picked -->
         <provider
             android:name=".ShareProvider"
-            android:authorities="io.github.deadly447.h9ops.share"
+            android:authorities="${applicationId}.share"
             android:exported="false"
             android:grantUriPermissions="true" />
 
