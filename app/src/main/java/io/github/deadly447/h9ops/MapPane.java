@@ -60,7 +60,9 @@ final class MapPane {
 
     static final String HOST = "appassets.androidplatform.net";
     private static final String PAGE = "https://" + HOST + "/map/index.html";
-    private static final long PUSH_DELAY_MS = 400;
+    /** Stations reach the page at most this often (H9 OPS IS: longer, for the APRS-IS stream). */
+    private static final long PUSH_DELAY_MS = Flavor.mapPushMs();
+    private boolean pushPending;
 
     static File mapFile(Context c) {
         return new File(new File(c.getFilesDir(), "maps"), "area.pmtiles");
@@ -206,6 +208,8 @@ final class MapPane {
                     .append(",\"attr\":").append(MapJson.q(attribution(t.metadata())))
                     .append(",\"on\":").append(prefs.getBoolean("terrain_on", true)).append('}');
         }
+        String online = Flavor.onlineMapJson(act);           // H9 OPS IS only
+        if (online != null) sb.append(",\"online\":").append(online);
         sb.append(",\"night\":").append(Ui.night)
                 .append(",\"accent\":").append(MapJson.q(css(Ui.accent)))
                 .append(",\"text\":").append(MapJson.q(css(Ui.text)))
@@ -247,12 +251,13 @@ final class MapPane {
     /** New packets: the stations are sent to the page shortly (a burst becomes one update). */
     void stationsChanged() {
         dirty = true;
-        if (!ready || !shown) return;
-        ui.removeCallbacks(push);
+        if (!ready || !shown || pushPending) return;    // one update per interval, however steady the stream
+        pushPending = true;
         ui.postDelayed(push, PUSH_DELAY_MS);
     }
 
     private void pushStations() {
+        pushPending = false;
         if (!ready || !shown) return;
         dirty = false;
         web.evaluateJavascript("H9map.setAreas(" + areas.get() + ");H9map.setStations(" + stations.get() + ")", null);
@@ -283,6 +288,7 @@ final class MapPane {
 
     void destroy() {
         ui.removeCallbacks(push);
+        pushPending = false;
         web.destroy();
         MapFile f = file;
         file = null;
@@ -336,6 +342,8 @@ final class MapPane {
 
         @JavascriptInterface public void full() { ui.post(host::mapFull); }
 
+        @JavascriptInterface public void online(boolean on) { Flavor.setOnlineMap(act, on); }
+
         @JavascriptInterface public void terrain(boolean on) {
             prefs.edit().putBoolean("terrain_on", on).apply();
         }
@@ -352,6 +360,7 @@ final class MapPane {
             if (path == null || path.contains("..")) return status(404, "Not Found");
             if (path.startsWith("/tiles/")) return tile(path);
             if (path.startsWith("/terrain/")) return terrainTile(path);
+            if (path.startsWith("/online/")) return onlineTile(path);
             if (path.startsWith("/map/") || path.startsWith("/fonts/")) return asset(path.substring(1));
             return status(404, "Not Found");
         }
@@ -384,6 +393,31 @@ final class MapPane {
         } catch (IOException e) {
             return status(404, "Not Found");
         }
+    }
+
+    /** A transparent 1x1 PNG: "no online tile here", so the offline map underneath shows. */
+    private static final byte[] CLEAR_PNG = android.util.Base64.decode(
+            "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNgYGBgAAAABQABpfZFQAAAAABJRU5ErkJggg==",
+            android.util.Base64.DEFAULT);
+
+    /**
+     * H9 OPS IS: one online map tile, "/online/z/x/y", fetched and cached by the app (the page
+     * itself never goes online). H9 OPS has none: every tile is the transparent one.
+     */
+    private WebResourceResponse onlineTile(String path) {
+        String[] p = path.substring("/online/".length()).split("/");
+        if (p.length != 3) return status(404, "Not Found");
+        byte[] b;
+        try {
+            b = Flavor.onlineTile(act, Integer.parseInt(p[0]), Integer.parseInt(p[1]), Integer.parseInt(p[2]));
+        } catch (NumberFormatException e) {
+            return status(404, "Not Found");
+        }
+        if (b == null) b = CLEAR_PNG;
+        String mime = (b[0] & 0xFF) == 0xFF ? "image/jpeg" : (b[0] & 0xFF) == 0x89 ? "image/png" : "image/webp";
+        Map<String, String> h = headers();
+        h.put("Content-Length", Integer.toString(b.length));
+        return new WebResourceResponse(mime, null, 200, "OK", h, new ByteArrayInputStream(b));
     }
 
     /** One tile, "/tiles/z/x/y.mvt", uncompressed. An empty tile where the map has none. */

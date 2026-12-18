@@ -14,6 +14,28 @@ android {
         versionName '1.2.3'
     }
 
+    buildFeatures {
+        buildConfig true
+    }
+
+    // Two apps from one code base:
+    //   ops: H9 OPS, no INTERNET permission, never reaches a server (the app ID people have installed).
+    //   is:  H9 OPS IS, the same app plus APRS-IS (internet). Its own app ID, name and icon, so both
+    //        can be installed side by side. Its internet code lives only in src/is.
+    flavorDimensions 'edition'
+    productFlavors {
+        ops {
+            dimension 'edition'
+            buildConfigField 'boolean', 'APRS_IS', 'false'
+        }
+        // create('is'): a bare "is { }" would call Groovy's Object.is() instead of making the flavor
+        create('is') {
+            dimension 'edition'
+            applicationIdSuffix '.is'
+            buildConfigField 'boolean', 'APRS_IS', 'true'
+        }
+    }
+
     // Release signing comes from environment variables (see README):
     // H9_KEYSTORE (path), H9_KEYSTORE_PASSWORD, H9_KEY_ALIAS, H9_KEY_PASSWORD.
     // Without them the release build is signed with the debug key.

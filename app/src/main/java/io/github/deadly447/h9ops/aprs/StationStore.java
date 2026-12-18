@@ -12,7 +12,8 @@ import java.util.Map;
 public final class StationStore {
     public static final int KEEP_LOG = 1000;
     /** Most stations kept; the one heard longest ago goes first. */
-    public static final int MAX_STATIONS = 500;
+    /** Stations kept (oldest heard dropped first). H9 OPS: 500. H9 OPS IS raises it for APRS-IS. */
+    public static int maxStations = 500;
     /** A packet heard again within this long, by another route, is marked "again". */
     public static final long SAME_PACKET_MS = 60_000;
 
@@ -36,7 +37,7 @@ public final class StationStore {
         String key = p.name == null || p.name.isEmpty() ? p.sender : p.name;
         Station s = stations.get(key);
         if (s == null) {
-            if (stations.size() >= MAX_STATIONS) dropOldest();
+            if (stations.size() >= maxStations) dropOldest();
             s = new Station(key);
             stations.put(key, s);
         }
@@ -45,7 +46,7 @@ public final class StationStore {
             String target = p.telemetryFor.toUpperCase(java.util.Locale.US);
             Telemetry.Defs d = defs.get(target);
             if (d == null) {
-                if (defs.size() >= MAX_STATIONS) defs.remove(defs.keySet().iterator().next());
+                if (defs.size() >= maxStations) defs.remove(defs.keySet().iterator().next());
                 d = new Telemetry.Defs();
                 defs.put(target, d);
             }
@@ -82,7 +83,7 @@ public final class StationStore {
     public void addShared(long time, AprsPacket p) {
         Station s = stations.get(p.name);
         if (s == null) {
-            if (stations.size() >= MAX_STATIONS) dropOldest();
+            if (stations.size() >= maxStations) dropOldest();
             s = new Station(p.name);
             stations.put(p.name, s);
         }

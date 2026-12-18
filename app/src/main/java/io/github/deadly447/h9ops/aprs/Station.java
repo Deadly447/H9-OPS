@@ -21,6 +21,9 @@ public final class Station {
     public long telemetryTime;
     public Telemetry.Defs telemetryDefs; // what its channels mean (from its PARM/UNIT/EQNS/BITS)
     public String lastVia;           // null = last heard direct
+
+    /** H9 OPS IS: packets come from RF and from APRS-IS, so say "RF direct" / "RF via X", not just "direct". */
+    public static boolean rfLabels = false;
     public boolean object;
     public final Deque<Heard> history = new ArrayDeque<>();
 
@@ -35,9 +38,15 @@ public final class Station {
          *  and the frequency is unknown. */
         public String tag() {
             AprsPacket q = packet;
+            if (q.viaIs && q.mine) return "SENT · APRS-IS";
+            if (q.viaIs) {
+                String t = q.isGate == null ? "APRS-IS" : "APRS-IS · " + q.isGate.toUpperCase(java.util.Locale.US);
+                return again ? "AGAIN · " + t : t;
+            }
             String t = q.thirdParty
                     ? (q.fromInternet ? "NET · " : "GATED · ") + q.gatedBy.toUpperCase(java.util.Locale.US)
-                    : q.heardVia == null ? null : "VIA " + q.heardVia.toUpperCase(java.util.Locale.US);
+                    : q.heardVia == null ? (rfLabels ? "RF" : null)
+                    : (rfLabels ? "RF · VIA " : "VIA ") + q.heardVia.toUpperCase(java.util.Locale.US);
             if (again) t = t == null ? "AGAIN" : "AGAIN · " + t;
             String f = q.freqText();
             return f == null ? t : t == null ? f : f + " · " + t;
@@ -46,7 +55,10 @@ public final class Station {
         /** For the packet's details: "heard direct", "via RIDGE", "internet, gated by RIDGE", plus a note if heard again. */
         public String describe() {
             AprsPacket q = packet;
-            return (q.thirdParty ? q.route() : q.heardVia == null ? "heard direct" : "via " + q.heardVia)
+            if (q.viaIs && q.mine) return "your beacon, sent to APRS-IS";
+            return (q.viaIs || q.thirdParty ? q.route()
+                    : q.heardVia == null ? (rfLabels ? "heard direct on RF" : "heard direct")
+                    : (rfLabels ? "on RF via " : "via ") + q.heardVia)
                     + (q.freqText() != null ? " on " + q.freqText() + " MHz" : "")
                     + (again ? "\n\nHeard again: the same packet arrived under a minute earlier. Either the"
                     + " sender sent it again (a retry), or another digipeater or iGate repeated it." : "");
@@ -60,20 +72,35 @@ public final class Station {
      */
     public String routeTag() {
         AprsPacket q = last;
+        if (q != null && q.viaIs && q.mine) return "SENT · APRS-IS";
+        if (q != null && q.viaIs) return q.isGate == null ? "APRS-IS" : "APRS-IS · " + q.isGate.toUpperCase(java.util.Locale.US);
         if (q != null && q.thirdParty && q.gatedBy != null) {
             return (q.fromInternet ? "NET · " : "GATED · ") + q.gatedBy.toUpperCase(java.util.Locale.US);
         }
+        if (rfLabels) return lastVia == null ? "RF DIRECT" : "RF · VIA " + lastVia.toUpperCase(java.util.Locale.US);
         return lastVia == null ? "DIRECT" : "VIA " + lastVia.toUpperCase(java.util.Locale.US);
     }
 
     /** One line for the station's details: "Heard direct", "Heard via RIDGE", "From the internet, gated by RIDGE". */
     public String routeLine() {
         AprsPacket q = last;
+        if (q != null && q.viaIs && q.mine) return "Your beacon, sent to APRS-IS";
+        if (q != null && q.viaIs) return "Heard on APRS-IS" + (q.isGate == null ? "" : ", gated by " + q.isGate);
         if (q != null && q.thirdParty && q.gatedBy != null) {
             return (q.fromInternet ? "From the internet, gated by " : "Gated by ") + q.gatedBy
                     + (q.heardVia == null ? " (heard direct from " + q.gatedBy + ")" : ", via " + q.heardVia);
         }
+        if (rfLabels) return lastVia == null ? "Heard direct on RF" : "Heard on RF via " + lastVia;
         return lastVia == null ? "Heard direct" : "Heard via " + lastVia;
+    }
+
+    /** For the map: how the last packet came, or null for the plain "direct" / "via X". */
+    public String mapHow() {
+        AprsPacket q = last;
+        if (q != null && q.viaIs && q.mine) return "your beacon (APRS-IS)";
+        if (q != null && q.viaIs) return q.isGate == null ? "APRS-IS" : "APRS-IS, gated by " + q.isGate;
+        if (!rfLabels || (q != null && q.mine)) return null;
+        return lastVia == null ? "RF direct" : "RF via " + lastVia;
     }
 
     public Station(String name) {

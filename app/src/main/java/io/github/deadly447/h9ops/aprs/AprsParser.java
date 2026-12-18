@@ -109,6 +109,14 @@ public final class AprsParser {
                 p.wx = new AprsPacket.Weather();
                 if (s.length() > 9) weather(p.wx, s.substring(9), true);
                 break;
+            case '$':
+                // raw GPS sentence from a tracker ($GPRMC, $GNGGA, ...): a position, no symbol
+                if (nmea(p, s)) p.type = AprsPacket.Type.POSITION;
+                break;
+            case '[':
+                // Maidenhead grid square, "[DM57ma]": the middle of the square, approximate
+                if (grid(p, s)) p.type = AprsPacket.Type.POSITION;
+                break;
             case 'T':
                 if (s.startsWith("T#")) {
                     p.type = AprsPacket.Type.TELEMETRY;
@@ -153,6 +161,88 @@ public final class AprsParser {
                     if (!p.hasPosition()) p.type = AprsPacket.Type.OTHER;
                 }
         }
+    }
+
+    /**
+     * Raw NMEA: $xxRMC (status A) or $xxGGA (fix > 0). Checksum checked when it's there. Speed and
+     * course from RMC, altitude from GGA.
+     */
+    static boolean nmea(AprsPacket p, String s) {
+        String body = s.trim();
+        int star = body.indexOf('*');
+        if (star > 0) {
+            if (body.length() < star + 3) return false;
+            int sum = 0;
+            for (int i = 1; i < star; i++) sum ^= body.charAt(i);
+            int want;
+            try {
+                want = Integer.parseInt(body.substring(star + 1, star + 3), 16);
+            } catch (NumberFormatException e) {
+                return false;
+            }
+            if (sum != want) return false;
+            body = body.substring(0, star);
+        }
+        String[] f = body.split(",", -1);
+        if (f[0].length() != 6) return false;
+        String kind = f[0].substring(3);
+        int la, lo;
+        if (kind.equals("RMC") && f.length >= 9) {
+            if (!f[2].equals("A")) return false;
+            la = 3;
+            lo = 5;
+        } else if (kind.equals("GGA") && f.length >= 10) {
+            if (f[6].isEmpty() || f[6].equals("0")) return false;
+            la = 2;
+            lo = 4;
+        } else {
+            return false;
+        }
+        double lat = nmeaDeg(f[la], 2), lon = nmeaDeg(f[lo], 3);
+        if (Double.isNaN(lat) || Double.isNaN(lon)) return false;
+        if (f[la + 1].equals("S")) lat = -lat; else if (!f[la + 1].equals("N")) return false;
+        if (f[lo + 1].equals("W")) lon = -lon; else if (!f[lo + 1].equals("E")) return false;
+        if (Math.abs(lat) > 90 || Math.abs(lon) > 180) return false;
+        p.lat = lat;
+        p.lon = lon;
+        try {
+            if (kind.equals("RMC")) {
+                if (!f[7].isEmpty()) p.speedKnots = Double.parseDouble(f[7]);
+                if (!f[8].isEmpty()) p.courseDeg = Double.parseDouble(f[8]);
+            } else if (!f[9].isEmpty()) {
+                p.altitudeM = Double.parseDouble(f[9]);
+            }
+        } catch (NumberFormatException ignored) { }
+        return true;
+    }
+
+    /** "ddmm.mmmm" (or dddmm.mmmm) to degrees; NaN if it isn't one. */
+    private static double nmeaDeg(String v, int degDigits) {
+        if (v.length() < degDigits + 2 || !v.matches("\\d+(\\.\\d+)?")) return Double.NaN;
+        double d = Integer.parseInt(v.substring(0, degDigits)), m = Double.parseDouble(v.substring(degDigits));
+        return m >= 60 ? Double.NaN : d + m / 60;
+    }
+
+    /** "[DM57]" or "[DM57ma]" (optionally followed by a comment): the middle of the grid square. */
+    static boolean grid(AprsPacket p, String s) {
+        int close = s.indexOf(']');
+        String g = (close > 0 ? s.substring(1, close) : s.substring(1)).trim().toUpperCase(java.util.Locale.US);
+        if (!g.matches("[A-R]{2}[0-9]{2}([A-X]{2})?")) return false;
+        double lon = (g.charAt(0) - 'A') * 20 - 180 + (g.charAt(2) - '0') * 2;
+        double lat = (g.charAt(1) - 'A') * 10 - 90 + (g.charAt(3) - '0');
+        if (g.length() == 6) {
+            lon += (g.charAt(4) - 'A') * (2.0 / 24) + (1.0 / 24);
+            lat += (g.charAt(5) - 'A') * (1.0 / 24) + (0.5 / 24);
+            p.ambiguity = 2;                                // a few km, like 2 blanked digits
+        } else {
+            lon += 1;
+            lat += 0.5;
+            p.ambiguity = 4;                                // ~100 km
+        }
+        p.lat = lat;
+        p.lon = lon;
+        if (close > 0 && close + 1 < s.length()) p.comment = s.substring(close + 1);
+        return true;
     }
 
     /** Position at s[i]: plain (19 chars) or compressed (13 chars), then extensions and comment. */

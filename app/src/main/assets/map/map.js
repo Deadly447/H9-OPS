@@ -9,7 +9,7 @@
   const B = window.H9 || {
     config: () => JSON.stringify(window.H9_TEST_CONFIG || {}),
     ready() {}, station() {}, navigate() {}, view() {}, me() {}, full() {}, longPress() {}, removeObject() {},
-    terrain() {},
+    terrain() {}, online() {},
   };
 
   const el = (tag, cls, text) => {
@@ -37,6 +37,7 @@
   let trailLayer, areaLayer, markLayer, meLayer, trackLayer, alertLayer, overlayLayer;
   let areasKey = "";
   let terrain = null, terrainOn = false;   // { layer, elevation } from terrain.js
+  let onlineLayer = null, onlineOn = false;  // H9 OPS IS: the online map
 
   function readColors() {
     const cs = getComputedStyle(document.body);
@@ -67,7 +68,8 @@
         attribution: "© OpenStreetMap · Protomaps",
       }).addTo(map);
     } else {
-      // No map file yet: a faint grid so moving and zooming still make sense, and a way to get one.
+      // No map file yet: a faint grid so moving and zooming still make sense, and a way to get one
+      // (H9 OPS IS: the online map covers it, so no note while that's on).
       const Grid = L.GridLayer.extend({
         createTile() {
           const t = document.createElement("canvas"), sz = this.getTileSize();
@@ -79,6 +81,19 @@
         },
       });
       new Grid({ tileSize: 256 }).addTo(map);
+    }
+    if (cfg.online) {
+      // H9 OPS IS: the online map, on top of the offline one. The app fetches and caches each
+      // tile (/online/z/x/y); where it has none it returns a clear tile and the offline map shows.
+      onlineLayer = L.tileLayer("/online/{z}/{x}/{y}?s=" + encodeURIComponent(cfg.online.id), {
+        maxNativeZoom: cfg.online.max || 19, maxZoom: 18, zIndex: 2, keepBuffer: 1,
+        className: cfg.online.dark ? "h9-online h9-online-dark" : "h9-online",
+        attribution: cfg.online.attr || "",
+      });
+      onlineOn = cfg.online.on !== false;
+      if (onlineOn) onlineLayer.addTo(map);
+    }
+    if (!cfg.tiles && !(cfg.online && onlineOn)) {
       $("note").textContent = "No map for your area yet. Tap here to get one (stations still show).";
       $("note").hidden = false;
       document.body.classList.add("has-note");
@@ -146,6 +161,14 @@
         });
         btn("⤢", "Show all stations", fitAll);
         btn("〰", "Trails", (b) => { trails = !trails; b.classList.toggle("off", !trails); drawTrails(); });
+        if (onlineLayer) {
+          const o = btn("", "Online map", (b) => setOnline(!onlineOn, b));
+          // a globe, drawn (emoji vary between phones)
+          o.innerHTML = '<svg viewBox="0 0 24 24" width="22" height="22" style="vertical-align:middle" fill="none" '
+            + 'stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18'
+            + 'M12 3c-3 3.2-3 14.8 0 18"/></svg>';
+          o.classList.toggle("off", !onlineOn);
+        }
         if (terrain) {
           const t = btn("", "Terrain", () => setTerrain(!terrainOn));
           // a mountain, drawn (the ⛰ character is missing from some phones' fonts)
@@ -160,6 +183,16 @@
       },
     });
     new Bar().addTo(map);
+  }
+
+  // ---------------------------------------------------------------- online map (H9 OPS IS)
+
+  function setOnline(on, b) {
+    onlineOn = on;
+    if (on) onlineLayer.addTo(map);
+    else map.removeLayer(onlineLayer);
+    if (b) b.classList.toggle("off", !on);
+    B.online(on);
   }
 
   // ---------------------------------------------------------------- terrain
@@ -265,7 +298,7 @@
   function popup(d) {
     const box = el("div", "pop");
     box.append(el("div", "pc", d.n));
-    const facts = [d.sy, age(d.t) + " ago", d.m ? "placed by you" : d.v ? "via " + d.v : "direct"].filter(Boolean);
+    const facts = [d.sy, age(d.t) + " ago", d.h ? d.h : d.m ? "placed by you" : d.v ? "via " + d.v : "direct"].filter(Boolean);
     box.append(el("div", "pl", facts.join(" · ")));
     if (d.c) box.append(el("div", "pm", d.c));
     const row = el("div", "pb");

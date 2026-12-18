@@ -163,8 +163,8 @@ public class MessengerTest {
         }
         assertEquals(Messenger.MAX_THREADS, me.m.peers().size());
         StationStore st = new StationStore();
-        for (int i = 0; i < StationStore.MAX_STATIONS + 100; i++) st.add(i, TestPackets.msg("B" + i, "X", "y"));
-        assertEquals(StationStore.MAX_STATIONS, st.size());
+        for (int i = 0; i < StationStore.maxStations + 100; i++) st.add(i, TestPackets.msg("B" + i, "X", "y"));
+        assertEquals(StationStore.maxStations, st.size());
     }
 
     @Test

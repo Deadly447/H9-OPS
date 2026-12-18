@@ -42,12 +42,32 @@ jobs:
           H9_KEY_PASSWORD: ${{ github.ref == 'refs/heads/main' && secrets.KEY_PASSWORD || '' }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon testDebugUnitTest assembleRelease
+          ./gradlew --no-daemon testOpsDebugUnitTest testIsDebugUnitTest assembleOpsRelease assembleIsRelease
+
+      # H9 OPS must never be able to reach the internet; H9 OPS IS needs it. Checked on the
+      # finished APKs, so nothing merged in from a library or a flavor can slip it in.
+      - name: Check internet permission (H9 OPS none, H9 OPS IS yes)
+        run: |
+          AAPT2=$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -1)aapt2
+          ops=$(ls app/build/outputs/apk/ops/release/*.apk); is=$(ls app/build/outputs/apk/is/release/*.apk)
+          "$AAPT2" dump permissions "$ops" | tee ops-permissions.txt
+          "$AAPT2" dump permissions "$is" | tee is-permissions.txt
+          if grep -q "android.permission.INTERNET" ops-permissions.txt; then
+            echo "::error title=H9 OPS::the H9 OPS APK has the INTERNET permission"; exit 1
+          fi
+          grep -q "android.permission.INTERNET" is-permissions.txt || { echo "::error title=H9 OPS IS::no INTERNET permission"; exit 1; }
+          "$AAPT2" dump badging "$ops" | grep -E "^package:|application-label:"
+          "$AAPT2" dump badging "$is" | grep -E "^package:|application-label:"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
         with:
           name: H9-OPS-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: app/build/outputs/apk/ops/release/*.apk
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9   # v7.0.2
+        with:
+          name: H9-OPS-IS-apk
+          path: app/build/outputs/apk/is/release/*.apk
 
       # Publish a GitHub release when versionName changes, so Obtainium
       # (or anything else watching releases) picks up the new version.
@@ -65,7 +85,7 @@ jobs:
             exit 0
           fi
           APK="H9-OPS-$VERSION.apk"
-          cp app/build/outputs/apk/release/*.apk "$APK"
+          cp app/build/outputs/apk/ops/release/*.apk "$APK"
           # Notes: this version's section of CHANGELOG.md, then the firmware reminder.
           awk -v v="## $VERSION" '$0 ~ "^## " { p = (index($0, v) == 1) ; next } p' CHANGELOG.md > notes.md
           {
@@ -76,3 +96,18 @@ jobs:
             echo "Built from ${GITHUB_SHA::7}."
           } >> notes.md
           gh release create "$TAG" "$APK" --title "H9 OPS $VERSION" --notes-file notes.md
+
+      # Branch test builds of H9 OPS IS (h9ops-is branch only): a pre-release you can install
+      # from, signed with the debug key. Obtainium ignores pre-releases unless told otherwise.
+      - name: Publish H9 OPS IS test build (h9ops-is branch)
+        if: github.ref == 'refs/heads/h9ops-is'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="is-test-${GITHUB_SHA::7}"
+          cp app/build/outputs/apk/is/release/*.apk "H9-OPS-IS-test-${GITHUB_SHA::7}.apk"
+          cp app/build/outputs/apk/ops/release/*.apk "H9-OPS-test-${GITHUB_SHA::7}.apk"
+          cat ops-permissions.txt is-permissions.txt > permissions.txt
+          gh release create "$TAG" "H9-OPS-IS-test-${GITHUB_SHA::7}.apk" "H9-OPS-test-${GITHUB_SHA::7}.apk" permissions.txt \
+            --prerelease --latest=false --target "$GITHUB_SHA" --title "H9 OPS IS test build ${GITHUB_SHA::7}" \
+            --notes "Test build from the h9ops-is branch (debug key: uninstall before installing a release build). Not a release."

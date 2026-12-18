@@ -50,6 +50,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.List;
+import java.util.function.Supplier;
 import java.util.Locale;
 import java.util.Map;
 import io.github.deadly447.h9ops.aprs.AprsPacket;
@@ -196,9 +197,12 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         String name = repo.radioName(), mac = repo.radioAddress();
         String radio = mac == null ? "No radio chosen" : (name != null ? name.replace("(BLE)", "").trim() : mac)
                 + " · BLE" + (repo.radioPin() != null ? " · PIN LOCKED" : "");
-        radioCard.update(s, repo.radioInfo(), radio, repo.stateText(), repo.quietHint());
+        String link = repo.linkStatus();                     // H9 OPS IS: APRS-IS status
+        radioCard.update(s, repo.radioInfo(), radio, link == null ? repo.stateText() : repo.stateText() + "\n" + link,
+                repo.quietHint());
         labelSlots();
-        footer.setText("NO INTERNET  ·  " + (repo.rfOnly() ? "NOGATE ON" : "NOGATE OFF")
+        String net = Flavor.footer(repo);                     // H9 OPS IS: the APRS-IS link
+        footer.setText((net == null ? "NO INTERNET" : net) + "  ·  " + (repo.rfOnly() ? "NOGATE ON" : "NOGATE OFF")
                 + (repo.quiet() ? "  ·  QUIET" : "") + (repo.dev.on() ? "  ·  DEV LOG" : "")
                 + (repo.tracks.recording() ? "  ·  ● REC" : "") + "  ·  " + repo.store.size() + " HEARD");
         refreshList();
@@ -271,7 +275,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
 
     // ---------------------------------------------------------------- layout
 
-    private int dp(float v) {
+    int dp(float v) {
         return (int) TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v, getResources().getDisplayMetrics());
     }
 
@@ -287,15 +291,16 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         header.setGravity(Gravity.CENTER_VERTICAL);
         header.setPadding(dp(20), dp(14), dp(16), dp(6));
         TextView app = new TextView(this);
-        android.text.SpannableString mark = new android.text.SpannableString("H9 OPS");
-        mark.setSpan(new android.text.style.ForegroundColorSpan(Ui.accent), 3, 6, 0);
+        String appName = getString(R.string.app_name);
+        android.text.SpannableString mark = new android.text.SpannableString(appName);
+        mark.setSpan(new android.text.style.ForegroundColorSpan(Ui.accent), 3, Math.min(6, appName.length()), 0);
         app.setText(mark);
         app.setTypeface(Ui.monoBold());
         app.setTextSize(30);
         app.setLetterSpacing(0.1f);
         app.setTextColor(Ui.text);
         app.setSingleLine(true);
-        app.setContentDescription("H9 OPS");
+        app.setContentDescription(appName);
         header.addView(app, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
         Button menuBtn = button("⋮", null);
         menuBtn.setTextColor(Ui.accent);
@@ -406,6 +411,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         if (Build.VERSION.SDK_INT >= 28) mm.setGroupDividerEnabled(true);
         mm.add(1, 1, 0, "Choose radio");
         mm.add(1, 3, 1, Ui.night ? "Night red: on" : "Night red: off");
+        String extra = Flavor.menuItem();                    // H9 OPS IS: Send beacon now
+        if (extra != null) mm.add(1, 8, 2, extra);
         mm.add(2, 6, 2, "Export packet log…");
         if (repo.dev.on()) mm.add(2, 7, 3, "Developer log");
         List<Shortcuts.Item> more = shortcuts.menu();
@@ -423,6 +430,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 case 3: Ui.setNight(this, !Ui.night); recreate(); return true;
                 case 6: exportPackets(); return true;
                 case 7: showDevLog(); return true;
+                case 8: Flavor.menuAction(this); return true;
                 default: return false;
             }
         });
@@ -660,7 +668,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 .show();
     }
 
-    private Button button(String text, View.OnClickListener l) {
+    Button button(String text, View.OnClickListener l) {
         Button b = new Button(this);
         b.setText(text);
         Ui.plain(b);
@@ -691,44 +699,101 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         refreshList();
     }
 
+    /** Rebuilds the map page (H9 OPS IS: after the online map settings change). */
+    void reloadMap() {
+        if (mapPane != null) mapPane.load();
+    }
+
     private void showSettings() {
-        LinearLayout box = new LinearLayout(this);
-        box.setOrientation(LinearLayout.VERTICAL);
-        box.setPadding(dp(20), dp(8), dp(20), 0);
-        TextView l1 = label("Your callsign and SSID (used when you send messages)");
+        List<SettingsPages.Section> list = new ArrayList<>();
+        list.add(SettingsPages.section("Station", this::stationSummary, (a, box) -> stationPage(box)));
+        list.addAll(Flavor.settingsSections(this));             // H9 OPS IS: APRS-IS, Beacon
+        list.add(SettingsPages.section("Map", this::mapSummary, (a, box) -> mapPage(box)));
+        list.add(SettingsPages.section("Radio", this::radioSummary, (a, box) -> radioPage(box)));
+        list.add(SettingsPages.action("Tabs and shortcuts", () -> "the tab bar, tool buttons and ⋮ menu",
+                this::shortcutsDialog));
+        list.add(SettingsPages.section("Data and developer", () -> repo.dev.on() ? "Developer log on" : "Developer log off",
+                (a, box) -> dataPage(box)));
+        SettingsPages.showList(this, list);
+    }
+
+    private String stationSummary() {
+        String c = repo.myCall();
+        return (c == null ? "No callsign" : c) + " · " + (repo.pathText().isEmpty() ? "no path" : repo.pathText())
+                + " · " + (repo.rfOnly() ? "NOGATE on" : "NOGATE off") + (repo.quiet() ? " · quiet" : "");
+    }
+
+    private String mapSummary() {
+        String online = Flavor.mapSummary(this);
+        String off = offlineSummary();
+        return online == null ? off : online + " · " + off;
+    }
+
+    private String offlineSummary() {
+        String off = MapPane.mapFile(this).isFile() ? "offline map loaded" : "no offline map";
+        return MapPane.terrainFile(this).isFile() ? off + ", terrain" : off;
+    }
+
+    private String radioSummary() {
+        int d = repo.txDelayMs();
+        return (repo.radioPin() == null ? "No PIN" : "PIN set") + " · TX delay " + (d < 0 ? "radio's own" : d + " ms")
+                + (repo.channelReminder() ? " · channel B check" : "");
+    }
+
+    private Supplier<String> stationPage(LinearLayout box) {
+        box.addView(SettingsPages.heading(this, "CALLSIGN"));
+        box.addView(label("Your callsign and SSID (used when you send messages)"));
         EditText call = edit(repo.myCall() == null ? "" : repo.myCall(), "N0CALL-7");
         call.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
-        TextView l2 = label("Path");
+        box.addView(call);
+        box.addView(label("Path"));
         EditText path = edit(repo.pathText(), "WIDE1-1");
         path.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_CAP_CHARACTERS
                 | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS);
+        box.addView(path);
+        box.addView(SettingsPages.heading(this, "PRIVACY"));
         CheckBox rf = new CheckBox(this);
         rf.setText("Keep my messages off the internet (adds NOGATE so iGates do not forward them)");
         rf.setChecked(repo.rfOnly());
+        box.addView(rf);
         CheckBox quiet = new CheckBox(this);
         quiet.setText("Quiet mode: only acknowledge stations I've messaged");
         quiet.setChecked(repo.quiet());
-        TextView qnote = label("An acknowledgement is a transmission. Without quiet mode, anyone can send you a "
-                + "message to check you're on the air, and direction-finding can locate the reply. Messages "
-                + "from strangers still show; they just aren't acknowledged, so the sender keeps retrying.");
-        TextView note = label("Messages go out over the air in plain text, like all APRS. Anyone listening "
-                + "can read them, and anyone can send a message under someone else's callsign. "
-                + "NOGATE is a request most iGates honour, not a guarantee.");
-        Button layoutBtn = button("Tabs and shortcuts…", v -> shortcutsDialog());
-        LinearLayout.LayoutParams lb = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48));
-        lb.topMargin = dp(8);
-        box.addView(layoutBtn, lb);
-        box.addView(l1); box.addView(call); box.addView(l2); box.addView(path); box.addView(rf);
-        box.addView(quiet); box.addView(qnote); box.addView(note);
+        box.addView(quiet);
+        box.addView(SettingsPages.whatsThis(this, "An acknowledgement is a transmission. Without quiet mode, anyone "
+                + "can send you a message to check you're on the air, and direction-finding can locate the reply. "
+                + "Messages from strangers still show; they just aren't acknowledged, so the sender keeps retrying.\n\n"
+                + "Messages go out over the air in plain text, like all APRS. Anyone listening can read them, and "
+                + "anyone can send a message under someone else's callsign. NOGATE is a request most iGates honour, "
+                + "not a guarantee."));
+        return () -> {
+            String err = repo.saveSettings(call.getText().toString(), path.getText().toString(), rf.isChecked());
+            if (err == null) repo.setQuiet(quiet.isChecked());
+            return err;
+        };
+    }
 
-        // Radio PIN (firmware P2): stops other phones from transmitting through the radio.
-        TextView l3 = label("Radio PIN (firmware P2 or later). With a PIN set on the radio, only phones "
-                + "that know it can transmit through it. Leave empty if the radio has none.");
+    private Supplier<String> mapPage(LinearLayout box) {
+        Supplier<String> online = Flavor.mapSettings(this, box);    // H9 OPS IS: the online map
+        box.addView(SettingsPages.heading(this, "OFFLINE MAP AND TERRAIN"));
+        String off = offlineSummary();
+        box.addView(label(Character.toUpperCase(off.charAt(0)) + off.substring(1)
+                + ". Files kept on this phone: they work with no internet at all."));
+        SettingsPages.fullButton(this, box, "Street map and terrain files…", v -> mapFileDialog());
+        return online;
+    }
+
+    private Supplier<String> radioPage(LinearLayout box) {
+        box.addView(SettingsPages.heading(this, "RADIO PIN"));
+        box.addView(label("Firmware P2 or later. With a PIN set on the radio, only phones that know it can transmit "
+                + "through it. Leave empty if the radio has none."));
         EditText pin = edit(repo.radioPin() == null ? "" : repo.radioPin(), "4 to 8 characters");
         pin.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD);
         LinearLayout pinRow = new LinearLayout(this);
         pinRow.addView(button("Generate", v -> pin.setText(randomPin())), weight());
+        LinearLayout.LayoutParams sl = weight();
+        sl.leftMargin = dp(8);
         pinRow.addView(button("Set on radio…", v -> {
             String p = pin.getText().toString().trim();
             String err = Repo.checkPin(p);
@@ -737,8 +802,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                     .setTitle("Set the radio's PIN")
                     .setMessage("1. On the radio, open the menu → APRS → APRS Mute and press confirm "
                             + "(keep the same setting). That tells the radio you have it in hand.\n\n"
-                            + "2. Within a minute, tap Set (the radio closes the window after 60 s). The radio saves the PIN and from then on refuses "
-                            + "transmissions from phones without it.\n\nPIN: " + p
+                            + "2. Within a minute, tap Set (the radio closes the window after 60 s). The radio saves "
+                            + "the PIN and from then on refuses transmissions from phones without it.\n\nPIN: " + p
                             + "\n\nWrite it down: other phones need it too.")
                     .setPositiveButton("Set", (dd, w) -> {
                         String e2 = repo.setRadioPin(p);
@@ -746,10 +811,11 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                     })
                     .setNegativeButton("Cancel", null)
                     .show();
-        }), weight());
-        box.addView(l3); box.addView(pin); box.addView(pinRow);
+        }), sl);
+        box.addView(pin);
+        box.addView(pinRow);
 
-        // TX delay (KISS command 0x01): how long the radio sends flags before the packet.
+        box.addView(SettingsPages.heading(this, "TX DELAY"));
         TextView l4 = label("");
         SeekBar delay = new SeekBar(this);
         delay.setMax(100);   // 0 = radio's own, 1..100 = 10..1000 ms
@@ -765,58 +831,55 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             @Override public void onStartTrackingTouch(SeekBar b) { }
             @Override public void onStopTrackingTouch(SeekBar b) { }
         });
-        TextView delayNote = label("The radio's APRS chip always sends about 500 ms of preamble before each "
-                + "packet, so 500 ms or less changes nothing. With firmware P2 or later, a longer setting keys "
+        box.addView(l4);
+        box.addView(delay);
+        box.addView(SettingsPages.whatsThis(this, "The radio's APRS chip always sends about 500 ms of preamble before "
+                + "each packet, so 500 ms or less changes nothing. With firmware P2 or later, a longer setting keys "
                 + "the transmitter earlier by the difference, which can help a distant digipeater that misses the "
                 + "start of your packets; other firmware ignores it. Longer means more airtime. Sent on Save and "
                 + "every time the radio connects. All the way left sends nothing, so the radio keeps the last "
-                + "value until it restarts.");
-        box.addView(l4); box.addView(delay); box.addView(delayNote);
-        CheckBox devBox = new CheckBox(this);
-        devBox.setText("Developer mode: keep a log of Bluetooth, messaging, position and radio PIN events");
-        devBox.setChecked(repo.dev.on());
-        TextView devNote = label("For testing firmware and the app. Kept on the phone (up to about 2 MB) until you "
-                + "export or clear it: menu → Developer log. It holds callsigns, message numbers and timings, "
-                + "never message text, the PIN or your coordinates.");
-        box.addView(devBox); box.addView(devNote);
+                + "value until it restarts."));
+
+        box.addView(SettingsPages.heading(this, "CHANNEL B"));
         CheckBox chb = new CheckBox(this);
         chb.setText("Check channel B (" + ChannelCheck.WANT + ") when the radio connects");
         chb.setChecked(repo.channelReminder());
-        TextView chbNote = label("With firmware P2 or later the radio reports its settings, and the app warns "
-                + "only when channel B is wrong (frequency, Narrow, APRS off). With other firmware it shows a "
-                + "checklist when you press Connect (and at most every 8 hours on automatic reconnects). Either "
-                + "way the status line turns to a hint after 15 minutes with nothing heard.");
-        box.addView(chb); box.addView(chbNote);
-        box.addView(label("Data on this phone"));
+        box.addView(chb);
+        box.addView(SettingsPages.whatsThis(this, "With firmware P2 or later the radio reports its settings, and the "
+                + "app warns only when channel B is wrong (frequency, Narrow, APRS off). With other firmware it shows "
+                + "a checklist when you press Connect (and at most every 8 hours on automatic reconnects). Either way "
+                + "the status line turns to a hint after 15 minutes with nothing heard."));
+        return () -> {
+            String err = repo.useRadioPin(pin.getText().toString().trim());
+            if (err != null) return err;
+            repo.setTxDelay(delay.getProgress() == 0 ? -1 : delay.getProgress() * 10);
+            repo.setChannelReminder(chb.isChecked());
+            return null;
+        };
+    }
+
+    private Supplier<String> dataPage(LinearLayout box) {
+        box.addView(SettingsPages.heading(this, "DEVELOPER LOG"));
+        CheckBox devBox = new CheckBox(this);
+        devBox.setText("Developer mode: keep a log of Bluetooth, messaging, position and radio PIN events");
+        devBox.setChecked(repo.dev.on());
+        box.addView(devBox);
+        box.addView(SettingsPages.whatsThis(this, "For testing firmware and the app. Kept on the phone (up to about "
+                + "2 MB) until you export or clear it: menu → Developer log. It holds callsigns, message numbers and "
+                + "timings, never message text, the PIN or your coordinates. If the app stops with an error, the error "
+                + "is kept there too, even with developer mode off."));
+        box.addView(SettingsPages.heading(this, "DATA ON THIS PHONE"));
         LinearLayout clearRow = new LinearLayout(this);
         clearRow.addView(button("Clear stations…", v -> confirmClear()), weight());
         Button cm = button("Clear messages…", v -> confirmClearMessages());
         LinearLayout.LayoutParams cml = weight();
         cml.leftMargin = dp(8);
         clearRow.addView(cm, cml);
-        LinearLayout.LayoutParams crl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
-                ViewGroup.LayoutParams.WRAP_CONTENT);
-        crl.bottomMargin = dp(12);
-        box.addView(clearRow, crl);
-        ScrollView settingsScroll = new ScrollView(this);   // taller than some screens
-        settingsScroll.addView(box);
-        AlertDialog d = new AlertDialog.Builder(this)
-                .setTitle("Settings")
-                .setView(settingsScroll)
-                .setPositiveButton("Save", null)
-                .setNegativeButton("Cancel", null)
-                .create();
-        d.setOnShowListener(x -> d.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
-            String err = repo.saveSettings(call.getText().toString(), path.getText().toString(), rf.isChecked());
-            if (err == null) repo.setQuiet(quiet.isChecked());
-            if (err == null) repo.setDevMode(devBox.isChecked());
-            if (err == null) repo.setChannelReminder(chb.isChecked());
-            if (err == null) err = repo.useRadioPin(pin.getText().toString().trim());
-            if (err == null) repo.setTxDelay(delay.getProgress() == 0 ? -1 : delay.getProgress() * 10);
-            if (err != null) toast(err);
-            else d.dismiss();
-        }));
-        d.show();
+        box.addView(clearRow);
+        return () -> {
+            repo.setDevMode(devBox.isChecked());
+            return null;
+        };
     }
 
     // ---- exports and the developer log ----
@@ -1057,7 +1120,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         return sb.toString();
     }
 
-    private TextView label(String s) {
+    TextView label(String s) {
         TextView t = new TextView(this);
         t.setText(s);
         t.setTextColor(Ui.muted);
@@ -1066,7 +1129,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         return t;
     }
 
-    private EditText edit(String value, String hint) {
+    EditText edit(String value, String hint) {
         EditText e = new EditText(this);
         e.setText(value);
         e.setHint(hint);
@@ -1261,7 +1324,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             Station st = repo.store.get(peer);
             heard.setText(st == null ? "not heard yet"
                     : Format.ago(System.currentTimeMillis() - st.lastHeard)
-                    + " · " + st.routeLine().replaceFirst("^Heard ", "").toLowerCase(Locale.US));
+                    + " · " + lowerFirst(st.routeLine().replaceFirst("^Heard ", "")));
             text.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Messenger.MAX_TEXT)});
             List<Messenger.Msg> msgs = repo.messenger.messages(peer);
             lines.removeAllViews();
@@ -1464,7 +1527,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         getSharedPreferences("settings", MODE_PRIVATE).edit().putInt("blur", i).apply();
     }
 
-    private void withLocation(Runnable r) {
+    void withLocation(Runnable r) {
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             r.run();
             return;
@@ -1756,9 +1819,18 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         sb.append("Recent packets:\n");
         for (Station.Heard h : s.history) sb.append(time(h.time)).append("  ").append(h.packet.raw).append("\n");
 
+        View body = textBlock(sb.toString());
+        View links = Flavor.stationLinks(this, s.name, s.object && s.last != null ? s.last.sender : s.name);
+        if (links != null) {                                  // H9 OPS IS: aprs.fi, QRZ.com
+            LinearLayout col = new LinearLayout(this);
+            col.setOrientation(LinearLayout.VERTICAL);
+            col.addView(links);
+            col.addView(body);
+            body = col;
+        }
         AlertDialog.Builder b = new AlertDialog.Builder(this)
                 .setTitle(Symbols.icon(s.symTable(), s.symCode()) + "  " + s.name)
-                .setView(textBlock(sb.toString()))
+                .setView(body)
                 .setNegativeButton("Close", null);
         if (pos != null) {
             final double la = pos.lat, lo = pos.lon;
@@ -2758,8 +2830,14 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
 
     @Override public void mapGetMap() { getMapDialog(false); }
 
+    /** "From the internet…" → "from the internet…", leaving names like RF and APRS-IS alone. */
+    private static String lowerFirst(String s) {
+        return s.isEmpty() || Character.isUpperCase(s.length() > 1 ? s.charAt(1) : 'a')
+                ? s : Character.toLowerCase(s.charAt(0)) + s.substring(1);
+    }
+
     /** Opens a web page in the phone's browser (the app itself has no internet access). */
-    private void openLink(String url) {
+    void openLink(String url) {
         try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))); }
         catch (ActivityNotFoundException e) { toast("No browser on this phone: " + url); }
     }
@@ -2913,8 +2991,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         if (Build.VERSION.SDK_INT < 33) toast("Copied");
     }
 
-    private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+    void toast(String s) {
+        Toast.makeText(this, s, s.length() > 60 ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT).show();
     }
 
     private static String time(long t) {

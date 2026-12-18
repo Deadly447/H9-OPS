@@ -115,6 +115,28 @@ public final class DevLog {
         });
     }
 
+    /**
+     * Records why the app stopped: written straight away (the app is about to end), whether or not the
+     * developer log is on, so the next export shows it. Only the error and where it happened: no packet
+     * or message content.
+     */
+    void crash(Thread t, Throwable e) {
+        StringBuilder sb = new StringBuilder();
+        synchronized (ts) { sb.append(ts.format(new Date())); }
+        sb.append("  CRASH  on thread ").append(t == null ? "?" : t.getName()).append(" · Android ")
+                .append(Build.VERSION.RELEASE).append(" (API ").append(Build.VERSION.SDK_INT).append(")\n");
+        int depth = 0;
+        for (Throwable c = e; c != null && depth < 4; c = c.getCause(), depth++) {
+            sb.append(depth == 0 ? "    " : "    caused by ").append(c.getClass().getName()).append('\n');
+            int n = 0;
+            for (StackTraceElement el : c.getStackTrace()) {
+                if (n++ >= 25) { sb.append("      …\n"); break; }
+                sb.append("      at ").append(el).append('\n');
+            }
+        }
+        append(sb.toString());
+    }
+
     private void append(String line) {
         File f = new File(dir, FILE);
         try {
