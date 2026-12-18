@@ -125,14 +125,45 @@ The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, M
 
 ### 5. Install the app on Android
 
-1. Copy `H9-OPS-x.y.z.apk` to the phone (or download it there), open it, and allow the install
-   when Android asks (it may ask you to allow installs from your browser or file manager first).
-   For automatic updates, use [Obtainium](docs/OBTAINIUM.md) instead.
-2. Open **H9 OPS** and allow what it asks for (Bluetooth, to find the radio).
-3. Carry on with [Getting started](#getting-started): **⋮ → Choose radio**, pick the entry ending
+First pick which app you want (you can have both side by side):
+
+| | **H9 OPS** | **H9 OPS IS** |
+|---|---|---|
+| What it is | The radio only | The radio plus APRS-IS (the internet side of APRS) |
+| Internet | None: no internet permission at all | Yes, for APRS-IS and the online map |
+| Map | Your offline map file | Online map (OpenStreetMap), offline map underneath |
+| Release file | `H9-OPS-x.y.z.apk` (release `vx.y.z`) | `H9-OPS-IS-x.y.z.apk` (release `is-vx.y.z`) |
+
+**With Obtainium (automatic updates, recommended).** The same repository
+releases both apps and H9 OPS Desktop, so each app gets its own entry with a
+filter that keeps it on the right one:
+
+1. In Obtainium tap **Add App** and paste `https://github.com/Deadly447/H9-OPS`.
+2. Open **Additional options**. In **Filter release titles by regex** enter:
+   - for **H9 OPS**: `^H9 OPS \d`
+   - for **H9 OPS IS**: `^H9 OPS IS ` (with the space at the end)
+
+   Leave **Include prereleases** off.
+3. Tap **Add**, then **Install**. For both apps, do it twice, once with each
+   filter.
+
+Already added it without a filter and it offers the wrong app? Open the entry,
+tap the **pencil** at the bottom, and set the filter there. More in
+[docs/OBTAINIUM.md](docs/OBTAINIUM.md).
+
+**Without Obtainium.** Download the APK from
+[Releases](https://github.com/Deadly447/H9-OPS/releases) on the phone, open it,
+and allow the install when Android asks (it may ask you to allow installs from
+your browser or file manager first).
+
+Then:
+
+1. Open the app and allow what it asks for (Bluetooth, to find the radio; H9
+   OPS IS also asks for location when it needs your position).
+2. Carry on with [Getting started](#getting-started): **⋮ → Choose radio**, pick the entry ending
    in **(BLE)**, and **Connect**. Don't pair the radio in Android's Bluetooth settings.
-
-
+3. H9 OPS IS: turn on APRS-IS under **Settings → APRS-IS**. See
+   [H9 OPS IS](#h9-ops-is-aprs-is-edition).
 
 ### 6. Make a map for your area
 
@@ -272,9 +303,10 @@ recover.
 
 ## Install
 
-**Easiest:** install and update through **Obtainium**, straight from this
-repository's releases: [docs/OBTAINIUM.md](docs/OBTAINIUM.md). Or download
-the APK from [Releases](https://github.com/Deadly447/H9-OPS/releases).
+Two apps, from the same code and the same releases: **H9 OPS** (radio only,
+no internet permission) and **H9 OPS IS** (adds APRS-IS and an online map).
+Install either or both: [Step-by-step setup → 5. Install the app](#5-install-the-app-on-android)
+has the comparison and the steps, with or without Obtainium.
 
 Requirements:
 
@@ -282,15 +314,10 @@ Requirements:
 - A TD-H9 running H9 OPS firmware P2.4 (or P2.2, P2.1, P2).
 - An amateur radio licence to transmit (listening needs none).
 
-Download `H9-OPS-x.y.z.apk` from the
-[latest release](../../releases/latest), open it on the phone and allow the
-install when Android asks.
-
-**Automatic updates:** [Obtainium](https://github.com/ImranR98/Obtainium)
-(free and open source, on F-Droid) can watch this repository's releases and
-install each new version. In Obtainium tap **Add app**, paste this
-repository's URL and tap **Add**. The app itself still has no internet
-permission; Obtainium does the checking.
+Both apps are signed with the same key (certificate in
+[docs/OBTAINIUM.md](docs/OBTAINIUM.md#check-its-the-real-app-optional)), so
+updates install over the old version and keep your data. H9 OPS itself still
+has no internet permission; Obtainium does the checking for updates.
 
 ## Getting started
 
@@ -481,7 +508,8 @@ than the radio hears. It's a separate app (`io.github.deadly447.h9ops.is`,
 blue icon) that installs next to H9 OPS; H9 OPS itself is unchanged and still
 has no internet permission. Download `H9-OPS-IS-x.y.z.apk` from the release
 tagged `is-v…` on the [Releases](https://github.com/Deadly447/H9-OPS/releases)
-page, or add it to [Obtainium](docs/OBTAINIUM.md#h9-ops-is).
+page, or add it to Obtainium with the release filter `^H9 OPS IS `
+(see [5. Install the app](#5-install-the-app-on-android)).
 
 Everything below is **off until you turn it on** in **Settings**.
 
