@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.2
+
+### H9 OPS
+
+- **Send beacon now** (⋮ menu, and Settings → Beacon): your position for everyone, over the
+  radio, once, when you tap it. Symbol, comment, rounding, course, speed, altitude or a fixed
+  position in **Settings → Beacon**; your path from Settings → Station (NOGATE when it's set).
+  Shows on your own list and map as `SENT · RF`. H9 OPS still never beacons by itself.
+
+### H9 OPS IS
+
+- **Beacons over the radio too.** Settings → Beacon → **Send over**: the radio (no internet
+  needed), APRS-IS, or both. Send beacon now asks which when both are possible. The automatic
+  beacon over the radio keeps going with APRS-IS off.
+- Own beacons show as `SENT · RF`, `SENT · APRS-IS` or `SENT · RF + APRS-IS`.
+- The beacon settings moved from the APRS-IS page to **Settings → Beacon** (nothing to set
+  again).
+
 ## 1.3.1
 
 ### H9 OPS IS

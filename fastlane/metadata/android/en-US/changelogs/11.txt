@@ -1,0 +1,1 @@
+Send beacon now (⋮ menu): your position for everyone over the radio, once, when you tap it. Symbol, comment, rounding and fixed position in Settings → Beacon.

@@ -22,6 +22,8 @@ welcome in the issues.
       once. [H9 OPS Desktop](tools/h9flash/) makes them with no command line.
 - [ ] **Weather warnings.** Recognise National Weather Service warning
       bulletins sent over APRS and alert on them, like emergency packets.
+- [x] **Send beacon now over the radio** (1.3.2): your position for everyone,
+      once, when you tap it. H9 OPS still never beacons by itself.
 - [x] **Settings as pages** (1.3.0): one page per section, each with its own
       Save, long notes behind "What's this?".
 
@@ -50,6 +52,8 @@ permission.
 - [x] **Beacon to APRS-IS:** fixed interval or SmartBeaconing, fixed position,
       rounding, course, speed and altitude; Send beacon now; your own beacon
       on your list and map.
+- [x] **Beacons over the radio too (1.3.2):** Send over the radio, APRS-IS or
+      both; works with no internet.
 - [x] **"Your packet was heard"** notifications; aprs.fi and QRZ.com links.
 - [x] **Releases of H9 OPS IS** next to H9 OPS's (tags `is-v…`), installable
       with Obtainium.

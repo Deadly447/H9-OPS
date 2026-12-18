@@ -9,9 +9,10 @@ offline map, keeps weather stations' readings as small graphs, and can send
 your position on a smart timer.
 
 Two people with a TD-H9 and this app each can message each other radio to
-radio, with acknowledgements, retries and delivery ticks. H9 OPS never
-beacons (position beaconing stays on the radio): it sends your position only
-as a message to one station, when you tap 📍 or on a timer you set.
+radio, with acknowledgements, retries and delivery ticks. H9 OPS doesn't
+beacon on its own (automatic beaconing stays on the radio): it sends your
+position as a message to one station, when you tap 📍 or on a timer you set,
+and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 
 > [!IMPORTANT]
 > **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.4 (P2.2, P2.1 and P2 work too).**
@@ -47,7 +48,7 @@ as a message to one station, when you tap 📍 or on a timer you set.
 | **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.1/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
-| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.1.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.1/H9-OPS-1.3.1.apk) · [`H9-OPS-IS-1.3.1.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.1/H9-OPS-IS-1.3.1.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
+| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.2.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.2/H9-OPS-1.3.2.apk) · [`H9-OPS-IS-1.3.2.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.2/H9-OPS-IS-1.3.2.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
 | **H9 OPS APRS decoder, beta** (optional) | [`APRS-1.0.15-D7beta1.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15-D7beta1.bin) | the radio's separate APRS chip: a better packet decoder ([details](firmware/README.md#aprs-decoder-beta-aprs-chip)) |
 | **Official APRS chip firmware 1.0.15** | [`APRS-1.0.15.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15.bin) | going back to TIDRADIO's APRS decoder, if you ever want to |
 | **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
@@ -198,15 +199,15 @@ comes back to four things.
   and posted on APRS-IS, where anyone can look them up on public map sites
   and follow where someone is and where they've been. If a family member is
   out hiking or walking around town, that's their location on the open
-  internet for anyone to see. H9 OPS limits that: it never beacons, it sends
-  a position only as a message to the one station you choose, when you
-  choose, and it marks those messages so iGates don't put them on the
+  internet for anyone to see. H9 OPS limits that: it never beacons on its
+  own, it sends a position as a message to the one station you choose, when
+  you choose, and it marks those messages so iGates don't put them on the
   internet. (Anyone listening on the frequency nearby can still hear them,
   as with any radio. Encryption is possible to fix this.)
 - **Safety.** You decide when your position leaves the phone: a tap, or a
   timer you set that always has an end time. Positions can be rounded, the
-  app never beacons on its own, and messages ask iGates not to put them on
-  the internet (NOGATE).
+  app never beacons on its own (only when you tap Send beacon now), and
+  messages ask iGates not to put them on the internet (NOGATE).
 - **Security.** Less to go wrong and less to trust: no third-party code
   besides two small open-source map libraries bundled with the app, offline
   maps instead of a map service that sees where you look, and the source is
@@ -394,6 +395,17 @@ On the air it looks like `POS 40.0417,-105.2583 1mi @0515z` (rounded) or
 `POS 40.04103,-105.26120 @0515z` (exact); the time is when the fix was taken
 (UTC).
 
+### Send a beacon
+
+A beacon is your position for everyone in radio range (and, through any
+iGate that hears it, for aprs.fi, unless NOGATE is on). **⋮ → Send beacon
+now** sends one over the radio, once, with what's in **Settings → Beacon**:
+symbol, comment, rounding (about 200 m, 2 km, 20 km or 110 km), course,
+speed and altitude, or a fixed position instead of the GPS. It uses your path
+from Settings → Station. H9 OPS never sends one by itself; the radio's own
+beacon is there for that. Your beacon shows on your own list and map as
+`SENT · RF`.
+
 ### Send my position regularly
 
 📍 → **Every…** sends your position to that station every 5, 10, 15 or 30
@@ -484,7 +496,8 @@ aprs.fi) upload over the internet and are never on the air.
   track, or for a timed position you set up yourself (its notification says
   so the whole time). It never asks for "Allow all the time".
 - **Nothing is transmitted unless you send something:** a message, a
-  position, or the automatic acknowledgement of a message sent to you.
+  position, a beacon you tap, or the automatic acknowledgement of a message
+  sent to you.
 - **Almost no libraries.** The app itself uses only the Android framework.
   The map page bundles two JavaScript libraries, Leaflet and
   protomaps-leaflet (BSD licences, in `app/src/main/assets/map/vendor/`),
@@ -532,12 +545,15 @@ Everything below is **off until you turn it on** in **Settings**.
 - **Send to APRS-IS too:** your messages, acks, objects, bulletins and shared
   positions also go to APRS-IS. It needs your passcode (worked out from your
   callsign, or enter your own), and "Keep my messages off the internet" off.
-- **Beacon (Settings → Beacon):** every N minutes, or SmartBeaconing for
+- **Beacon (Settings → Beacon):** **Send over** the radio (no internet
+  needed), APRS-IS, or both. Automatic every N minutes, or SmartBeaconing for
   driving or on foot; symbol, comment, rounding (to about 200 m, 2 km, 20 km or
   110 km), optional course, speed and altitude, or a fixed position for a home
-  station. **⋮ → Send beacon now** sends one straight away. Beacons go to
-  APRS-IS only, never over the radio, and show on your own list and map as
-  `SENT · APRS-IS`.
+  station. **⋮ → Send beacon now** sends one straight away and asks where to
+  when both are possible. Radio beacons use your path (with NOGATE when it's
+  set); the automatic one over the radio keeps going with APRS-IS off. Your
+  beacons show on your own list and map as `SENT · RF`, `SENT · APRS-IS` or
+  `SENT · RF + APRS-IS`.
 
 > [!WARNING]
 > Anything sent to APRS-IS is public: sites like aprs.fi show it to anyone
