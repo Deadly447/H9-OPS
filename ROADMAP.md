@@ -49,6 +49,17 @@ permission.
       (or USGS Topo, or your own tile server), with your offline map file
       underneath wherever there's no online tile. Tiles you've looked at stay on
       the phone (200 MB by default) and keep working without the internet.
+- [ ] **More of APRS-IS** (in testing): your own APRS-IS filter on top of the
+      range (buddies, callsign prefixes, packet types, areas, groups), up to
+      500 km and around your own beacon, 2000 stations kept; raw GPS (NMEA) and
+      grid-square positions understood (in H9 OPS too).
+- [ ] **Better beacon** (in testing): SmartBeaconing (driving or on foot),
+      optional course, speed and altitude, or a fixed position for a home
+      station.
+- [ ] **"Your packet was heard"** (in testing): a notification when one of your
+      radio packets shows up on APRS-IS, saying which iGate heard you and through
+      which digipeater.
+- [ ] **aprs.fi and QRZ.com links** on a station (in testing).
 - [ ] **Releases of H9 OPS IS** next to H9 OPS's, installable with Obtainium.
 - [ ] **Keeps running with the app closed** (in the background service, like
       the radio connection).
