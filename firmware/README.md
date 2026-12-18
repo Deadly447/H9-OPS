@@ -114,7 +114,9 @@ COM port, open the `.bin`, tick PTT + 7, **UPDATE**) or
 by itself. *Menu → Radio Info → APRS Info* then shows **D7beta1**. On Linux, H9 OPS Desktop only
 checks the file for now.
 
-**Going back:** flash TIDRADIO's `APRS-1.0.15.bin` the same way (APRS Info shows `V1.0.15`). APRS
+**Going back:** flash TIDRADIO's [`APRS-1.0.15.bin`](../APRS-1.0.15.bin) (also in this repository,
+SHA-256 `1dbbc10425f186f22a4d82d73f139f1e3cc3388931b73eb8ed18b6e3087ccd33`) the same way (APRS
+Info shows `V1.0.15`). APRS
 update mode is built into the chip, so an update can always be run again.
 
 ## Questions and problems

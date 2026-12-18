@@ -6,6 +6,8 @@
   packet decoder, tested on real APRS traffic since November. Optional; flashed on Windows with
   PTT + 7 and H9 OPS Desktop's APRS CHIP tab or H9 APRS Updater. APRS Info shows `D7beta1`.
   Details and how to go back: [firmware/README.md](firmware/README.md#aprs-decoder-beta-aprs-chip).
+- TIDRADIO's official **`APRS-1.0.15.bin`** is in the repository too, for going back to stock.
+- H9 OPS Desktop 0.6.1's APRS CHIP tab has flashed the beta on a radio (Windows).
 
 ## H9 OPS Desktop 0.6.1
 
