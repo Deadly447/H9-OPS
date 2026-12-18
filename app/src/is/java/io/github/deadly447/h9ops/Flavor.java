@@ -12,6 +12,7 @@ final class Flavor {
 
     static void start(Repo repo, Context c) {
         io.github.deadly447.h9ops.aprs.StationStore.maxStations = STATIONS;
+        io.github.deadly447.h9ops.aprs.Station.rfLabels = true;          // RF and APRS-IS side by side
         IsLink.start(repo, c);
     }
 

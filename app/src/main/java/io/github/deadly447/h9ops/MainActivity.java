@@ -1272,7 +1272,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             Station st = repo.store.get(peer);
             heard.setText(st == null ? "not heard yet"
                     : Format.ago(System.currentTimeMillis() - st.lastHeard)
-                    + " · " + st.routeLine().replaceFirst("^Heard ", "").toLowerCase(Locale.US));
+                    + " · " + lowerFirst(st.routeLine().replaceFirst("^Heard ", "")));
             text.setFilters(new InputFilter[]{new InputFilter.LengthFilter(Messenger.MAX_TEXT)});
             List<Messenger.Msg> msgs = repo.messenger.messages(peer);
             lines.removeAllViews();
@@ -2777,6 +2777,12 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     }
 
     @Override public void mapGetMap() { getMapDialog(false); }
+
+    /** "From the internet…" → "from the internet…", leaving names like RF and APRS-IS alone. */
+    private static String lowerFirst(String s) {
+        return s.isEmpty() || Character.isUpperCase(s.length() > 1 ? s.charAt(1) : 'a')
+                ? s : Character.toLowerCase(s.charAt(0)) + s.substring(1);
+    }
 
     /** Opens a web page in the phone's browser (the app itself has no internet access). */
     void openLink(String url) {

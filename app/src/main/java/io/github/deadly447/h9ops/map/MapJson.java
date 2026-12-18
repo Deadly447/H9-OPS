@@ -37,6 +37,8 @@ public final class MapJson {
                     .append(",\"k\":").append(q(kind(s)))
                     .append(",\"t\":").append(s.lastPositionTime)
                     .append(",\"v\":").append(q(s.lastVia == null ? "" : s.lastVia));
+            String how = s.mapHow();
+            if (how != null) sb.append(",\"h\":").append(q(how));
             if (p.mine) sb.append(",\"m\":1");
             double r = radius(p);
             if (r > 0) sb.append(",\"r\":").append(Math.round(r));

@@ -298,7 +298,7 @@
   function popup(d) {
     const box = el("div", "pop");
     box.append(el("div", "pc", d.n));
-    const facts = [d.sy, age(d.t) + " ago", d.m ? "placed by you" : d.v ? "via " + d.v : "direct"].filter(Boolean);
+    const facts = [d.sy, age(d.t) + " ago", d.m ? "placed by you" : d.h ? d.h : d.v ? "via " + d.v : "direct"].filter(Boolean);
     box.append(el("div", "pl", facts.join(" · ")));
     if (d.c) box.append(el("div", "pm", d.c));
     const row = el("div", "pb");
