@@ -17,13 +17,14 @@ public class MessengerTest {
         final String call;
         final List<byte[]> sent = new ArrayList<>();
         boolean connected = true;
-        boolean quiet;
+        boolean quiet, ackInternet;
         Messenger m;
 
         Phone(String call) { this.call = call; m = new Messenger(this, this); }
         @Override public String myCall() { return call; }
         @Override public List<String> path() { return Arrays.asList("WIDE1-1", "NOGATE"); }
         @Override public boolean quiet() { return quiet; }
+        @Override public boolean ackInternet() { return ackInternet; }
         @Override public boolean transmit(byte[] f) { if (!connected) return false; sent.add(f); return true; }
 
         /** Decode what we sent, through the same KISS and AX.25 code the radio link uses. */
@@ -153,6 +154,19 @@ public class MessengerTest {
         assertTrue(m.viaInternet);
         me.m.tick(100_000);
         assertTrue(me.sent.isEmpty());
+    }
+
+    @Test
+    public void internetMessageAckedWhenAcksCanReachIt() {
+        Phone me = new Phone("N0CALL-7");
+        me.ackInternet = true;                       // NOGATE off: an iGate carries the ack back
+        AprsPacket p = TestPackets.tnc2("IGATE>APRS:}W1AW>APRS,TCPIP,IGATE*::N0CALL-7 :hello{7");
+        assertNotNull(me.m.onPacket(p, 1));
+        me.m.tick(100_000);
+        List<AprsPacket> out = me.drain();
+        assertEquals(1, out.size());
+        assertEquals("W1AW", out.get(0).msgTo.trim());
+        assertEquals("ack7", out.get(0).msgText);
     }
 
     @Test

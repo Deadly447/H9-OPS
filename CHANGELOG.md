@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.3.3
+
+### H9 OPS and H9 OPS IS
+
+- **Acks for messages from internet stations over the radio.** A message an iGate brings from
+  APRS-IS (a third-party packet) is now acknowledged when "Keep my messages off the internet"
+  is off, so the iGate carries the ack back and the sender stops retrying. With it on (NOGATE)
+  they still aren't acked: the ack couldn't get back.
+
 ## 1.3.2
 
 ### H9 OPS

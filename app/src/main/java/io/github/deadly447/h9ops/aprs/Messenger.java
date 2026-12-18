@@ -86,6 +86,12 @@ public final class Messenger {
          * we're on the air and gives direction-finding something to locate.
          */
         default boolean quiet() { return false; }
+
+        /**
+         * Ack messages an iGate brought from the internet (third-party packets). Only worth it when
+         * an iGate will carry the ack back to APRS-IS, i.e. our packets don't carry NOGATE.
+         */
+        default boolean ackInternet() { return false; }
     }
 
     private final Config cfg;
@@ -283,8 +289,9 @@ public final class Messenger {
         Msg m = new Msg(now, from, false, text, id, State.RECEIVED);
         m.viaInternet = p.thirdParty;
 
-        // Ack messages that came over the air, not ones an iGate relayed from the internet.
-        boolean ackIt = id != null && !p.thirdParty;
+        // Ack messages that came over the air; ones an iGate relayed from the internet only when an
+        // iGate will carry the ack back (no NOGATE), or the sender there never gets it.
+        boolean ackIt = id != null && (!p.thirdParty || cfg.ackInternet());
         if (ackIt && cfg.quiet() && !known(from)) {
             ackIt = false;
             m.notAcked = true;
