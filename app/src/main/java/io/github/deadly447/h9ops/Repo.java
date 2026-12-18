@@ -121,7 +121,7 @@ public final class Repo {
             @Override public String myCall() { return Repo.this.myCall(); }
             @Override public List<String> path() { return Repo.this.txPath(); }
             @Override public boolean quiet() { return Repo.this.quiet(); }
-            @Override public boolean ackInternet() { return !Repo.this.rfOnly(); }   // NOGATE off: iGates carry the ack back
+            @Override public boolean ackInternet() { return Flavor.ackInternet(Repo.this); }   // H9 OPS IS only
         }, ax25 -> {
             if (transmitter == null) return false;
             if (pinHold) { dev.log("PIN", "not sending: paused after the radio reported a wrong PIN"); return false; }

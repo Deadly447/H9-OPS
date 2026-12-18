@@ -28,6 +28,12 @@ final class Flavor {
 
     static void menuAction(MainActivity a) { }
 
+    /**
+     * Ack messages an iGate brings from the internet over the radio, when our packets may be
+     * gated (NOGATE off): the iGate carries the ack back to the sender.
+     */
+    static boolean ackInternet(Repo repo) { return !repo.rfOnly(); }
+
     // ---- beacon: over the radio and/or to APRS-IS, by hand or automatic ----
     /** The beacon settings have always been in the APRS-IS file here: keep them. */
     static String beaconPrefs() { return "aprs_is"; }

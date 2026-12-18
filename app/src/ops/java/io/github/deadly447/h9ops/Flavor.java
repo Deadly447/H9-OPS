@@ -19,6 +19,9 @@ final class Flavor {
 
     static String status(Repo repo) { return null; }
 
+    /** H9 OPS never acks messages an iGate brings from the internet: it isn't meant to be on it. */
+    static boolean ackInternet(Repo repo) { return false; }
+
     // ---- beacon: H9 OPS sends one over the radio only, when you tap Send beacon now ----
     static String beaconPrefs() { return "beacon"; }
 

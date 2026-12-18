@@ -1,8 +1,16 @@
 # Changelog
 
+## 1.3.4
+
+- **H9 OPS:** back to never acking messages an iGate brings from the internet (as before 1.3.3):
+  H9 OPS isn't meant to be on the internet.
+- **H9 OPS IS:** keeps 1.3.3's acks: with "Keep my messages off the internet" off, messages
+  from internet stations are acked over the radio too (the iGate carries the ack back), as well
+  as over APRS-IS.
+
 ## 1.3.3
 
-### H9 OPS and H9 OPS IS
+### H9 OPS and H9 OPS IS (H9 OPS IS only from 1.3.4)
 
 - **Acks for messages from internet stations over the radio.** A message an iGate brings from
   APRS-IS (a third-party packet) is now acknowledged when "Keep my messages off the internet"
