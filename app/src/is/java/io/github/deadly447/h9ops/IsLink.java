@@ -106,6 +106,7 @@ final class IsLink {
         main.removeCallbacks(tick);
         stopLocationUpdates();
         stopFix();
+        stopTap();
         String call = repo.myCall();
         if (!on()) {
             setState("APRS-IS off");
@@ -333,6 +334,75 @@ final class IsLink {
             repo.dev.log("IS", "beacon not sent: " + e.getMessage());
             return false;
         }
+    }
+
+    // ---- "Send beacon now" ----
+    private long lastTapped;
+    private android.location.LocationListener tapListener;
+    static final long TAP_GAP_MS = 30_000;
+
+    /** One beacon now, from the menu or Settings. Main thread; {@code then} gets what happened (maybe twice). */
+    void beaconNow(java.util.function.Consumer<String> then) {
+        long now = System.currentTimeMillis();
+        if (!on()) { then.accept("APRS-IS is off: turn it on in Settings"); return; }
+        if (repo.myCall() == null) { then.accept("Set your callsign in Settings first"); return; }
+        if (!send() && !beaconOn()) {
+            then.accept("Turn on sending or the beacon under APRS-IS in Settings: only then does the app log in with your passcode");
+            return;
+        }
+        String b = sendBlocker();
+        if (b != null) { then.accept("Beacon not sent: " + b); return; }
+        if (now - lastTapped < TAP_GAP_MS) {
+            then.accept("A beacon went out " + (now - lastTapped) / 1000 + " s ago: wait 30 s between beacons");
+            return;
+        }
+        if (fixedPosition()) { tapSend(now, then); return; }
+        Location l = location();
+        if (l != null && now - l.getTime() < 120_000) { tapSend(now, then); return; }
+        if (tapListener != null) { then.accept("Still getting a location fix…"); return; }
+        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
+        if (lm == null || ctx.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) != PackageManager.PERMISSION_GRANTED) {
+            then.accept("No location: allow location for this app, or set a fixed position under APRS-IS");
+            return;
+        }
+        String prov = lm.isProviderEnabled(LocationManager.GPS_PROVIDER) ? LocationManager.GPS_PROVIDER
+                : lm.isProviderEnabled(LocationManager.NETWORK_PROVIDER) ? LocationManager.NETWORK_PROVIDER : null;
+        if (prov == null) { then.accept("Turn on location in the phone's settings"); return; }
+        final android.location.LocationListener[] me = new android.location.LocationListener[1];
+        me[0] = loc -> {
+            if (tapListener != me[0]) return;
+            stopTap();
+            tapSend(System.currentTimeMillis(), then);
+        };
+        try {
+            lm.requestLocationUpdates(prov, 0, 0, me[0], Looper.getMainLooper());
+            tapListener = me[0];
+            then.accept("Getting a location fix…");
+            main.postDelayed(() -> {
+                if (tapListener != me[0]) return;
+                stopTap();
+                then.accept("Beacon not sent: no location fix within a minute");
+            }, 60_000);
+        } catch (SecurityException | IllegalArgumentException e) {
+            then.accept("Beacon not sent: couldn't get a location");
+        }
+    }
+
+    private void stopTap() {
+        if (tapListener == null) return;
+        LocationManager lm = (LocationManager) ctx.getSystemService(Context.LOCATION_SERVICE);
+        if (lm != null) lm.removeUpdates(tapListener);
+        tapListener = null;
+    }
+
+    private void tapSend(long now, java.util.function.Consumer<String> then) {
+        String b = sendBlocker();                            // the link may have changed while waiting
+        if (b != null) { then.accept("Beacon not sent: " + b); return; }
+        boolean ok = beacon(now, "sent by hand");
+        if (ok) lastTapped = now;
+        then.accept(ok ? "Beacon sent to APRS-IS" : fixedPosition()
+                ? "Beacon not sent: check the fixed position under APRS-IS" : "Beacon not sent: no current location");
+        repo.transmittersChanged();
     }
 
     /** The APRS-IS filter for this spot (null: no position for the range parts). */

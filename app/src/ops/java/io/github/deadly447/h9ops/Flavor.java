@@ -19,6 +19,11 @@ final class Flavor {
 
     static String status(Repo repo) { return null; }
 
+    /** An extra ⋮ menu item (null: none) and what it does. */
+    static String menuItem() { return null; }
+
+    static void menuAction(MainActivity a) { }
+
     /** The first item of the bottom line; null = "NO INTERNET". */
     static String footer(Repo repo) { return null; }
 

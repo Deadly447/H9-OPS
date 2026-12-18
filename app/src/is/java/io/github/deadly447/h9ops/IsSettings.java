@@ -65,6 +65,7 @@ final class IsSettings {
 
         CheckBox beacon = check(a, "Position beacon to APRS-IS (public)", l.beaconOn());
         box.addView(beacon);
+        box.addView(a.button("Send beacon now (saved settings)", v -> beaconNow(a)));
         android.widget.RadioGroup mode = new android.widget.RadioGroup(a);
         String[][] modes = {{"fixed", "Every N minutes"}, {"drive", "Smart: driving (more often when fast, at corners)"},
                 {"foot", "Smart: on foot"}};
@@ -237,5 +238,16 @@ final class IsSettings {
         } catch (NumberFormatException x) {
             return bad;
         }
+    }
+
+    /** "Send beacon now": asks for location access when it needs a GPS fix, then sends to APRS-IS. */
+    static void beaconNow(MainActivity a) {
+        IsLink l = IsLink.get();
+        if (l == null) {
+            a.toast("APRS-IS isn't running");
+            return;
+        }
+        if (l.fixedPosition()) l.beaconNow(a::toast);
+        else a.withLocation(() -> l.beaconNow(a::toast));
     }
 }

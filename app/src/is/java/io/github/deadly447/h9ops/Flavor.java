@@ -24,6 +24,10 @@ final class Flavor {
         return l == null ? radio : l.transmitter(radio);
     }
 
+    static String menuItem() { return "Send beacon now"; }
+
+    static void menuAction(MainActivity a) { IsSettings.beaconNow(a); }
+
     static String footer(Repo repo) {
         IsLink l = IsLink.get();
         return l == null ? "APRS-IS OFF" : l.footer();

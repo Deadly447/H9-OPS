@@ -410,6 +410,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         if (Build.VERSION.SDK_INT >= 28) mm.setGroupDividerEnabled(true);
         mm.add(1, 1, 0, "Choose radio");
         mm.add(1, 3, 1, Ui.night ? "Night red: on" : "Night red: off");
+        String extra = Flavor.menuItem();                    // H9 OPS IS: Send beacon now
+        if (extra != null) mm.add(1, 8, 2, extra);
         mm.add(2, 6, 2, "Export packet log…");
         if (repo.dev.on()) mm.add(2, 7, 3, "Developer log");
         List<Shortcuts.Item> more = shortcuts.menu();
@@ -427,6 +429,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 case 3: Ui.setNight(this, !Ui.night); recreate(); return true;
                 case 6: exportPackets(); return true;
                 case 7: showDevLog(); return true;
+                case 8: Flavor.menuAction(this); return true;
                 default: return false;
             }
         });
@@ -1475,7 +1478,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         getSharedPreferences("settings", MODE_PRIVATE).edit().putInt("blur", i).apply();
     }
 
-    private void withLocation(Runnable r) {
+    void withLocation(Runnable r) {
         if (checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
             r.run();
             return;
@@ -2939,8 +2942,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         if (Build.VERSION.SDK_INT < 33) toast("Copied");
     }
 
-    private void toast(String s) {
-        Toast.makeText(this, s, Toast.LENGTH_SHORT).show();
+    void toast(String s) {
+        Toast.makeText(this, s, s.length() > 60 ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT).show();
     }
 
     private static String time(long t) {
