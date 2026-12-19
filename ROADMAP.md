@@ -60,6 +60,15 @@ permission.
       with Obtainium.
 - [ ] **Callsign lookup:** a station's licence details (name, class, grid,
       dates) from public databases, with what the app has heard of it.
+- [x] **Acks for APRS-IS messages (1.3.1, 1.3.4):** H9 OPS IS acks messages
+      from APRS-IS when logged in with a passcode and "Keep my messages off the
+      internet" is off. H9 OPS never acks internet messages.
+- [ ] **Acks for APRS-IS messages over APRS-IS only** (security review,
+      December): today they also go out over the radio, so anyone on the
+      internet can key your transmitter by messaging you. Messages an iGate
+      put on the air are still acked on the air.
+- [ ] **Line-length cap on APRS-IS:** stop reading a server line at about
+      1 KB, so a bad server can't run the app out of memory.
 - [x] **Keeps running with the app closed (1.3.5):** APRS-IS and the automatic
       beacon in a background service, back after a restart.
 
