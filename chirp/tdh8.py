@@ -246,14 +246,18 @@ def _read_block(radio, block_addr, size):
         LOG.error(_msg)
         raise errors.RadioError(_msg)
 
-    def _has_checksum(resp):
-        """ see if the bytes read contain a trailing checksum byte """
-        return checksum.checksum_8bit(resp[4:-1]) == resp[-1]
-
-    if radio._is_on_ble and not _has_checksum(response):
+    # h9ops: go by the length, not by whether the link was recognised as BLE.
+    # Some BLE links drop the checksum byte; a short answer is an error (and is
+    # tried again) instead of a block that silently loses its last byte.
+    if len(response) == 5 + size:
+        block_data = response[4:-1]  # strip off addr ack and checksum
+    elif len(response) == 4 + size:
         block_data = response[4:]  # strip off addr ack (no cs on some ble)
     else:
-        block_data = response[4:-1]  # strip off addr ack and checksum
+        _msg = 'Short response reading block 0x%04x (%d of %d bytes)' % (
+            block_addr, len(response), 5 + size)
+        LOG.error(_msg)
+        raise errors.RadioError(_msg)
 
     return block_data
 
@@ -2753,6 +2757,15 @@ class TDH3_Plus_GMRS(TDH3_GMRS, TDH3_Plus):
         return msgs
 
 
+def _compat(model):
+    """h9ops: images saved by another TD-H9 driver under this model name open
+    with the decorated class (the PocketCHIRP driver saves 'TD-H9 (P2)' and so
+    on; desktop CHIRP saves 'TD-H9'). Does nothing on a CHIRP without it."""
+    mc = getattr(directory, 'model_compat', None)
+    return mc('TIDRADIO', model) if mc else (lambda cls: cls)
+
+
+@_compat('TD-H9 (P2)')
 @directory.register
 class TDH9(TDH3_Plus):
     """TIDRADIO H-9 Normal"""
@@ -3701,6 +3714,7 @@ class TDH9FM(TDH9, TDH8FM):
         return rf
 
 
+@_compat('TD-H9-HAM (P2)')
 @directory.register
 @directory.detected_by(TDH9)
 class TDH9_HAM(TDH9, TDH3_Plus_HAM):
@@ -3727,6 +3741,7 @@ class TDH9_HAM(TDH9, TDH3_Plus_HAM):
         return bands
 
 
+@_compat('TD-H9-GMRS (P2)')
 @directory.register
 @directory.detected_by(TDH9)
 class TDH9_GMRS(TDH9, TDH3_Plus_GMRS):

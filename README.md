@@ -48,6 +48,7 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 | **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.1/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
+| **H9 OPS PocketCHIRP driver** *(optional, beta)* | [`tdh9_p2_pocketchirp.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh9_p2_pocketchirp.py), plus PocketCHIRP and PocketCHIRP CHIRP Engine from Google Play | programming from an Android phone instead of a computer |
 | **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.6.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.6/H9-OPS-1.3.6.apk) · [`H9-OPS-IS-1.3.6.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.6/H9-OPS-IS-1.3.6.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
 | **H9 OPS APRS decoder, beta** (optional) | [`APRS-1.0.15-D7beta1.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15-D7beta1.bin) | the radio's separate APRS chip: a better packet decoder ([details](firmware/README.md#aprs-decoder-beta-aprs-chip)) |
 | **Official APRS chip firmware 1.0.15** | [`APRS-1.0.15.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15.bin) | going back to TIDRADIO's APRS decoder, if you ever want to |
@@ -123,6 +124,13 @@ added you to `dialout`, log out and back in once.
 Windows), vendor **TIDRADIO**, model **TD-H9**. **Save the image** before you change anything.
 The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, MDC) are under
 **Settings → P2 Firmware**. More in [chirp/README.md](chirp/README.md).
+
+**From a phone instead (beta):** PocketCHIRP runs CHIRP drivers on Android. Install
+**PocketCHIRP** and **PocketCHIRP CHIRP Engine** from Google Play, copy
+`tdh9_p2_pocketchirp.py` to the phone's Download folder, load it with **Load Driver (.py)**, and
+choose **TIDRADIO TD-H9 (P2)**. It connects over Bluetooth or USB-C; turn the H9 OPS app's
+radio connection off first, since the radio takes one Bluetooth connection at a time. Steps in
+[chirp/README.md](chirp/README.md#pocketchirp-android).
 
 ### 5. Install the app on Android
 

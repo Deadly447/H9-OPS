@@ -126,6 +126,10 @@ would fit H9 OPS IS.
 - [ ] **Firmware version in the app.** The radio already answers a version
       request (P2.4); the app will show it on the radio card and warn when the
       firmware is older than the app expects.
+- [ ] **Programming from a phone with PocketCHIRP (beta).** The driver,
+      `chirp/tdh9_p2_pocketchirp.py`, is built and tested against a simulated
+      radio; still to confirm on a real radio over Bluetooth and USB-C, P2
+      settings included. Later: PocketCHIRP's KISS Router with other APRS apps.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
       PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
 - [ ] **A browser page that flashes P2.4** from Chrome or Edge over USB, for

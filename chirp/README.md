@@ -39,6 +39,34 @@ and a red background when it runs with it: that's normal.
 On Windows the K1 cable is the reliable connection. The radio's USB-C port may not work
 there: the radio describes its USB port in a way Linux corrects and Windows may not.
 
+### PocketCHIRP (Android)
+
+**Beta:** [PocketCHIRP](https://www.pocketchirp.com) runs CHIRP drivers on an Android phone.
+`tdh9_p2_pocketchirp.py` is this driver for it, with the same P2 settings.
+
+1. Install **PocketCHIRP** and **PocketCHIRP CHIRP Engine** from Google Play (both are needed).
+2. Download [`tdh9_p2_pocketchirp.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh9_p2_pocketchirp.py)
+   to the phone's **Download** folder.
+3. In PocketCHIRP, **Load Driver (.py)** and choose it.
+4. Choose vendor **TIDRADIO**, model **TD-H9 (P2)**. PocketCHIRP has its own TD-H9
+   driver too; that one doesn't show the P2 settings. The HAM and GMRS radios are found
+   automatically (TD-H9-HAM (P2), TD-H9-GMRS (P2)).
+5. Connect:
+   - **Bluetooth:** turn the radio connection off in H9 OPS (or H9 DEV) first. The radio takes
+     one Bluetooth connection at a time.
+   - **USB-C:** a USB-C to USB-C data cable between phone and radio.
+6. Read from the radio, **save a backup**, then change and write as usual. The P2 settings are
+   under **Settings → P2 Firmware**.
+
+Images open in either driver: one saved by desktop CHIRP (model TD-H9) opens in PocketCHIRP
+with this driver loaded, and one saved by PocketCHIRP (TD-H9 (P2)) opens in desktop CHIRP with
+`tdh8.py`.
+
+`tdh9_p2_pocketchirp.py` is generated from `tdh8.py` by `make_pocketchirp.py`: edit `tdh8.py`,
+then run `python3 make_pocketchirp.py`. It offers only the TD-H9 models, under their own
+names, so it can't clash with PocketCHIRP's own TIDRADIO drivers, and its check for a
+Bluetooth port can't fail on PocketCHIRP's own serial ports.
+
 ## Use
 
 Radio on normally (not in update mode). **Radio → Download from radio**: port
@@ -67,12 +95,17 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
 - **Block retries.** A block that times out or comes back wrong, or a write the radio
   doesn't acknowledge, is tried again (3 tries) instead of failing the whole transfer.
 - **Prompts** describe USB-C and K1 instead of the mic connector.
+- **Short answers.** A block answer with the checksum byte missing (some Bluetooth links) is
+  recognised by its length, whatever the port is called. A shorter answer is an error and the
+  block is read again; before, a lost byte could slip into the image unnoticed.
+- **Images from the PocketCHIRP driver** (model TD-H9 (P2) and its HAM and GMRS models) open
+  here as the TD-H9.
 
 ## Tests
 
 ```bash
 git clone --depth 1 https://github.com/kk7ds/chirp ~/chirp-src   # CHIRP source, once
-CHIRP_SRC=~/chirp-src python3 -m pytest -q test_tdh8_h9.py
+CHIRP_SRC=~/chirp-src python3 -m pytest -q test_tdh8_h9.py test_pocketchirp.py
 H9_IMG=/path/to/your.img CHIRP_SRC=~/chirp-src python3 -m pytest -q test_tdh8_h9.py
 ```
 
