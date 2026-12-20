@@ -101,6 +101,8 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
   the window: the block would land in flash at 0x3F00 and the settings wouldn't change. So
   over Bluetooth changed P2 settings are written only when the firmware says it handles the
   window there (header byte 3, bit 2: P2.6); otherwise use USB.
+- **DTMF codes with stray bytes** (h9ops.3). A byte in a DTMF code that isn't a DTMF digit
+  made the Settings tab fail; that code now shows empty, like other unreadable codes.
 - **Receive-only channels.** The TD-H9 stores "no transmit" as TX bytes `65 66 66 66`.
   The beta read that as "split 666.66665 MHz"; it now reads as Duplex **off**, and
   setting off writes the radio's own bytes back.

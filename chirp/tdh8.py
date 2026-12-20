@@ -1169,7 +1169,8 @@ class TDH8(chirp_common.CloneModeRadio):
             for i in range(0, val[-1]):
                 try:
                     dtmf += self._dtmf_code_dict.get(int(val[i]))
-                except (ValueError, IndexError):
+                except (ValueError, IndexError, TypeError):
+                    # h9ops: TypeError: a byte that isn't a DTMF code
                     dtmf = ''
         else:
             for i in range(0, len(val)):
@@ -1177,7 +1178,8 @@ class TDH8(chirp_common.CloneModeRadio):
                     break
                 try:
                     dtmf += self._dtmf_code_dict.get(int(val[i]))
-                except (ValueError, IndexError):
+                except (ValueError, IndexError, TypeError):
+                    # h9ops: TypeError: a byte that isn't a DTMF code
                     dtmf = ''
         return dtmf
 
