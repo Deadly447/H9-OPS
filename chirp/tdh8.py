@@ -3162,10 +3162,16 @@ class TDH9(TDH3_Plus):
                 mmap = memmap.MemoryMapBytes(mmap.get_packed() + block)
             self._mmap = mmap
             self.process_mmap()
+            # what the window would be written as, unchanged (see _upload_extra)
+            self._p2_as_read = self._p2_block() if self.has_p2() else None
         except Exception as e:
             raise errors.RadioError('Failed to communicate with radio: %s' % e)
         finally:
             _exit_programming_mode(self)
+
+    _p2_as_read = None
+    # P2 window header byte 3, bit 4 (P2.6): the window is also handled over Bluetooth
+    P2_FEATURE_BLE_WINDOW = 4
 
     def _p2_block(self):
         """The window as it is sent: header, then each value made valid
@@ -3197,6 +3203,19 @@ class TDH9(TDH3_Plus):
         if not self.has_p2():
             return
         block = self._p2_block()
+        # h9ops: only when the P2 settings changed since this radio was read (an image
+        # opened from a file has nothing to compare with, so it is written).
+        if self._p2_as_read is not None and block == self._p2_as_read:
+            LOG.info('P2 firmware settings unchanged: window not written')
+            return
+        # Over Bluetooth, P2.5 and older store clone writes with stock's flash writer,
+        # which knows nothing of the window: the block would land in flash at 0x3F00
+        # and the settings wouldn't change. P2.6 handles it (header bit 4).
+        if self._is_on_ble and not int(self._memobj.p2.features) & \
+                self.P2_FEATURE_BLE_WINDOW:
+            LOG.warning('P2 firmware settings not written: over Bluetooth that needs '
+                        'P2.6 firmware; write them over USB')
+            return
         for _try in range(1, BLOCK_TRIES + 1):
             try:
                 _write_data_block(self, self.P2_WINDOW, block)

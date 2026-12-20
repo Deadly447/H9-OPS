@@ -276,8 +276,9 @@ class FakeP21(FakeH9):
     """A TD-H9 on P2.1: clone block 0x3F00 is P2's settings, as h9mod.s does it.
     rw_freq bytes live in self.rw (0x80000.. speed, mute, 0x80004 PIN, 0x80010..)."""
 
-    def __init__(self, image, rw=None, p23=False, p24=False, **kw):
+    def __init__(self, image, rw=None, p23=False, p24=False, p26=False, **kw):
         super().__init__(image, **kw)
+        self.p26 = p26                                       # P2.6: window over Bluetooth (bit 4)
         self.p23 = p23 or p24                                # P2.3: TX Beep at window byte 8
         self.p24 = p24                                       # P2.4: MDC at bytes 9-12
         self.rw = dict(rw or {0x80000: 0xFF, 0x80001: 0xFF, 0x80010: 0xFF, 0x80011: 0xFF})
@@ -287,7 +288,10 @@ class FakeP21(FakeH9):
 
     def _window_byte(self, k):
         if k < 4:
-            return (b"P2\x01\x03" if self.p24 else b"P2\x01\x01" if self.p23 else b"P2\x01\x00")[k]
+            hdr = b"P2\x01\x03" if self.p24 else b"P2\x01\x01" if self.p23 else b"P2\x01\x00"
+            if self.p26:
+                hdr = hdr[:3] + bytes([hdr[3] | 4])
+            return hdr[k]
         if k < 8:
             return self.rw.get((0x7FFFC if k < 6 else 0x8000A) + k, 0xFF)
         if k == 8 and self.p23:
@@ -378,6 +382,49 @@ def test_changing_settings_reaches_the_radio():
     assert (pipe.rw[0x80000], pipe.rw[0x80001]) == (1, 1)      # unchanged pair
     assert pipe.flash_writes == [0x80010] and pipe.ram_marks_cleared == {0x2BEC0}
     assert pipe.rw[0x80004] == 4                               # PIN untouched
+
+
+P24_RW = {0x80000: 1, 0x80001: 1, 0x80010: 0, 0x80011: 0, 0x80012: 0, 0x80013: 0,
+          0x80014: 1, 0x80015: 0x00, 0x80016: 0x01}
+
+
+def test_unchanged_p2_settings_are_not_written():
+    # a channel-only write never sends the window (over Bluetooth on P2.5 it would land in
+    # flash at 0x3F00 instead of reaching the settings)
+    pipe = FakeP21(synthetic_image(), rw=dict(P24_RW), p24=True)
+    r = _download(pipe)
+    r.sync_out()
+    assert 0x3F00 not in pipe.writes
+
+
+def _change_mute(r):
+    settings = r.get_settings()
+    group = [g for g in settings if g.get_name() == "p2"][0]
+    group["p2_mute"].value = False
+    r.set_settings(settings)
+
+
+def test_changed_p2_settings_over_bluetooth_need_p26(monkeypatch):
+    monkeypatch.setattr(type(new.platform.get_platform()), "is_ble_serial",
+                        lambda self, pipe: True, raising=False)
+    pipe = FakeP21(synthetic_image(), rw=dict(P24_RW), p24=True)
+    r = _download(pipe)
+    _change_mute(r)
+    r.sync_out()
+    assert 0x3F00 not in pipe.writes and pipe.rw[0x80001] == 1   # P2.5: left alone
+    pipe = FakeP21(synthetic_image(), rw=dict(P24_RW), p24=True, p26=True)
+    r = _download(pipe)
+    _change_mute(r)
+    r.sync_out()
+    assert pipe.rw[0x80001] == 0                                  # P2.6: written
+
+
+def test_changed_p2_settings_over_usb_are_written():
+    pipe = FakeP21(synthetic_image(), rw=dict(P24_RW), p24=True)
+    r = _download(pipe)
+    _change_mute(r)
+    r.sync_out()
+    assert pipe.rw[0x80001] == 0
 
 
 def test_never_set_pair_is_made_valid_so_a_change_sticks():

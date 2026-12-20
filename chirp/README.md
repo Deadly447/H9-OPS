@@ -95,6 +95,12 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
   also shows **PTT Beep** (Off / On), **MDC Send** (Off / Start / End / Both), **MDC Lead**
   (200–800 ms) and **MDC ID** (4 digits; CHIRP takes hex, the radio menu 0000–9999). They are
   written back only when they change. Older firmware gets none of these bytes.
+- **P2 settings only when changed** (h9ops.3). After a download, the P2 window is written back
+  only if its settings changed (an image opened from a file is still written whole). Over
+  Bluetooth, P2.5 and older store clone writes with stock's flash writer, which doesn't know
+  the window: the block would land in flash at 0x3F00 and the settings wouldn't change. So
+  over Bluetooth changed P2 settings are written only when the firmware says it handles the
+  window there (header byte 3, bit 2: P2.6); otherwise use USB.
 - **Receive-only channels.** The TD-H9 stores "no transmit" as TX bytes `65 66 66 66`.
   The beta read that as "split 666.66665 MHz"; it now reads as Duplex **off**, and
   setting off writes the radio's own bytes back.
