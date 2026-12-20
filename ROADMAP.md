@@ -131,7 +131,7 @@ would fit H9 OPS IS.
       with BLE KISS. **P2.5** (built, not yet on a radio) answers it on service AE30, and
       writes need the radio PIN when one is set. A phone programmer is being built, to come
       into H9 OPS later as a screen of the app; PocketCHIRP (`chirp/tdh9_p2_pocketchirp.py`)
-      can read over Bluetooth with P2.5 too. Over USB some phones (Galaxy S26+) need a USB-A
+      should be able to read over Bluetooth with P2.5 too. Over USB some phones (Galaxy S26+) need a USB-A
       to C cable on an OTG adapter, as the radio's port doesn't make a phone act as host.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
       PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
