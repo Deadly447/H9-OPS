@@ -132,6 +132,9 @@ def test_images_open_in_either_driver(tmp_path):
     p.process_mmap()
     f2 = tmp_path / "pocket.img"
     p.save_mmap(str(f2))
+    # (test_tdh8_h9.py loads the original upstream driver too, which registers its own TDH9
+    # under the same id; put ours back so the result doesn't depend on test order)
+    directory.register(t.new.TDH9)
     assert type(directory.get_radio_by_image(str(f2))) is t.new.TDH9
 
 
