@@ -1,12 +1,12 @@
-name: Firmware request (P2.4)
-description: Ask for H9 OPS firmware P2.4, if the patcher won't work for you.
+name: Firmware request (P2.5)
+description: Ask for H9 OPS firmware P2.5, if the patcher won't work for you.
 title: "Firmware request: "
 labels: ["firmware request"]
 body:
   - type: markdown
     attributes:
       value: |
-        Most people can make P2.4 themselves from TIDRADIO's official V1.0.38 file:
+        Most people can make P2.5 themselves from TIDRADIO's official V1.0.38 file:
         see [firmware/README.md](https://github.com/Deadly447/H9-OPS/blob/main/firmware/README.md).
         Use this form if that doesn't work for you, and I'll get the firmware to you directly.
 

@@ -1,5 +1,20 @@
 # Changelog
 
+## Firmware P2.5
+
+- **Programming over Bluetooth.** A phone can read and write the radio's channels and settings
+  over Bluetooth LE with CHIRP's protocol, on service `AE30` (write `AE01`, replies on `AE02`):
+  for PocketCHIRP with the H9 OPS PocketCHIRP driver, and the phone programmer coming to H9 OPS.
+  Stock did this through TIDRADIO's phone-app service, which P2 replaced with the Bluetooth KISS
+  TNC, so P2 to P2.4 couldn't be programmed over Bluetooth.
+- **PIN for programming.** With a radio PIN set, writing over Bluetooth needs the PIN first
+  (`H9PP` + PIN on the KISS service, reply `U`); the unlock ends when the phone disconnects or
+  60 s after the last block written. Reading never needs it. No PIN: open, as in stock.
+- Nothing else changes: the radio, H9 OPS and CHIRP over USB work as with P2.4. Radio Info shows
+  `V1.0.38.P2.5`. Make it with [`firmware/p25-patcher.html`](firmware/p25-patcher.html) or
+  [`firmware/patch_p25.py`](firmware/patch_p25.py) (SHA-256 `b140b34b64ed4723a8707c9bae8f8f6ee0360a6a981ae6bcd218284a82a7248c`).
+  Tested on a radio (2026-12-20): reading and writing over Bluetooth.
+
 ## 1.3.6
 
 ### H9 OPS and H9 OPS IS

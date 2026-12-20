@@ -1,8 +1,8 @@
-# H9 OPS firmware P2.4
+# H9 OPS firmware P2.5
 
-**P2.4** is the TD-H9 firmware H9 OPS is built for: TIDRADIO's official
+**P2.5** is the TD-H9 firmware H9 OPS is built for: TIDRADIO's official
 firmware V1.0.38 with additions. The radio works as before; the stock menus,
-channels and settings stay. The Radio Info screen shows `V1.0.38.P2.4`.
+channels and settings stay. The Radio Info screen shows `V1.0.38.P2.5`.
 
 | Added | What it does |
 |---|---|
@@ -22,49 +22,62 @@ channels and settings stay. The Radio Info screen shows `V1.0.38.P2.4`.
 | MDC-1200 PTT ID *(new in P2.4)* | **Analog Set → MDC:** a Motorola-style MDC-1200 ID burst with your unit ID, on voice transmissions you key with PTT. **Send:** Off (default), Start, End or Both. **ID:** 0000–9999 (default 0001). **Lead:** 200, 300 (default), 500 or 800 ms of carrier before the burst, so the other radio's squelch is open when it starts. APRS packets, from the radio or the app, never get a burst. |
 | Cleaner Bluetooth KISS input *(new in P2.4)* | Bytes before a frame are dropped, so they can't use up a PIN unlock, and several frames in one write all go through. |
 | Firmware version for apps *(new in P2.4)* | The radio answers a version request over Bluetooth, for coming versions of the app. |
+| Programming over Bluetooth *(new in P2.5)* | A phone can read and write the radio's channels and settings over Bluetooth LE, with the same protocol CHIRP uses over USB (Bluetooth service `AE30`: write `AE01`, replies on `AE02`). For PocketCHIRP with the [H9 OPS PocketCHIRP driver](../chirp/#pocketchirp-android), and the phone programmer coming to H9 OPS. Stock firmware did this through TIDRADIO's phone-app service, which P2 replaced with the Bluetooth KISS TNC, so P2 to P2.4 couldn't be programmed over Bluetooth. |
+| PIN for programming *(new in P2.5)* | With a radio PIN set, **writing** over Bluetooth needs the PIN: the phone sends it first (`H9PP` + PIN on the KISS service; reply `U`), and the unlock lasts while the phone stays connected and 60 s after the last block written. Wrong PINs count toward the same 5 tries as the transmit PIN. **Reading** never needs it. With no PIN set, programming over Bluetooth is open, as in stock. |
 
-P2.4 adds PTT Beep, MDC-1200 and the KISS input changes to P2.2, and the CHIRP driver can set
-the new options. To make room, the user manual QR codes are gone from **Radio Info**. P2.2
+P2.5 adds programming over Bluetooth to P2.4; nothing else changes, and the radio, H9 OPS and
+CHIRP over USB work as with P2.4. P2.4 added PTT Beep, MDC-1200 and the KISS input changes to
+P2.2, and the CHIRP driver can set the new options. To make room, the user manual QR codes are gone from **Radio Info**. P2.2
 saves settings only when they change (and moved the APRS mute check on B into one place); P2.1
-added the two CHIRP rows to P2. H9 OPS works the same with P2, P2.1, P2.2 and P2.4.
+added the two CHIRP rows to P2. H9 OPS works the same with P2, P2.1, P2.2, P2.4 and P2.5.
 
-## Getting P2.4
+**Notes for apps that program over Bluetooth** (how TIDRADIO's firmware stores what it's sent,
+unchanged by P2.5): send each command in one write (a block write is 37 bytes, so ask for an
+ATT MTU of at least 40); the radio ACKs every block whether or not it was stored, so read back
+to check; it ACKs `E` (leave programming mode) and is busy for a moment after it; and each
+32-byte block written makes it erase and rewrite a whole 4 KB flash sector, so write only the
+blocks that changed.
 
-**Easiest:** download the ready-made [`TD-H9-V1.0.38.P2.4.fw`](../TD-H9-V1.0.38.P2.4.fw)
+## Getting P2.5
+
+**Easiest:** download the ready-made [`TD-H9-V1.0.38.P2.5.fw`](../TD-H9-V1.0.38.P2.5.fw)
 from this repository (SHA-256
-`3c9509842295995e8b15d16b0ad7d3f115aec771b9ba0737767b37d1e998b669`) and flash it (below).
+`b140b34b64ed4723a8707c9bae8f8f6ee0360a6a981ae6bcd218284a82a7248c`) and flash it (below).
+P2.4 is still here too ([`TD-H9-V1.0.38.P2.4.fw`](../TD-H9-V1.0.38.P2.4.fw), SHA-256
+`3c9509842295995e8b15d16b0ad7d3f115aec771b9ba0737767b37d1e998b669`, with its
+[patcher](p24-patcher.html)).
 TIDRADIO's official V1.0.38 file is here too, [`TD-H9-V1.0.38.fw`](../TD-H9-V1.0.38.fw), for
 going back to stock.
 
-**Or make P2.4 yourself** from the official file, offline, in a minute:
+**Or make P2.5 yourself** from the official file, offline, in a minute:
 
 1. **Get the official firmware:** [`TD-H9-V1.0.38.fw`](../TD-H9-V1.0.38.fw) from this
    repository, or the TD-H9 USB-C firmware update from TIDRADIO's firmware page
    (<https://tidradio.com/pages/tidradio-firmware>), unzipped
    (SHA-256 `c4d0beb5281f3a06d7a56083e1744b925f78ff9917c8364e006418ff0bbd0cd6`).
-2. **Make P2.4.** Either:
-   - **In a browser:** download [`p24-patcher.html`](p24-patcher.html)
+2. **Make P2.5.** Either:
+   - **In a browser:** download [`p25-patcher.html`](p25-patcher.html)
      (Raw → save), open it, and choose `TD-H9-V1.0.38.fw`. It saves
-     `TD-H9-V1.0.38.P2.4.fw`. Nothing is uploaded; the page works offline.
-   - **With Python 3:** put [`patch_p24.py`](patch_p24.py) and
-     [`p24-patch.json`](p24-patch.json) in one folder and run
-     `python3 patch_p24.py TD-H9-V1.0.38.fw`.
+     `TD-H9-V1.0.38.P2.5.fw`. Nothing is uploaded; the page works offline.
+   - **With Python 3:** put [`patch_p25.py`](patch_p25.py) and
+     [`p25-patch.json`](p25-patch.json) in one folder and run
+     `python3 patch_p25.py TD-H9-V1.0.38.fw`.
 
    Both check the official file before changing anything and check the result
-   afterwards (P2.4's SHA-256 is
-   `3c9509842295995e8b15d16b0ad7d3f115aec771b9ba0737767b37d1e998b669`). A
+   afterwards (P2.5's SHA-256 is
+   `b140b34b64ed4723a8707c9bae8f8f6ee0360a6a981ae6bcd218284a82a7248c`). A
    different or damaged file is refused and nothing is written.
 3. **Flash it** (below).
 
 **TIDRADIO's page only offers a newer version, or the patcher won't take your
-file?** P2.4 is made for V1.0.38 only.
+file?** P2.5 is made for V1.0.38 only.
 [Ask for the firmware](https://github.com/Deadly447/H9-OPS/issues/new?template=firmware-request.yml)
 and I'll get it to you directly.
 
 ## Flashing
 
 Flashing any firmware is at your own risk. Keep `TD-H9-V1.0.38.fw`: flashing
-it again returns the radio to stock (your extra P2.4 settings are simply
+it again returns the radio to stock (your extra P2 settings are simply
 ignored by stock).
 
 ### With H9 OPS Desktop (Linux or Windows)
@@ -80,16 +93,16 @@ and compares, and restarts the radio.
 2. Turn the radio off and connect it with a data USB-C cable, straight to the computer.
 3. Hold **PTT + 3** while turning the radio on: it starts in update mode, and the flasher
    finds it. If Windows offers to format the radio's disk, click Cancel.
-4. Load `TD-H9-V1.0.38.P2.4.fw` (your newest download is loaded for you) and click **UPDATE**.
-5. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.4`, then connect H9 OPS.
+4. Load `TD-H9-V1.0.38.P2.5.fw` (your newest download is loaded for you) and click **UPDATE**.
+5. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.5`, then connect H9 OPS.
 
 ### With TIDRADIO's updater (Windows)
 
 1. Turn the radio off and connect it to the computer with a data USB-C cable.
 2. Hold **PTT + 3** while turning the radio on: it starts in update mode.
-3. Run TIDRADIO's updater from the official download, choose `TD-H9-V1.0.38.P2.4.fw`
+3. Run TIDRADIO's updater from the official download, choose `TD-H9-V1.0.38.P2.5.fw`
    instead of the official file, and start the update.
-4. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.4`, then
+4. When the radio restarts, check **Radio Info** shows `V1.0.38.P2.5`, then
    connect H9 OPS.
 
 Update mode is built into the radio's chip, so a failed or interrupted update

@@ -126,17 +126,17 @@ would fit H9 OPS IS.
 - [ ] **Firmware version in the app.** The radio already answers a version
       request (P2.4); the app will show it on the radio card and warn when the
       firmware is older than the app expects.
-- [ ] **Programming from a phone.** On P2 to P2.4 the radio doesn't answer programming over
-      Bluetooth (tested 2026-12-19): stock did it on ODmaster's service, which P2 replaced
-      with BLE KISS. **P2.5** answers it on service AE30 (reading and writing over Bluetooth
-      work on a radio, 2026-12-20), and
-      writes need the radio PIN when one is set. A phone programmer is being built, to come
-      into H9 OPS later as a screen of the app; PocketCHIRP (`chirp/tdh9_p2_pocketchirp.py`)
-      should be able to read over Bluetooth with P2.5 too. Over USB some phones (Galaxy S26+) need a USB-A
-      to C cable on an OTG adapter, as the radio's port doesn't make a phone act as host.
+- [x] **P2.5: programming over Bluetooth** (public 2026-12-20). The radio answers CHIRP's
+      protocol on service AE30 (stock did it on TIDRADIO's phone-app service, which P2 replaced
+      with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on
+      a radio; PocketCHIRP reads with it.
+- [ ] **A programmer in H9 OPS:** read, back up, edit channels and write the radio from the
+      app over Bluetooth (P2.5), or USB. Being built and tested separately first. Over USB some
+      phones (Galaxy S26+) need a USB-A to C cable on an OTG adapter, as the radio's port
+      doesn't make a phone act as host.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
       PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
-- [ ] **A browser page that flashes P2.4** from Chrome or Edge over USB, for
+- [ ] **A browser page that flashes P2.5** from Chrome or Edge over USB, for
       computers H9 OPS Desktop doesn't run on (Mac, Chromebook).
-- [ ] **P2.4 for newer TIDRADIO firmware** when TIDRADIO releases one, so
+- [ ] **P2.5 for newer TIDRADIO firmware** when TIDRADIO releases one, so
       nobody is stuck needing V1.0.38.
