@@ -128,8 +128,11 @@ would fit H9 OPS IS.
       firmware is older than the app expects.
 - [ ] **Programming from a phone with PocketCHIRP (beta).** The driver,
       `chirp/tdh9_p2_pocketchirp.py`, is built and tested against a simulated
-      radio; still to confirm on a real radio over Bluetooth and USB-C, P2
-      settings included. Later: PocketCHIRP's KISS Router with other APRS apps.
+      radio. On a real radio (2026-12-19) Bluetooth doesn't work: P2 doesn't
+      answer CHIRP's programming command on any Bluetooth channel. Next: check
+      whether stock V1.0.38 does, and if so let P2 pass it through (P2.5).
+      USB-C to the phone still to test. Later: PocketCHIRP's KISS Router with
+      other APRS apps.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
       PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
 - [ ] **A browser page that flashes P2.4** from Chrome or Edge over USB, for

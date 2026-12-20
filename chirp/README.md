@@ -44,6 +44,11 @@ there: the radio describes its USB port in a way Linux corrects and Windows may 
 **Beta:** [PocketCHIRP](https://www.pocketchirp.com) runs CHIRP drivers on an Android phone.
 `tdh9_p2_pocketchirp.py` is this driver for it, with the same P2 settings.
 
+> **Bluetooth doesn't work yet.** Tested on a real radio (2026-12-19): on P2 the radio doesn't
+> answer CHIRP's programming command on any of its three Bluetooth channels (`AE30`, `AE00`,
+> and the KISS channel), while H9 OPS's KISS and radio-info replies work normally. This is in
+> the firmware, not the driver, and is being looked into. USB-C to the phone is still being tested.
+
 1. Install **PocketCHIRP** and **PocketCHIRP CHIRP Engine** from Google Play (both are needed).
 2. Download [`tdh9_p2_pocketchirp.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh9_p2_pocketchirp.py)
    to the phone's **Download** folder.
@@ -52,9 +57,11 @@ there: the radio describes its USB port in a way Linux corrects and Windows may 
    driver too; that one doesn't show the P2 settings. The HAM and GMRS radios are found
    automatically (TD-H9-HAM (P2), TD-H9-GMRS (P2)).
 5. Connect:
-   - **Bluetooth:** turn the radio connection off in H9 OPS (or H9 DEV) first. The radio takes
-     one Bluetooth connection at a time.
-   - **USB-C:** a USB-C to USB-C data cable between phone and radio.
+   - **USB-C:** a data cable between phone and radio. If the phone doesn't see the radio with a
+     USB-C to USB-C cable, try a USB-A to USB-C cable on a USB-C OTG adapter.
+   - **Bluetooth** (not working on P2 yet, see above): fully close H9 OPS (or H9 DEV) first.
+     Android lets two apps share one Bluetooth connection, and the app's radio polling gets
+     mixed into PocketCHIRP's reads.
 6. Read from the radio, **save a backup**, then change and write as usual. The P2 settings are
    under **Settings → P2 Firmware**.
 

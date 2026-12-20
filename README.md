@@ -128,9 +128,9 @@ The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, M
 **From a phone instead (beta):** PocketCHIRP runs CHIRP drivers on Android. Install
 **PocketCHIRP** and **PocketCHIRP CHIRP Engine** from Google Play, copy
 `tdh9_p2_pocketchirp.py` to the phone's Download folder, load it with **Load Driver (.py)**, and
-choose **TIDRADIO TD-H9 (P2)**. It connects over Bluetooth or USB-C; turn the H9 OPS app's
-radio connection off first, since the radio takes one Bluetooth connection at a time. Steps in
-[chirp/README.md](chirp/README.md#pocketchirp-android).
+choose **TIDRADIO TD-H9 (P2)**. **Bluetooth doesn't work yet:** on P2 the radio doesn't answer
+CHIRP programming over Bluetooth (H9 OPS's own Bluetooth link is unaffected). USB-C to the
+phone is still being tested. Steps in [chirp/README.md](chirp/README.md#pocketchirp-android).
 
 ### 5. Install the app on Android
 
