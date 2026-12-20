@@ -83,6 +83,11 @@ final class SettingsPages {
     }
 
     private static View row(MainActivity a, Section s, Runnable onTap) {
+        return navRow(a, s.title(), s.summary(), onTap);
+    }
+
+    /** A tappable row: bold title, a mono line under it, and › (also used by the programmer). */
+    static LinearLayout navRow(MainActivity a, String title, String sum, Runnable onTap) {
         LinearLayout r = new LinearLayout(a);
         r.setOrientation(LinearLayout.HORIZONTAL);
         r.setGravity(Gravity.CENTER_VERTICAL);
@@ -93,12 +98,11 @@ final class SettingsPages {
         LinearLayout texts = new LinearLayout(a);
         texts.setOrientation(LinearLayout.VERTICAL);
         TextView t = new TextView(a);
-        t.setText(s.title());
+        t.setText(title);
         t.setTextSize(16);
         t.setTypeface(Typeface.DEFAULT_BOLD);
         t.setTextColor(Ui.text);
         texts.addView(t);
-        String sum = s.summary();
         if (sum != null && !sum.isEmpty()) {
             TextView st = new TextView(a);
             st.setText(sum);
@@ -114,7 +118,7 @@ final class SettingsPages {
         chev.setTextSize(22);
         chev.setTextColor(Ui.accent);
         r.addView(chev);
-        r.setContentDescription(s.title() + (sum == null ? "" : ", " + sum));
+        r.setContentDescription(title + (sum == null ? "" : ", " + sum));
         LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         lp.topMargin = a.dp(8);
@@ -159,6 +163,11 @@ final class SettingsPages {
 
     /** A full-screen page: ‹ back, title, optional Save; the phone's back does the same as ‹. */
     private static Dialog fullScreen(MainActivity a, String title, LinearLayout content, Runnable save, Runnable back) {
+        return page(a, title, content, true, save, back);
+    }
+
+    /** As fullScreen; scroll = false for content that scrolls itself (a list). */
+    static Dialog page(MainActivity a, String title, View content, boolean scroll, Runnable save, Runnable back) {
         LinearLayout page = new LinearLayout(a);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setBackgroundColor(Ui.BG);
@@ -175,6 +184,7 @@ final class SettingsPages {
         head.addView(b, new LinearLayout.LayoutParams(a.dp(44), a.dp(44)));
         TextView t = new TextView(a);
         t.setText(title);
+        t.setTag("pageTitle");
         t.setTypeface(Ui.monoBold());
         t.setTextSize(20);
         t.setTextColor(Ui.accent);
@@ -188,9 +198,13 @@ final class SettingsPages {
         }
         page.addView(head);
 
-        ScrollView scroll = new ScrollView(a);
-        scroll.addView(content);
-        page.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        if (scroll) {
+            ScrollView sv = new ScrollView(a);
+            sv.addView(content);
+            page.addView(sv, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        } else {
+            page.addView(content, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        }
 
         Dialog d = new Dialog(a, android.R.style.Theme_Material_NoActionBar) {
             @Override

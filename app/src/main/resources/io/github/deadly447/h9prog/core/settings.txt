@@ -1,0 +1,1570 @@
+# made by tools/gen_settings.py from the CHIRP TD-H9 driver; don't edit
+model	N
+choice	settings_squelch	Squelch Level	Basic Settings	Set the radio squelch Level.
+bits	3249:0 3249:1 3249:2 3249:3 3249:4 3249:5 3249:6 3249:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_voiceprompt	Voice Prompt	Basic Settings	Set if radio button presses and menu items are voice announced.
+bits	3241:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_keyautolock	Keypad Lock	Basic Settings	Set to have radio keypad automatically locked after a certian amount of time.
+bits	3241:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_beep	Beep	Basic Settings	Set to have radio keypad beep with each key press.
+bits	3241:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_voxgain	VOX Gain	Basic Settings	Set the VOX gain level.
+bits	3247:0 3247:1 3247:2
+opts	Off	1	2	3	4	5
+write	0 1 2 3 4 5
+read	0 1 2 3 4 5 -1 -1
+choice	settings_voxdelay	VOX Delay	Basic Settings	Set the VOX delay time.
+bits	3254:0 3254:1 3254:2 3254:3 3254:4 3254:5 3254:6 3254:7
+opts	1.0s	2.0s	3.0s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_txled	Screen Display-TX	Basic Settings	Set to have radio screen backlight display when TX is active.
+bits	3240:7
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_rxled	Screen Display-RX	Basic Settings	Set to have radio screen backlight display when RX is active.
+bits	3240:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_ligcon	Backlight Timer	Basic Settings	Set the how long the backlight stays on(s).
+bits	3253:0 3253:1 3253:2 3253:3 3253:4 3253:5 3253:6 3253:7
+opts	CONT	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tot	Time-Out Timer	Basic Settings	Set the amount of time that TX can be continuous before timing out(s).
+bits	3250:0 3250:1 3250:2 3250:3 3250:4 3250:5 3250:6 3250:7
+opts	Off	30s	60s	90s	120s	150s	180s	210s
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_rogerprompt	Roger Beep	Basic Settings	Set to have a roger beep sound at the end of TX.
+bits	3251:6 3251:7
+opts	Off	TONE1	TONE2
+write	0 1 2
+read	0 1 2 -1
+choice	settings_alarm	Alarm Mode	Basic Settings	Select the radio's Alarm Mode
+bits	3255:0
+opts	On Site	TX Alarm
+write	0 1
+read	0 1
+choice	settings_rptrtone	Repeater Tone	Basic Settings	Set the Tone used to open a repeater.
+bits	3242:4 3242:5
+opts	1000 Hz	1450 Hz	1750 Hz	2100 Hz
+write	0 1 2 3
+read	0 1 2 3
+choice	menu_lang	Language	Basic Settings	Set the radio menulanguage.
+bits	7984:0 7984:1 7984:2 7984:3 7984:4 7984:5 7984:6 7984:7
+opts	English	中文	Türkçe	Pусский	Deutsch	Española	Italiana	Française	แบบไทย
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_scanmode	Scan Mode	Scan	Set the scan resume mode.
+bits	3241:6 3241:7
+opts	TO	CO	SE
+write	0 1 2
+read	0 1 2 -1
+choice	menu_hangtime	Scan Hang Time	Scan	Set the scan resume mode timeout value(s).
+bits	7991:0 7991:1 7991:2 7991:3 7991:4 7991:5 7991:6 7991:7
+opts	0.5s	1.0s	1.5s	2.0s	2.5s	3.0s	3.5s	4.0s	4.5s	5.0s	5.5s	6.0s	6.5s	7.0s	7.5s	8.0s	8.5s	9.0s	9.5s	10.0s
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+int	menu_ranger_high	Freq Ranger Upper Limit	Scan	Set the VFO scan frequency ranger upper limit value(MHz).	ul16	7987	0	999
+int	menu_ranger_low	Freq Ranger Lower Limit	Scan	Set the VFO scan frequency ranger lower limit value(Mhz).	ul16	7989	0	999
+choice	settings_mode	Operating Mode	TD-H9  Specific	Set the Operating Mode of the radio. Operating Modes include HAM, GMRS or NORMAL (unlocked). Each mode has different frequency ranges and capibilities.
+bits	3240:3 3240:4
+opts	NORMAL	GMRS	HAM
+write	0 1 2
+read	0 1 2 -1
+choice	settings_mdfa	Display Type-A	TD-H9  Specific	Set how the A Channel will be displayed
+bits	3242:2
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_mdfb	Display Type-B	TD-H9  Specific	Set how the B Channel will be displayed
+bits	3243:4
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_dualwatch	Dual Watch	TD-H9  Specific	Set to put the radio in dual watch (aka 'SYNC') mode.
+bits	3242:6
+opts	Off	On
+write	1 0
+read	1 0
+choice	mic_gain	Mic Gain	TD-H9  Specific	Set the microphone gain level.
+bits	7976:0 7976:1 7976:2 7976:3 7976:4 7976:5 7976:6 7976:7
+opts	00	01	02	03	04	05	06	07	08	09
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	menu_display	Display Mode	TD-H9  Specific	Select the radio display mode
+bits	7985:0 7985:1 7985:2 7985:3 7985:4 7985:5 7985:6 7985:7
+opts	Single	Dual	Classic
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_talkaround	Talk Around	TD-H9  Specific	Set to put the radio in talk-around mode
+bits	12308:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	misc_callcode	Call Code	TD-H9  Specific	Set the radio-wide Call Code
+bits	12309:0 12309:1 12309:2 12309:3 12309:4 12309:5 12309:6 12309:7
+opts	1	2	3	4	5	6	7	8
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_pttdelay	PTT Delay	TD-H9  Specific	Set the PTT Delay to continue TX for the select time after the PTT is released
+bits	12307:0 12307:1 12307:2 12307:3 12307:4
+opts	100MS	200MS	300MS	400MS	500MS	600MS	700MS	800MS	900MS	1000MS	1100MS	1200MS	1300MS	1400MS	1500MS	1600MS	1700MS	1800MS	1900MS	2000MS	2100MS	2200MS	2300MS	2400MS	2500MS	2600MS	2700MS	2800MS	2900MS	3000MS
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 -1 -1
+choice	menu_color	Menu Color	TD-H9  Specific	Select radio menu text background color
+bits	7986:0 7986:1 7986:2 7986:3 7986:4 7986:5 7986:6 7986:7
+opts	Blue	Red	Green	Yellow	Purple	Orange	L. Blue	Cyan	Gray	D. Blue	L. Green	Brown	Pink	B. Red	G. Blue	L. Gray	LG. Blue	LB. Blue
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_brightness	Brightness	TD-H9  Specific	Set the radio display brightness.
+bits	3237:0 3237:1 3237:2 3237:3 3237:4 3237:5 3237:6 3237:7
+opts	1	2	3	4	5
+write	4 3 2 1 0
+read	4 3 2 1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_breathled	Breath LED	TD-H9  Specific	Set the Breath LED timing behavior.
+bits	3255:4 3255:5 3255:6
+opts	Off	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	settings_ponmsg	Power-On Message	TD-H9  Specific	Set what type of power-on message will be displayed.
+bits	3243:6 3243:7
+opts	Voltage	Message	Picture
+write	0 1 2
+read	0 1 2 -1
+str	poweron_msg_msg1	Power-On Message 1	TD-H9  Specific	Set the radio power-on message text for Line 1.	filter	7176	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg2	Power-On Message 2	TD-H9  Specific	Set the radio power-on message text for Line 2.	filter	7192	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg3	Power-On Message 3	TD-H9  Specific	Set the radio power-on message text for Line 3.	filter	7208	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	settings_save	Power Save	TD-H9  Specific	Set the battery Power Save mode.
+bits	3252:0 3252:1 3252:2 3252:3 3252:4 3252:5 3252:6 3252:7
+opts	Off	Level 1(1:1)	Level 2(1:2)	Level 3(1:3)	Level 4(1:4)
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tailclean	Squelch TAIL Elimination	TD-H9  Specific	Set to have the squelch tail removed from a transmission.
+bits	3247:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_kill	Kill	TD-H9  Specific	Clear to remove the radio from the 'Kill' State.
+bits	3247:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_stun	Stun	TD-H9  Specific	Clear to remove the radio from the 'Stun' State.
+bits	3247:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	button_ssidekey1	PF1 - Short Press	TD-H9  Specific	Select the action when the PF1 button is Short pressed.
+bits	3225:0 3225:1 3225:2 3225:3 3225:4 3225:5 3225:6 3225:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey1	PF1 - Long Press	TD-H9  Specific	Select the action when the PF1 button is Long pressed.
+bits	3228:0 3228:1 3228:2 3228:3 3228:4 3228:5 3228:6 3228:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ssidekey2	PF2 - Short Press	TD-H9  Specific	Select the action when the PF2 button is Short pressed.
+bits	3226:0 3226:1 3226:2 3226:3 3226:4 3226:5 3226:6 3226:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey2	PF2 - Long Press	TD-H9  Specific	Select the action when the PF2 button is Long pressed.
+bits	3229:0 3229:1 3229:2 3229:3 3229:4 3229:5 3229:6 3229:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_stopkey1	Top Button - Short Press	TD-H9  Specific	Select the action when the Top button is Short pressed.
+bits	3224:0 3224:1 3224:2 3224:3 3224:4 3224:5 3224:6 3224:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ltopkey1	Top Button - Long Press	TD-H9  Specific	Select the action when the Top button is Long pressed.
+bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tx200	200 TX	TD-H9  Specific	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9  Specific	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9  Specific	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	group_code	Group Code	TD-H9  Specific/DTMF	Set the radio DTMF Group Code.
+bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
+opts		Off	*	#	A	B	C	D
+write	0 255 14 15 10 11 12 13
+read	0 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 5 6 7 2 3 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1
+dtmf	id.code	ID Code	TD-H9  Specific/DTMF	Set the radio DTMF ID Code.
+dtmf	dtmf.0.code	DTMF-1	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-1 sequence.
+dtmf	dtmf.1.code	DTMF-2	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-2 sequence.
+dtmf	dtmf.2.code	DTMF-3	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-3 sequence.
+dtmf	dtmf.3.code	DTMF-4	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-4 sequence.
+dtmf	dtmf.4.code	DTMF-5	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-5 sequence.
+dtmf	dtmf.5.code	DTMF-6	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-6 sequence.
+dtmf	dtmf.6.code	DTMF-7	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-7 sequence.
+dtmf	dtmf.7.code	DTMF-8	TD-H9  Specific/DTMF	Set the code sequence for stored DTMF-8 sequence.
+dtmf	pttid.bot.code	PTT ID BOT	TD-H9  Specific/DTMF	Set the DTMF sequence for the 'BOT' PTT ID Code.
+dtmf	pttid.eot.code	PTT ID EOT	TD-H9  Specific/DTMF	Set the DTMF sequence for the 'EOT' PTT ID Code.
+dtmf	remote.stun.code	Stun Code	TD-H9  Specific/DTMF	Set the DTMF sequence for the remote radio 'stun' function.
+dtmf	remote.kill.code	Kill Code	TD-H9  Specific/DTMF	Set the DTMF sequence for the remote radio 'kill' function.
+choice	settings_dtmfst	DTMF Side Tones	TD-H9  Specific/DTMF	Set to make DTMF side tones audible.
+bits	3240:1
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfdecode	DTMF Decode	TD-H9  Specific/DTMF	Set to decode DTMF tones.
+bits	3232:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfautorst	DTMF Reset Time	TD-H9  Specific/DTMF	Set the DTMF auto reset timer value(s).
+bits	3233:0 3233:1
+opts	Off	5s	10s	15s
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfdecoderesp	DTMF Decoding Response	TD-H9  Specific/DTMF	Set the response when a DTMF sequence is decoded.
+bits	3234:0 3234:1
+opts	None	Ring	Callback	Ring+Callback
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfspeed	DTMF Speed	TD-H9  Specific/DTMF	Set the time duration each DTMF character of a sequence is transmitted(ms).
+bits	3235:0 3235:1 3235:2
+opts	80ms	90ms	100ms	110ms	120ms	130ms	140ms	150ms
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7
+choice	settings_aworkmode	Work Mode	TD-H9  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A channel Work Mode.
+bits	3242:0 3242:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_astep	Tuning Step	TD-H9  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A Tuning Step.
+bits	3248:4 3248:5 3248:6 3248:7
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_adefchan	Default Channel	TD-H9  Specific/VFO A/B Channel/VFO A Channel	Set the default A Channel Number.	u8	3244	1	199
+choice	settings_bworkmode	Work Mode	TD-H9  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B channel Work Mode.
+bits	3243:0 3243:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_bstep	Tuning Step	TD-H9  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B Tuning Step.
+bits	3248:0 3248:1 3248:2 3248:3
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_bdefchan	Default Channel	TD-H9  Specific/VFO A/B Channel/VFO B Channel	Set the default B Channel Number.	u8	3245	1	199
+choice	settings_fmworkmode	FM Workmode	TD-H9  Specific/FM Broadcast	Set the FM broadcast workmode.
+bits	3242:7
+opts	VFO	CH
+write	0 1
+read	0 1
+choice	settings_fmdefch	Default Channel	TD-H9  Specific/FM Broadcast	Set the default FM broadcast channel for 'CH' workmode.
+bits	3246:0 3246:1 3246:2 3246:3 3246:4 3246:5 3246:6 3246:7
+opts	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20	21	22	23	24	25
+write	1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+read	-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_fmrec	FM Interrupt	TD-H9  Specific/FM Broadcast	Set to allow radio RX to interrupt FM broadcast RX.
+bits	3242:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_on	BT On/Off	TD-H9  Specific/Bluetooth	Set the Bluetooth extended connectivity On/Off.
+bits	7977:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_mode	BT Mode	TD-H9  Specific/Bluetooth	Select the Bluetooth operation Mode
+bits	7978:0 7978:1 7978:2 7978:3 7978:4 7978:5 7978:6 7978:7
+opts	Receiver	Emitter
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odptt	OD PTT	TD-H9  Specific/Bluetooth	Select the Bluetooth OD PTT operation
+bits	7981:0 7981:1 7981:2 7981:3 7981:4 7981:5 7981:6 7981:7
+opts	OD	OD+Analog
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odmode	OD Mode	TD-H9  Specific/Bluetooth	Select the Bluetooth OD Mode
+bits	7982:0 7982:1 7982:2 7982:3 7982:4 7982:5 7982:6 7982:7
+opts	Local Mode	Forward Mode	Full Mode
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_micgain	BT Mic Gain	TD-H9  Specific/Bluetooth	Select the internal Bluetooth Mic Gain
+bits	7979:0 7979:1 7979:2 7979:3 7979:4 7979:5 7979:6 7979:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_spkgain	BT Spk Gain	TD-H9  Specific/Bluetooth	Select the internal Bluetooth Speaker Gain
+bits	7980:0 7980:1 7980:2 7980:3 7980:4 7980:5 7980:6 7980:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_on	SMS On/Off	TD-H9  Specific/SMS	Turn the SMS function On or Off
+bits	12317:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	sms_mode	SMS Mode	TD-H9  Specific/SMS	Set the SMS TX/RX Mode
+bits	12318:0 12318:1 12318:2 12318:3 12318:4 12318:5 12318:6 12318:7
+opts	RF	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_rxfilter	RX Filter	TD-H9  Specific/SMS	Set to enable the SMS RX Filter
+bits	12319:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_on	Morse On/Off	TD-H9  Specific/Morse	Turn the Morse Code function On or Off
+bits	12330:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_keytype	CW Key	TD-H9  Specific/Morse	Select the Morse CW Key type
+bits	12331:6 12331:7
+opts	Straight	Iambic
+write	0 1
+read	0 1 -1 -1
+choice	morse_speed	CW Speed	TD-H9  Specific/Morse	Select the Morse Code CW Speed in WPM
+bits	12330:1 12330:2 12330:3
+opts	5 WPM	8 WPM	12 WPM	18 WPM	24 WPM
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	morse_tone	CW Tone	TD-H9  Specific/Morse	Select the audible CW Tone to use with Morse Code
+bits	12330:4 12330:5 12330:6 12330:7
+opts	500 Hz	600 Hz	700 Hz	800 Hz	1000 Hz
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	morse_power	CW Power	TD-H9  Specific/Morse	Select Morse CW Power
+bits	12331:4 12331:5
+opts	Low Power	Middle Power	High Power
+write	0 1 2
+read	0 1 2 -1
+choice	morse_rxthresh	RX Threshold	TD-H9  Specific/Morse	Select the Morse Code RX sensitivity threshold
+bits	12331:0 12331:1 12331:2 12331:3
+opts	Weak	Med-Weak	Medium	Med-Str	Strong
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_on	GPS On/Off	TD-H9  Specific/GNSS	Turn the GNSS GPS function On or Off
+bits	12398:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	gnss_gpspos	Position	TD-H9  Specific/GNSS	Set the GPS coordinate display format
+bits	12399:0 12399:1 12399:2 12399:3 12399:4 12399:5 12399:6 12399:7
+opts	Deg	Deg.min	Deg.min.s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpstz	Time Zone	TD-H9  Specific/GNSS	Select the GPS tinezone offset value for 'local' time
+bits	12400:0 12400:1 12400:2 12400:3 12400:4 12400:5 12400:6 12400:7
+opts	UTC-12	UTC-11	UTC-10	UTC-9	UTC-8	UTC-7	UTC-6	UTC-5	UTC-4	UTC-3	UTC-2	UTC-1	UTC+0	UTC+1	UTC+2	UTC+3	UTC+4	UTC+5	UTC+6	UTC+7	UTC+8	UTC+9	UTC+10	UTC+11	UTC+12
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsspeed	Speed Unit	TD-H9  Specific/GNSS	Select the GPS Speed display Unit
+bits	12401:0 12401:1 12401:2 12401:3 12401:4 12401:5 12401:6 12401:7
+opts	Km/h	Knot	m/s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsdist	Distance Unit	TD-H9  Specific/GNSS	Select the GPS Distance display Unit
+bits	12402:0 12402:1 12402:2 12402:3 12402:4 12402:5 12402:6 12402:7
+opts	Km	Sea	Mile
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsalt	Altitude Unit	TD-H9  Specific/GNSS	Select the GPS Altitude display Unit
+bits	12403:0 12403:1 12403:2 12403:3 12403:4 12403:5 12403:6 12403:7
+opts	M	Ft
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+latlon	gnss.fixlon.lon	Fix Lon	TD-H9  Specific/GNSS	Set the GPS Fixed Longitude in decimal degrees. Negitive values indicate West Longitude
+latlon	gnss.fixlon.lat	Fix Lat	TD-H9  Specific/GNSS	Set the GPS Fixed Latitude in decial degrees. Negitive values indicate South Latitude
+alt	gnss.fixalt	Fix Alt	TD-H9  Specific/GNSS	Set the GPS Fixed Altitude in Feet
+choice	aprs_on	APRS Switch	TD-H9  Specific/APRS	Turn the APRS function On or Off
+bits	12420:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_gpssite	Site Type	TD-H9  Specific/APRS	Select the APRS site type
+bits	12419:0 12419:1 12419:2 12419:3 12419:4 12419:5 12419:6 12419:7
+opts	Fix Coord	GPS Coord
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_call	Call Sign	TD-H9  Specific/APRS/Beacon Set	Enter the APRS Call Sign	rstrip0	12421	6	0	1	6	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_ssid	SSID	TD-H9  Specific/APRS/Beacon Set	Set the APRS SSID value
+bits	12427:0 12427:1 12427:2 12427:3 12427:4 12427:5 12427:6 12427:7
+opts	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_ssidsymbol	SSID Symbol	TD-H9  Specific/APRS/Beacon Set	Set the APRS SSID Symbol value
+bits	12428:0 12428:1 12428:2 12428:3 12428:4 12428:5 12428:6 12428:7
+opts	/ (Primary Table)	\\ (Alternate Table)
+write	47 92
+read	-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_custinfo	Custom Info	TD-H9  Specific/APRS/Beacon Set	Enter the APRS Beacon Custom Info	rstrip0	12445	64	0	0	64	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_icon	Icon Settings	TD-H9  Specific/APRS/Beacon Set	Set the APRS Icon
+bits	12510:0 12510:1 12510:2 12510:3 12510:4 12510:5 12510:6 12510:7
+opts	! Police	" Rain Cloud	# Digi	$ Phone	% DX Cluster	& Gateway	' Aircraft	( Cloudy	) Gas Station	* Snow	+ Red Cross	, Boy Scout	- House QTH	. X	/ Dot	0 Circle	1 Circle	2 Circle	3 Circle	4 Circle	5 Circle	6 Circle	7 Circle	8 Circle	9 Circle	: Fire	; Campground	< Motorcycle	= Railroad	> Car	? Server	@ Hurricane	A Aid Station	B BBS	C Canoe	D Eyeball	E Horse	F Fire Truck	G Glider	H Hospital	I IOTA	J Jeep	K School	L Laptop	M Mic-E	N Node	O Balloon	P Police	Q Earthuake	R Restaurant	S Shuttle	T SSTV	U Bus	V ATV	W WX Station	X Helicopter	Y Yacht	Z Shelter	[ Human	\\ Triangle	] PBBS	^ Aircraft	_ WX Site	` Dish Antenna	a Ambulance	b Bike	c Incident	d Fire Dept	e Horse	f Fire Truck	g Glider	h Hospital	i Island	j Jeep	k Truck	l Laptop	m Mic-E	n Node	o EOC	p Dog	q Grid Square	r Repeater	s Ship	t Tornado	u Truck	v Van	w Water Station	x X-Aprs	y House	z Shelter	{ Fog	| Stream	] Snow Shower	~ TNC Stream
+opts2	! Emergency	" Rain	# Digi	$ Bank	% Power Plant	& Diamond	' Crash Site	( Storm	) Gas	* Snowflake	+ Church	, Girl Scout	- House	. Ambiguous	/ Waypoint	0 Circle 0	1 Circle 1	2 Circle 2	3 Circle 3	4 Circle 4	5 Circle 5	6 Circle 6	7 Circle 7	8 Circle 8	9 Circle 9	: Hail	; Park	< Advisory	= Overlay	> Car (Side)	? Info Kiosk	@ Hurricane	A Box	B Blowing Snow	C Coast Guard	D Drizzle	E Smoke	F Freezing Rain	G Snow Shower	H Haze	I Rain Shower	J Lightning	K Kenwood	L Lighthouse	M Maars	N Navigation	O Rocket	P Parking	Q Quake	R Restaurant	S Satellite	T Thunderstorm	U Sunny	V VORTAC	W NWS Site	X Pharmacy	Y Radios	Z Hot	[ Humid	\\ Rain	] PBBS	^ Aircraft	_ Weather Site	` Dish	a Automobile	b Blowing Dust	c Civil Defense	d DX Spot	e Sleet	f Funnel Cloud	g Gale	h Store	i HAM Store	j WorkZone	k SUV	l Area	m Mist	n Network	o Balloon	p Police	q TBD	r Restrooms	s Ship	t Truck Stop	u Truck	v Van	w Flooding	x Wreck	y Skywarn	z Shelter	{ Fog	| TNC	] Snow	~ TNC
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_micestart	MIC-E Start	TD-H9  Specific/APRS/Beacon Set	Set to enable MIC-E at Start
+bits	12511:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_mictype	MIC Type	TD-H9  Specific/APRS/Beacon Set	Set the MIC Type
+bits	12512:0 12512:1 12512:2 12512:3 12512:4 12512:5 12512:6 12512:7
+opts	0: Off Duty	1: En Route	2: In Service	3: Returning	4: Commited	5: Special	6: Priority	7: Emergency
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route1	Route 1	TD-H9  Specific/APRS/Beacon Set	Enter the APRS Route 1 name	rstrip0	12513	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route1count	Route 1 Count	TD-H9  Specific/APRS/Beacon Set	Select the APRS Route 1 count value
+bits	12521:0 12521:1 12521:2 12521:3 12521:4 12521:5 12521:6 12521:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route2	Route 2	TD-H9  Specific/APRS/Beacon Set	Enter the APRS Route 2 name	rstrip0	12522	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route2count	Route 2 Count	TD-H9  Specific/APRS/Beacon Set	Select the APRS Route 2 count value
+bits	12530:0 12530:1 12530:2 12530:3 12530:4 12530:5 12530:6 12530:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_reportvoltage	Report Voltage	TD-H9  Specific/APRS/Beacon Set	Set to enable Voltage Reporting
+bits	12531:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportsats	Report Sats	TD-H9  Specific/APRS/Beacon Set	Set to enable Satalite Reporting
+bits	12532:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportmilage	Report Milage	TD-H9  Specific/APRS/Beacon Set	Set to enable Milage Reporting
+bits	12533:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_ptt_linkage	PTT Linkage	TD-H9  Specific/APRS/Beacon Type	Set to enable the APRS PTT linkage function
+bits	12534:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_timed_beacon	Timed Beacon	TD-H9  Specific/APRS/Beacon Type	Set to enable the APRS timed beacon function
+bits	12535:0
+opts	Off	On
+write	0 1
+read	0 1
+int	aprs_timing	Beacon Timing	TD-H9  Specific/APRS/Beacon Type	Set the APRS timed beacon interval in seconds	ul16	12536	1	65534
+choice	aprs_digifwdch	DIGI Forward CH	TD-H9  Specific/APRS/Relay Set	Select the Channel to use for DIGI Forward
+bits	12538:0 12538:1 12538:2 12538:3 12538:4 12538:5 12538:6 12538:7
+opts	CH-A	CH-B	CHA+CHB
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_digi1on	DIGI1 Enable	TD-H9  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 1
+bits	12539:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi1name	DIGI1 Name	TD-H9  Specific/APRS/Relay Set	Enter the Relay DIGI 1 Name	rstrip0	12540	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digi2on	DIGI2 Enable	TD-H9  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 2
+bits	12548:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi2name	DIGI2 Name	TD-H9  Specific/APRS/Relay Set	Enter the Relay DIGI 2 Name	rstrip0	12549	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digiwaitb4fwd	Wait before FWD	TD-H9  Specific/APRS/Relay Set	Select delay be for DIGI forwarding
+bits	12557:0 12557:1 12557:2 12557:3 12557:4 12557:5 12557:6 12557:7
+opts	0S	1S	2S	3S	4S	5S	6S	7S	8S	9S
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_remotepw	Remote Password	TD-H9  Specific/APRS/Relay Set	Enter the APRS DIGI Relay Remote Passwrod	rstrip0	12558	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_rxchan	APRS RX CH	TD-H9  Specific/APRS/Advanced Set	Select the APRS RX Channel
+bits	12566:0 12566:1 12566:2 12566:3 12566:4 12566:5 12566:6 12566:7
+opts	OFF	CH-A	CH-B
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_txchan	APRS TX CH	TD-H9  Specific/APRS/Advanced Set	Select the APRS TX Channel
+bits	12567:0 12567:1 12567:2 12567:3 12567:4 12567:5 12567:6 12567:7
+opts	CHA-Lock	CHB-Lock	CHA-Auto	CHB-Auto	CHA+CHB
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_pttprio	PTT Priority	TD-H9  Specific/APRS/Advanced Set	Select the APRS PTT Priority value
+bits	12568:0 12568:1 12568:2 12568:3 12568:4 12568:5 12568:6 12568:7
+opts	Call	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_rxautopop	RX Auto Popup	TD-H9  Specific/APRS/Advanced Set	Set to enable the RX Auto Popup function
+bits	12571:0
+opts	Off	On
+write	0 1
+read	0 1
+model	H
+choice	settings_squelch	Squelch Level	Basic Settings	Set the radio squelch Level.
+bits	3249:0 3249:1 3249:2 3249:3 3249:4 3249:5 3249:6 3249:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_voiceprompt	Voice Prompt	Basic Settings	Set if radio button presses and menu items are voice announced.
+bits	3241:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_keyautolock	Keypad Lock	Basic Settings	Set to have radio keypad automatically locked after a certian amount of time.
+bits	3241:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_beep	Beep	Basic Settings	Set to have radio keypad beep with each key press.
+bits	3241:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_voxgain	VOX Gain	Basic Settings	Set the VOX gain level.
+bits	3247:0 3247:1 3247:2
+opts	Off	1	2	3	4	5
+write	0 1 2 3 4 5
+read	0 1 2 3 4 5 -1 -1
+choice	settings_voxdelay	VOX Delay	Basic Settings	Set the VOX delay time.
+bits	3254:0 3254:1 3254:2 3254:3 3254:4 3254:5 3254:6 3254:7
+opts	1.0s	2.0s	3.0s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_txled	Screen Display-TX	Basic Settings	Set to have radio screen backlight display when TX is active.
+bits	3240:7
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_rxled	Screen Display-RX	Basic Settings	Set to have radio screen backlight display when RX is active.
+bits	3240:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_ligcon	Backlight Timer	Basic Settings	Set the how long the backlight stays on(s).
+bits	3253:0 3253:1 3253:2 3253:3 3253:4 3253:5 3253:6 3253:7
+opts	CONT	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tot	Time-Out Timer	Basic Settings	Set the amount of time that TX can be continuous before timing out(s).
+bits	3250:0 3250:1 3250:2 3250:3 3250:4 3250:5 3250:6 3250:7
+opts	Off	30s	60s	90s	120s	150s	180s	210s
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_rogerprompt	Roger Beep	Basic Settings	Set to have a roger beep sound at the end of TX.
+bits	3251:6 3251:7
+opts	Off	TONE1	TONE2
+write	0 1 2
+read	0 1 2 -1
+choice	settings_alarm	Alarm Mode	Basic Settings	Select the radio's Alarm Mode
+bits	3255:0
+opts	On Site	TX Alarm
+write	0 1
+read	0 1
+choice	settings_rptrtone	Repeater Tone	Basic Settings	Set the Tone used to open a repeater.
+bits	3242:4 3242:5
+opts	1000 Hz	1450 Hz	1750 Hz	2100 Hz
+write	0 1 2 3
+read	0 1 2 3
+choice	menu_lang	Language	Basic Settings	Set the radio menulanguage.
+bits	7984:0 7984:1 7984:2 7984:3 7984:4 7984:5 7984:6 7984:7
+opts	English	中文	Türkçe	Pусский	Deutsch	Española	Italiana	Française	แบบไทย
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_scanmode	Scan Mode	Scan	Set the scan resume mode.
+bits	3241:6 3241:7
+opts	TO	CO	SE
+write	0 1 2
+read	0 1 2 -1
+choice	menu_hangtime	Scan Hang Time	Scan	Set the scan resume mode timeout value(s).
+bits	7991:0 7991:1 7991:2 7991:3 7991:4 7991:5 7991:6 7991:7
+opts	0.5s	1.0s	1.5s	2.0s	2.5s	3.0s	3.5s	4.0s	4.5s	5.0s	5.5s	6.0s	6.5s	7.0s	7.5s	8.0s	8.5s	9.0s	9.5s	10.0s
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+int	menu_ranger_high	Freq Ranger Upper Limit	Scan	Set the VFO scan frequency ranger upper limit value(MHz).	ul16	7987	0	999
+int	menu_ranger_low	Freq Ranger Lower Limit	Scan	Set the VFO scan frequency ranger lower limit value(Mhz).	ul16	7989	0	999
+choice	settings_mode	Operating Mode	TD-H9-HAM  Specific	Set the Operating Mode of the radio. Operating Modes include HAM, GMRS or NORMAL (unlocked). Each mode has different frequency ranges and capibilities.
+bits	3240:3 3240:4
+opts	NORMAL	GMRS	HAM
+write	0 1 2
+read	0 1 2 -1
+choice	settings_mdfa	Display Type-A	TD-H9-HAM  Specific	Set how the A Channel will be displayed
+bits	3242:2
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_mdfb	Display Type-B	TD-H9-HAM  Specific	Set how the B Channel will be displayed
+bits	3243:4
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_dualwatch	Dual Watch	TD-H9-HAM  Specific	Set to put the radio in dual watch (aka 'SYNC') mode.
+bits	3242:6
+opts	Off	On
+write	1 0
+read	1 0
+choice	mic_gain	Mic Gain	TD-H9-HAM  Specific	Set the microphone gain level.
+bits	7976:0 7976:1 7976:2 7976:3 7976:4 7976:5 7976:6 7976:7
+opts	00	01	02	03	04	05	06	07	08	09
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	menu_display	Display Mode	TD-H9-HAM  Specific	Select the radio display mode
+bits	7985:0 7985:1 7985:2 7985:3 7985:4 7985:5 7985:6 7985:7
+opts	Single	Dual	Classic
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_talkaround	Talk Around	TD-H9-HAM  Specific	Set to put the radio in talk-around mode
+bits	12308:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	misc_callcode	Call Code	TD-H9-HAM  Specific	Set the radio-wide Call Code
+bits	12309:0 12309:1 12309:2 12309:3 12309:4 12309:5 12309:6 12309:7
+opts	1	2	3	4	5	6	7	8
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_pttdelay	PTT Delay	TD-H9-HAM  Specific	Set the PTT Delay to continue TX for the select time after the PTT is released
+bits	12307:0 12307:1 12307:2 12307:3 12307:4
+opts	100MS	200MS	300MS	400MS	500MS	600MS	700MS	800MS	900MS	1000MS	1100MS	1200MS	1300MS	1400MS	1500MS	1600MS	1700MS	1800MS	1900MS	2000MS	2100MS	2200MS	2300MS	2400MS	2500MS	2600MS	2700MS	2800MS	2900MS	3000MS
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 -1 -1
+choice	menu_color	Menu Color	TD-H9-HAM  Specific	Select radio menu text background color
+bits	7986:0 7986:1 7986:2 7986:3 7986:4 7986:5 7986:6 7986:7
+opts	Blue	Red	Green	Yellow	Purple	Orange	L. Blue	Cyan	Gray	D. Blue	L. Green	Brown	Pink	B. Red	G. Blue	L. Gray	LG. Blue	LB. Blue
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_brightness	Brightness	TD-H9-HAM  Specific	Set the radio display brightness.
+bits	3237:0 3237:1 3237:2 3237:3 3237:4 3237:5 3237:6 3237:7
+opts	1	2	3	4	5
+write	4 3 2 1 0
+read	4 3 2 1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_breathled	Breath LED	TD-H9-HAM  Specific	Set the Breath LED timing behavior.
+bits	3255:4 3255:5 3255:6
+opts	Off	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	settings_ponmsg	Power-On Message	TD-H9-HAM  Specific	Set what type of power-on message will be displayed.
+bits	3243:6 3243:7
+opts	Voltage	Message	Picture
+write	0 1 2
+read	0 1 2 -1
+str	poweron_msg_msg1	Power-On Message 1	TD-H9-HAM  Specific	Set the radio power-on message text for Line 1.	filter	7176	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg2	Power-On Message 2	TD-H9-HAM  Specific	Set the radio power-on message text for Line 2.	filter	7192	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg3	Power-On Message 3	TD-H9-HAM  Specific	Set the radio power-on message text for Line 3.	filter	7208	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	settings_save	Power Save	TD-H9-HAM  Specific	Set the battery Power Save mode.
+bits	3252:0 3252:1 3252:2 3252:3 3252:4 3252:5 3252:6 3252:7
+opts	Off	Level 1(1:1)	Level 2(1:2)	Level 3(1:3)	Level 4(1:4)
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tailclean	Squelch TAIL Elimination	TD-H9-HAM  Specific	Set to have the squelch tail removed from a transmission.
+bits	3247:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_kill	Kill	TD-H9-HAM  Specific	Clear to remove the radio from the 'Kill' State.
+bits	3247:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_stun	Stun	TD-H9-HAM  Specific	Clear to remove the radio from the 'Stun' State.
+bits	3247:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	button_ssidekey1	PF1 - Short Press	TD-H9-HAM  Specific	Select the action when the PF1 button is Short pressed.
+bits	3225:0 3225:1 3225:2 3225:3 3225:4 3225:5 3225:6 3225:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey1	PF1 - Long Press	TD-H9-HAM  Specific	Select the action when the PF1 button is Long pressed.
+bits	3228:0 3228:1 3228:2 3228:3 3228:4 3228:5 3228:6 3228:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ssidekey2	PF2 - Short Press	TD-H9-HAM  Specific	Select the action when the PF2 button is Short pressed.
+bits	3226:0 3226:1 3226:2 3226:3 3226:4 3226:5 3226:6 3226:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey2	PF2 - Long Press	TD-H9-HAM  Specific	Select the action when the PF2 button is Long pressed.
+bits	3229:0 3229:1 3229:2 3229:3 3229:4 3229:5 3229:6 3229:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_stopkey1	Top Button - Short Press	TD-H9-HAM  Specific	Select the action when the Top button is Short pressed.
+bits	3224:0 3224:1 3224:2 3224:3 3224:4 3224:5 3224:6 3224:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ltopkey1	Top Button - Long Press	TD-H9-HAM  Specific	Select the action when the Top button is Long pressed.
+bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tx200	200 TX	TD-H9-HAM  Specific	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9-HAM  Specific	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9-HAM  Specific	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	group_code	Group Code	TD-H9-HAM  Specific/DTMF	Set the radio DTMF Group Code.
+bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
+opts		Off	*	#	A	B	C	D
+write	0 255 14 15 10 11 12 13
+read	0 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 5 6 7 2 3 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1
+dtmf	id.code	ID Code	TD-H9-HAM  Specific/DTMF	Set the radio DTMF ID Code.
+dtmf	dtmf.0.code	DTMF-1	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-1 sequence.
+dtmf	dtmf.1.code	DTMF-2	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-2 sequence.
+dtmf	dtmf.2.code	DTMF-3	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-3 sequence.
+dtmf	dtmf.3.code	DTMF-4	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-4 sequence.
+dtmf	dtmf.4.code	DTMF-5	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-5 sequence.
+dtmf	dtmf.5.code	DTMF-6	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-6 sequence.
+dtmf	dtmf.6.code	DTMF-7	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-7 sequence.
+dtmf	dtmf.7.code	DTMF-8	TD-H9-HAM  Specific/DTMF	Set the code sequence for stored DTMF-8 sequence.
+dtmf	pttid.bot.code	PTT ID BOT	TD-H9-HAM  Specific/DTMF	Set the DTMF sequence for the 'BOT' PTT ID Code.
+dtmf	pttid.eot.code	PTT ID EOT	TD-H9-HAM  Specific/DTMF	Set the DTMF sequence for the 'EOT' PTT ID Code.
+dtmf	remote.stun.code	Stun Code	TD-H9-HAM  Specific/DTMF	Set the DTMF sequence for the remote radio 'stun' function.
+dtmf	remote.kill.code	Kill Code	TD-H9-HAM  Specific/DTMF	Set the DTMF sequence for the remote radio 'kill' function.
+choice	settings_dtmfst	DTMF Side Tones	TD-H9-HAM  Specific/DTMF	Set to make DTMF side tones audible.
+bits	3240:1
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfdecode	DTMF Decode	TD-H9-HAM  Specific/DTMF	Set to decode DTMF tones.
+bits	3232:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfautorst	DTMF Reset Time	TD-H9-HAM  Specific/DTMF	Set the DTMF auto reset timer value(s).
+bits	3233:0 3233:1
+opts	Off	5s	10s	15s
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfdecoderesp	DTMF Decoding Response	TD-H9-HAM  Specific/DTMF	Set the response when a DTMF sequence is decoded.
+bits	3234:0 3234:1
+opts	None	Ring	Callback	Ring+Callback
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfspeed	DTMF Speed	TD-H9-HAM  Specific/DTMF	Set the time duration each DTMF character of a sequence is transmitted(ms).
+bits	3235:0 3235:1 3235:2
+opts	80ms	90ms	100ms	110ms	120ms	130ms	140ms	150ms
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7
+choice	settings_aworkmode	Work Mode	TD-H9-HAM  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A channel Work Mode.
+bits	3242:0 3242:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_astep	Tuning Step	TD-H9-HAM  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A Tuning Step.
+bits	3248:4 3248:5 3248:6 3248:7
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_adefchan	Default Channel	TD-H9-HAM  Specific/VFO A/B Channel/VFO A Channel	Set the default A Channel Number.	u8	3244	1	199
+choice	settings_bworkmode	Work Mode	TD-H9-HAM  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B channel Work Mode.
+bits	3243:0 3243:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_bstep	Tuning Step	TD-H9-HAM  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B Tuning Step.
+bits	3248:0 3248:1 3248:2 3248:3
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_bdefchan	Default Channel	TD-H9-HAM  Specific/VFO A/B Channel/VFO B Channel	Set the default B Channel Number.	u8	3245	1	199
+choice	settings_fmworkmode	FM Workmode	TD-H9-HAM  Specific/FM Broadcast	Set the FM broadcast workmode.
+bits	3242:7
+opts	VFO	CH
+write	0 1
+read	0 1
+choice	settings_fmdefch	Default Channel	TD-H9-HAM  Specific/FM Broadcast	Set the default FM broadcast channel for 'CH' workmode.
+bits	3246:0 3246:1 3246:2 3246:3 3246:4 3246:5 3246:6 3246:7
+opts	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20	21	22	23	24	25
+write	1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+read	-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_fmrec	FM Interrupt	TD-H9-HAM  Specific/FM Broadcast	Set to allow radio RX to interrupt FM broadcast RX.
+bits	3242:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_on	BT On/Off	TD-H9-HAM  Specific/Bluetooth	Set the Bluetooth extended connectivity On/Off.
+bits	7977:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_mode	BT Mode	TD-H9-HAM  Specific/Bluetooth	Select the Bluetooth operation Mode
+bits	7978:0 7978:1 7978:2 7978:3 7978:4 7978:5 7978:6 7978:7
+opts	Receiver	Emitter
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odptt	OD PTT	TD-H9-HAM  Specific/Bluetooth	Select the Bluetooth OD PTT operation
+bits	7981:0 7981:1 7981:2 7981:3 7981:4 7981:5 7981:6 7981:7
+opts	OD	OD+Analog
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odmode	OD Mode	TD-H9-HAM  Specific/Bluetooth	Select the Bluetooth OD Mode
+bits	7982:0 7982:1 7982:2 7982:3 7982:4 7982:5 7982:6 7982:7
+opts	Local Mode	Forward Mode	Full Mode
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_micgain	BT Mic Gain	TD-H9-HAM  Specific/Bluetooth	Select the internal Bluetooth Mic Gain
+bits	7979:0 7979:1 7979:2 7979:3 7979:4 7979:5 7979:6 7979:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_spkgain	BT Spk Gain	TD-H9-HAM  Specific/Bluetooth	Select the internal Bluetooth Speaker Gain
+bits	7980:0 7980:1 7980:2 7980:3 7980:4 7980:5 7980:6 7980:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_on	SMS On/Off	TD-H9-HAM  Specific/SMS	Turn the SMS function On or Off
+bits	12317:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	sms_mode	SMS Mode	TD-H9-HAM  Specific/SMS	Set the SMS TX/RX Mode
+bits	12318:0 12318:1 12318:2 12318:3 12318:4 12318:5 12318:6 12318:7
+opts	RF	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_rxfilter	RX Filter	TD-H9-HAM  Specific/SMS	Set to enable the SMS RX Filter
+bits	12319:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_on	Morse On/Off	TD-H9-HAM  Specific/Morse	Turn the Morse Code function On or Off
+bits	12330:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_keytype	CW Key	TD-H9-HAM  Specific/Morse	Select the Morse CW Key type
+bits	12331:6 12331:7
+opts	Straight	Iambic
+write	0 1
+read	0 1 -1 -1
+choice	morse_speed	CW Speed	TD-H9-HAM  Specific/Morse	Select the Morse Code CW Speed in WPM
+bits	12330:1 12330:2 12330:3
+opts	5 WPM	8 WPM	12 WPM	18 WPM	24 WPM
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	morse_tone	CW Tone	TD-H9-HAM  Specific/Morse	Select the audible CW Tone to use with Morse Code
+bits	12330:4 12330:5 12330:6 12330:7
+opts	500 Hz	600 Hz	700 Hz	800 Hz	1000 Hz
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	morse_power	CW Power	TD-H9-HAM  Specific/Morse	Select Morse CW Power
+bits	12331:4 12331:5
+opts	Low Power	Middle Power	High Power
+write	0 1 2
+read	0 1 2 -1
+choice	morse_rxthresh	RX Threshold	TD-H9-HAM  Specific/Morse	Select the Morse Code RX sensitivity threshold
+bits	12331:0 12331:1 12331:2 12331:3
+opts	Weak	Med-Weak	Medium	Med-Str	Strong
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_on	GPS On/Off	TD-H9-HAM  Specific/GNSS	Turn the GNSS GPS function On or Off
+bits	12398:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	gnss_gpspos	Position	TD-H9-HAM  Specific/GNSS	Set the GPS coordinate display format
+bits	12399:0 12399:1 12399:2 12399:3 12399:4 12399:5 12399:6 12399:7
+opts	Deg	Deg.min	Deg.min.s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpstz	Time Zone	TD-H9-HAM  Specific/GNSS	Select the GPS tinezone offset value for 'local' time
+bits	12400:0 12400:1 12400:2 12400:3 12400:4 12400:5 12400:6 12400:7
+opts	UTC-12	UTC-11	UTC-10	UTC-9	UTC-8	UTC-7	UTC-6	UTC-5	UTC-4	UTC-3	UTC-2	UTC-1	UTC+0	UTC+1	UTC+2	UTC+3	UTC+4	UTC+5	UTC+6	UTC+7	UTC+8	UTC+9	UTC+10	UTC+11	UTC+12
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsspeed	Speed Unit	TD-H9-HAM  Specific/GNSS	Select the GPS Speed display Unit
+bits	12401:0 12401:1 12401:2 12401:3 12401:4 12401:5 12401:6 12401:7
+opts	Km/h	Knot	m/s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsdist	Distance Unit	TD-H9-HAM  Specific/GNSS	Select the GPS Distance display Unit
+bits	12402:0 12402:1 12402:2 12402:3 12402:4 12402:5 12402:6 12402:7
+opts	Km	Sea	Mile
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsalt	Altitude Unit	TD-H9-HAM  Specific/GNSS	Select the GPS Altitude display Unit
+bits	12403:0 12403:1 12403:2 12403:3 12403:4 12403:5 12403:6 12403:7
+opts	M	Ft
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+latlon	gnss.fixlon.lon	Fix Lon	TD-H9-HAM  Specific/GNSS	Set the GPS Fixed Longitude in decimal degrees. Negitive values indicate West Longitude
+latlon	gnss.fixlon.lat	Fix Lat	TD-H9-HAM  Specific/GNSS	Set the GPS Fixed Latitude in decial degrees. Negitive values indicate South Latitude
+alt	gnss.fixalt	Fix Alt	TD-H9-HAM  Specific/GNSS	Set the GPS Fixed Altitude in Feet
+choice	aprs_on	APRS Switch	TD-H9-HAM  Specific/APRS	Turn the APRS function On or Off
+bits	12420:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_gpssite	Site Type	TD-H9-HAM  Specific/APRS	Select the APRS site type
+bits	12419:0 12419:1 12419:2 12419:3 12419:4 12419:5 12419:6 12419:7
+opts	Fix Coord	GPS Coord
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_call	Call Sign	TD-H9-HAM  Specific/APRS/Beacon Set	Enter the APRS Call Sign	rstrip0	12421	6	0	1	6	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_ssid	SSID	TD-H9-HAM  Specific/APRS/Beacon Set	Set the APRS SSID value
+bits	12427:0 12427:1 12427:2 12427:3 12427:4 12427:5 12427:6 12427:7
+opts	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_ssidsymbol	SSID Symbol	TD-H9-HAM  Specific/APRS/Beacon Set	Set the APRS SSID Symbol value
+bits	12428:0 12428:1 12428:2 12428:3 12428:4 12428:5 12428:6 12428:7
+opts	/ (Primary Table)	\\ (Alternate Table)
+write	47 92
+read	-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_custinfo	Custom Info	TD-H9-HAM  Specific/APRS/Beacon Set	Enter the APRS Beacon Custom Info	rstrip0	12445	64	0	0	64	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_icon	Icon Settings	TD-H9-HAM  Specific/APRS/Beacon Set	Set the APRS Icon
+bits	12510:0 12510:1 12510:2 12510:3 12510:4 12510:5 12510:6 12510:7
+opts	! Police	" Rain Cloud	# Digi	$ Phone	% DX Cluster	& Gateway	' Aircraft	( Cloudy	) Gas Station	* Snow	+ Red Cross	, Boy Scout	- House QTH	. X	/ Dot	0 Circle	1 Circle	2 Circle	3 Circle	4 Circle	5 Circle	6 Circle	7 Circle	8 Circle	9 Circle	: Fire	; Campground	< Motorcycle	= Railroad	> Car	? Server	@ Hurricane	A Aid Station	B BBS	C Canoe	D Eyeball	E Horse	F Fire Truck	G Glider	H Hospital	I IOTA	J Jeep	K School	L Laptop	M Mic-E	N Node	O Balloon	P Police	Q Earthuake	R Restaurant	S Shuttle	T SSTV	U Bus	V ATV	W WX Station	X Helicopter	Y Yacht	Z Shelter	[ Human	\\ Triangle	] PBBS	^ Aircraft	_ WX Site	` Dish Antenna	a Ambulance	b Bike	c Incident	d Fire Dept	e Horse	f Fire Truck	g Glider	h Hospital	i Island	j Jeep	k Truck	l Laptop	m Mic-E	n Node	o EOC	p Dog	q Grid Square	r Repeater	s Ship	t Tornado	u Truck	v Van	w Water Station	x X-Aprs	y House	z Shelter	{ Fog	| Stream	] Snow Shower	~ TNC Stream
+opts2	! Emergency	" Rain	# Digi	$ Bank	% Power Plant	& Diamond	' Crash Site	( Storm	) Gas	* Snowflake	+ Church	, Girl Scout	- House	. Ambiguous	/ Waypoint	0 Circle 0	1 Circle 1	2 Circle 2	3 Circle 3	4 Circle 4	5 Circle 5	6 Circle 6	7 Circle 7	8 Circle 8	9 Circle 9	: Hail	; Park	< Advisory	= Overlay	> Car (Side)	? Info Kiosk	@ Hurricane	A Box	B Blowing Snow	C Coast Guard	D Drizzle	E Smoke	F Freezing Rain	G Snow Shower	H Haze	I Rain Shower	J Lightning	K Kenwood	L Lighthouse	M Maars	N Navigation	O Rocket	P Parking	Q Quake	R Restaurant	S Satellite	T Thunderstorm	U Sunny	V VORTAC	W NWS Site	X Pharmacy	Y Radios	Z Hot	[ Humid	\\ Rain	] PBBS	^ Aircraft	_ Weather Site	` Dish	a Automobile	b Blowing Dust	c Civil Defense	d DX Spot	e Sleet	f Funnel Cloud	g Gale	h Store	i HAM Store	j WorkZone	k SUV	l Area	m Mist	n Network	o Balloon	p Police	q TBD	r Restrooms	s Ship	t Truck Stop	u Truck	v Van	w Flooding	x Wreck	y Skywarn	z Shelter	{ Fog	| TNC	] Snow	~ TNC
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_micestart	MIC-E Start	TD-H9-HAM  Specific/APRS/Beacon Set	Set to enable MIC-E at Start
+bits	12511:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_mictype	MIC Type	TD-H9-HAM  Specific/APRS/Beacon Set	Set the MIC Type
+bits	12512:0 12512:1 12512:2 12512:3 12512:4 12512:5 12512:6 12512:7
+opts	0: Off Duty	1: En Route	2: In Service	3: Returning	4: Commited	5: Special	6: Priority	7: Emergency
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route1	Route 1	TD-H9-HAM  Specific/APRS/Beacon Set	Enter the APRS Route 1 name	rstrip0	12513	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route1count	Route 1 Count	TD-H9-HAM  Specific/APRS/Beacon Set	Select the APRS Route 1 count value
+bits	12521:0 12521:1 12521:2 12521:3 12521:4 12521:5 12521:6 12521:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route2	Route 2	TD-H9-HAM  Specific/APRS/Beacon Set	Enter the APRS Route 2 name	rstrip0	12522	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route2count	Route 2 Count	TD-H9-HAM  Specific/APRS/Beacon Set	Select the APRS Route 2 count value
+bits	12530:0 12530:1 12530:2 12530:3 12530:4 12530:5 12530:6 12530:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_reportvoltage	Report Voltage	TD-H9-HAM  Specific/APRS/Beacon Set	Set to enable Voltage Reporting
+bits	12531:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportsats	Report Sats	TD-H9-HAM  Specific/APRS/Beacon Set	Set to enable Satalite Reporting
+bits	12532:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportmilage	Report Milage	TD-H9-HAM  Specific/APRS/Beacon Set	Set to enable Milage Reporting
+bits	12533:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_ptt_linkage	PTT Linkage	TD-H9-HAM  Specific/APRS/Beacon Type	Set to enable the APRS PTT linkage function
+bits	12534:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_timed_beacon	Timed Beacon	TD-H9-HAM  Specific/APRS/Beacon Type	Set to enable the APRS timed beacon function
+bits	12535:0
+opts	Off	On
+write	0 1
+read	0 1
+int	aprs_timing	Beacon Timing	TD-H9-HAM  Specific/APRS/Beacon Type	Set the APRS timed beacon interval in seconds	ul16	12536	1	65534
+choice	aprs_digifwdch	DIGI Forward CH	TD-H9-HAM  Specific/APRS/Relay Set	Select the Channel to use for DIGI Forward
+bits	12538:0 12538:1 12538:2 12538:3 12538:4 12538:5 12538:6 12538:7
+opts	CH-A	CH-B	CHA+CHB
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_digi1on	DIGI1 Enable	TD-H9-HAM  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 1
+bits	12539:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi1name	DIGI1 Name	TD-H9-HAM  Specific/APRS/Relay Set	Enter the Relay DIGI 1 Name	rstrip0	12540	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digi2on	DIGI2 Enable	TD-H9-HAM  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 2
+bits	12548:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi2name	DIGI2 Name	TD-H9-HAM  Specific/APRS/Relay Set	Enter the Relay DIGI 2 Name	rstrip0	12549	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digiwaitb4fwd	Wait before FWD	TD-H9-HAM  Specific/APRS/Relay Set	Select delay be for DIGI forwarding
+bits	12557:0 12557:1 12557:2 12557:3 12557:4 12557:5 12557:6 12557:7
+opts	0S	1S	2S	3S	4S	5S	6S	7S	8S	9S
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_remotepw	Remote Password	TD-H9-HAM  Specific/APRS/Relay Set	Enter the APRS DIGI Relay Remote Passwrod	rstrip0	12558	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_rxchan	APRS RX CH	TD-H9-HAM  Specific/APRS/Advanced Set	Select the APRS RX Channel
+bits	12566:0 12566:1 12566:2 12566:3 12566:4 12566:5 12566:6 12566:7
+opts	OFF	CH-A	CH-B
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_txchan	APRS TX CH	TD-H9-HAM  Specific/APRS/Advanced Set	Select the APRS TX Channel
+bits	12567:0 12567:1 12567:2 12567:3 12567:4 12567:5 12567:6 12567:7
+opts	CHA-Lock	CHB-Lock	CHA-Auto	CHB-Auto	CHA+CHB
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_pttprio	PTT Priority	TD-H9-HAM  Specific/APRS/Advanced Set	Select the APRS PTT Priority value
+bits	12568:0 12568:1 12568:2 12568:3 12568:4 12568:5 12568:6 12568:7
+opts	Call	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_rxautopop	RX Auto Popup	TD-H9-HAM  Specific/APRS/Advanced Set	Set to enable the RX Auto Popup function
+bits	12571:0
+opts	Off	On
+write	0 1
+read	0 1
+model	G
+choice	settings_squelch	Squelch Level	Basic Settings	Set the radio squelch Level.
+bits	3249:0 3249:1 3249:2 3249:3 3249:4 3249:5 3249:6 3249:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_voiceprompt	Voice Prompt	Basic Settings	Set if radio button presses and menu items are voice announced.
+bits	3241:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_keyautolock	Keypad Lock	Basic Settings	Set to have radio keypad automatically locked after a certian amount of time.
+bits	3241:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_beep	Beep	Basic Settings	Set to have radio keypad beep with each key press.
+bits	3241:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_voxgain	VOX Gain	Basic Settings	Set the VOX gain level.
+bits	3247:0 3247:1 3247:2
+opts	Off	1	2	3	4	5
+write	0 1 2 3 4 5
+read	0 1 2 3 4 5 -1 -1
+choice	settings_voxdelay	VOX Delay	Basic Settings	Set the VOX delay time.
+bits	3254:0 3254:1 3254:2 3254:3 3254:4 3254:5 3254:6 3254:7
+opts	1.0s	2.0s	3.0s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_txled	Screen Display-TX	Basic Settings	Set to have radio screen backlight display when TX is active.
+bits	3240:7
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_rxled	Screen Display-RX	Basic Settings	Set to have radio screen backlight display when RX is active.
+bits	3240:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_ligcon	Backlight Timer	Basic Settings	Set the how long the backlight stays on(s).
+bits	3253:0 3253:1 3253:2 3253:3 3253:4 3253:5 3253:6 3253:7
+opts	CONT	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tot	Time-Out Timer	Basic Settings	Set the amount of time that TX can be continuous before timing out(s).
+bits	3250:0 3250:1 3250:2 3250:3 3250:4 3250:5 3250:6 3250:7
+opts	Off	30s	60s	90s	120s	150s	180s	210s
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_rogerprompt	Roger Beep	Basic Settings	Set to have a roger beep sound at the end of TX.
+bits	3251:6 3251:7
+opts	Off	TONE1	TONE2
+write	0 1 2
+read	0 1 2 -1
+choice	settings_alarm	Alarm Mode	Basic Settings	Select the radio's Alarm Mode
+bits	3255:0
+opts	On Site	TX Alarm
+write	0 1
+read	0 1
+choice	settings_rptrtone	Repeater Tone	Basic Settings	Set the Tone used to open a repeater.
+bits	3242:4 3242:5
+opts	1000 Hz	1450 Hz	1750 Hz	2100 Hz
+write	0 1 2 3
+read	0 1 2 3
+choice	menu_lang	Language	Basic Settings	Set the radio menulanguage.
+bits	7984:0 7984:1 7984:2 7984:3 7984:4 7984:5 7984:6 7984:7
+opts	English	中文	Türkçe	Pусский	Deutsch	Española	Italiana	Française	แบบไทย
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_scanmode	Scan Mode	Scan	Set the scan resume mode.
+bits	3241:6 3241:7
+opts	TO	CO	SE
+write	0 1 2
+read	0 1 2 -1
+choice	menu_hangtime	Scan Hang Time	Scan	Set the scan resume mode timeout value(s).
+bits	7991:0 7991:1 7991:2 7991:3 7991:4 7991:5 7991:6 7991:7
+opts	0.5s	1.0s	1.5s	2.0s	2.5s	3.0s	3.5s	4.0s	4.5s	5.0s	5.5s	6.0s	6.5s	7.0s	7.5s	8.0s	8.5s	9.0s	9.5s	10.0s
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+int	menu_ranger_high	Freq Ranger Upper Limit	Scan	Set the VFO scan frequency ranger upper limit value(MHz).	ul16	7987	0	999
+int	menu_ranger_low	Freq Ranger Lower Limit	Scan	Set the VFO scan frequency ranger lower limit value(Mhz).	ul16	7989	0	999
+choice	settings_mode	Operating Mode	TD-H9-GMRS  Specific	Set the Operating Mode of the radio. Operating Modes include HAM, GMRS or NORMAL (unlocked). Each mode has different frequency ranges and capibilities.
+bits	3240:3 3240:4
+opts	NORMAL	GMRS	HAM
+write	0 1 2
+read	0 1 2 -1
+choice	settings_mdfa	Display Type-A	TD-H9-GMRS  Specific	Set how the A Channel will be displayed
+bits	3242:2
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_mdfb	Display Type-B	TD-H9-GMRS  Specific	Set how the B Channel will be displayed
+bits	3243:4
+opts	Freq + Number	Name + Number
+write	0 1
+read	0 1
+choice	settings_dualwatch	Dual Watch	TD-H9-GMRS  Specific	Set to put the radio in dual watch (aka 'SYNC') mode.
+bits	3242:6
+opts	Off	On
+write	1 0
+read	1 0
+choice	mic_gain	Mic Gain	TD-H9-GMRS  Specific	Set the microphone gain level.
+bits	7976:0 7976:1 7976:2 7976:3 7976:4 7976:5 7976:6 7976:7
+opts	00	01	02	03	04	05	06	07	08	09
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	menu_display	Display Mode	TD-H9-GMRS  Specific	Select the radio display mode
+bits	7985:0 7985:1 7985:2 7985:3 7985:4 7985:5 7985:6 7985:7
+opts	Single	Dual	Classic
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_talkaround	Talk Around	TD-H9-GMRS  Specific	Set to put the radio in talk-around mode
+bits	12308:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	misc_callcode	Call Code	TD-H9-GMRS  Specific	Set the radio-wide Call Code
+bits	12309:0 12309:1 12309:2 12309:3 12309:4 12309:5 12309:6 12309:7
+opts	1	2	3	4	5	6	7	8
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	misc_pttdelay	PTT Delay	TD-H9-GMRS  Specific	Set the PTT Delay to continue TX for the select time after the PTT is released
+bits	12307:0 12307:1 12307:2 12307:3 12307:4
+opts	100MS	200MS	300MS	400MS	500MS	600MS	700MS	800MS	900MS	1000MS	1100MS	1200MS	1300MS	1400MS	1500MS	1600MS	1700MS	1800MS	1900MS	2000MS	2100MS	2200MS	2300MS	2400MS	2500MS	2600MS	2700MS	2800MS	2900MS	3000MS
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 -1 -1
+choice	menu_color	Menu Color	TD-H9-GMRS  Specific	Select radio menu text background color
+bits	7986:0 7986:1 7986:2 7986:3 7986:4 7986:5 7986:6 7986:7
+opts	Blue	Red	Green	Yellow	Purple	Orange	L. Blue	Cyan	Gray	D. Blue	L. Green	Brown	Pink	B. Red	G. Blue	L. Gray	LG. Blue	LB. Blue
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_brightness	Brightness	TD-H9-GMRS  Specific	Set the radio display brightness.
+bits	3237:0 3237:1 3237:2 3237:3 3237:4 3237:5 3237:6 3237:7
+opts	1	2	3	4	5
+write	4 3 2 1 0
+read	4 3 2 1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_breathled	Breath LED	TD-H9-GMRS  Specific	Set the Breath LED timing behavior.
+bits	3255:4 3255:5 3255:6
+opts	Off	5s	10s	15s	30s
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	settings_ponmsg	Power-On Message	TD-H9-GMRS  Specific	Set what type of power-on message will be displayed.
+bits	3243:6 3243:7
+opts	Voltage	Message	Picture
+write	0 1 2
+read	0 1 2 -1
+str	poweron_msg_msg1	Power-On Message 1	TD-H9-GMRS  Specific	Set the radio power-on message text for Line 1.	filter	7176	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg2	Power-On Message 2	TD-H9-GMRS  Specific	Set the radio power-on message text for Line 2.	filter	7192	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+str	poweron_msg_msg3	Power-On Message 3	TD-H9-GMRS  Specific	Set the radio power-on message text for Line 3.	filter	7208	16	32	0	16	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	settings_save	Power Save	TD-H9-GMRS  Specific	Set the battery Power Save mode.
+bits	3252:0 3252:1 3252:2 3252:3 3252:4 3252:5 3252:6 3252:7
+opts	Off	Level 1(1:1)	Level 2(1:2)	Level 3(1:3)	Level 4(1:4)
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tailclean	Squelch TAIL Elimination	TD-H9-GMRS  Specific	Set to have the squelch tail removed from a transmission.
+bits	3247:6
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_kill	Kill	TD-H9-GMRS  Specific	Clear to remove the radio from the 'Kill' State.
+bits	3247:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_stun	Stun	TD-H9-GMRS  Specific	Clear to remove the radio from the 'Stun' State.
+bits	3247:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	button_ssidekey1	PF1 - Short Press	TD-H9-GMRS  Specific	Select the action when the PF1 button is Short pressed.
+bits	3225:0 3225:1 3225:2 3225:3 3225:4 3225:5 3225:6 3225:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey1	PF1 - Long Press	TD-H9-GMRS  Specific	Select the action when the PF1 button is Long pressed.
+bits	3228:0 3228:1 3228:2 3228:3 3228:4 3228:5 3228:6 3228:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ssidekey2	PF2 - Short Press	TD-H9-GMRS  Specific	Select the action when the PF2 button is Short pressed.
+bits	3226:0 3226:1 3226:2 3226:3 3226:4 3226:5 3226:6 3226:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_lsidekey2	PF2 - Long Press	TD-H9-GMRS  Specific	Select the action when the PF2 button is Long pressed.
+bits	3229:0 3229:1 3229:2 3229:3 3229:4 3229:5 3229:6 3229:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_stopkey1	Top Button - Short Press	TD-H9-GMRS  Specific	Select the action when the Top button is Short pressed.
+bits	3224:0 3224:1 3224:2 3224:3 3224:4 3224:5 3224:6 3224:7
+opts	None	FM Radio	GNSS SW	None	Tone	Alarm	Weather	PTT2	OD PTT
+write	0 1 2 0 4 5 6 7 8
+read	0 1 2 0 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	button_ltopkey1	Top Button - Long Press	TD-H9-GMRS  Specific	Select the action when the Top button is Long pressed.
+bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
+opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
+write	0 1 2 3 4 5 6
+read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_tx200	200 TX	TD-H9-GMRS  Specific	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9-GMRS  Specific	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9-GMRS  Specific	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
+choice	group_code	Group Code	TD-H9-GMRS  Specific/DTMF	Set the radio DTMF Group Code.
+bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
+opts		Off	*	#	A	B	C	D
+write	0 255 14 15 10 11 12 13
+read	0 -1 -1 -1 -1 -1 -1 -1 -1 -1 4 5 6 7 2 3 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1
+dtmf	id.code	ID Code	TD-H9-GMRS  Specific/DTMF	Set the radio DTMF ID Code.
+dtmf	dtmf.0.code	DTMF-1	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-1 sequence.
+dtmf	dtmf.1.code	DTMF-2	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-2 sequence.
+dtmf	dtmf.2.code	DTMF-3	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-3 sequence.
+dtmf	dtmf.3.code	DTMF-4	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-4 sequence.
+dtmf	dtmf.4.code	DTMF-5	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-5 sequence.
+dtmf	dtmf.5.code	DTMF-6	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-6 sequence.
+dtmf	dtmf.6.code	DTMF-7	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-7 sequence.
+dtmf	dtmf.7.code	DTMF-8	TD-H9-GMRS  Specific/DTMF	Set the code sequence for stored DTMF-8 sequence.
+dtmf	pttid.bot.code	PTT ID BOT	TD-H9-GMRS  Specific/DTMF	Set the DTMF sequence for the 'BOT' PTT ID Code.
+dtmf	pttid.eot.code	PTT ID EOT	TD-H9-GMRS  Specific/DTMF	Set the DTMF sequence for the 'EOT' PTT ID Code.
+dtmf	remote.stun.code	Stun Code	TD-H9-GMRS  Specific/DTMF	Set the DTMF sequence for the remote radio 'stun' function.
+dtmf	remote.kill.code	Kill Code	TD-H9-GMRS  Specific/DTMF	Set the DTMF sequence for the remote radio 'kill' function.
+choice	settings_dtmfst	DTMF Side Tones	TD-H9-GMRS  Specific/DTMF	Set to make DTMF side tones audible.
+bits	3240:1
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfdecode	DTMF Decode	TD-H9-GMRS  Specific/DTMF	Set to decode DTMF tones.
+bits	3232:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_dtmfautorst	DTMF Reset Time	TD-H9-GMRS  Specific/DTMF	Set the DTMF auto reset timer value(s).
+bits	3233:0 3233:1
+opts	Off	5s	10s	15s
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfdecoderesp	DTMF Decoding Response	TD-H9-GMRS  Specific/DTMF	Set the response when a DTMF sequence is decoded.
+bits	3234:0 3234:1
+opts	None	Ring	Callback	Ring+Callback
+write	0 1 2 3
+read	0 1 2 3
+choice	settings_dtmfspeed	DTMF Speed	TD-H9-GMRS  Specific/DTMF	Set the time duration each DTMF character of a sequence is transmitted(ms).
+bits	3235:0 3235:1 3235:2
+opts	80ms	90ms	100ms	110ms	120ms	130ms	140ms	150ms
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7
+choice	settings_aworkmode	Work Mode	TD-H9-GMRS  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A channel Work Mode.
+bits	3242:0 3242:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_astep	Tuning Step	TD-H9-GMRS  Specific/VFO A/B Channel/VFO A Channel	Set the VFO A Tuning Step.
+bits	3248:4 3248:5 3248:6 3248:7
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_adefchan	Default Channel	TD-H9-GMRS  Specific/VFO A/B Channel/VFO A Channel	Set the default A Channel Number.	u8	3244	1	199
+choice	settings_bworkmode	Work Mode	TD-H9-GMRS  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B channel Work Mode.
+bits	3243:0 3243:1
+opts	VFO	VFO+Channel	Channel
+write	0 1 2
+read	0 1 2 -1
+choice	settings_bstep	Tuning Step	TD-H9-GMRS  Specific/VFO A/B Channel/VFO B Channel	Set the VFO B Tuning Step.
+bits	3248:0 3248:1 3248:2 3248:3
+opts	2.5K	5K	6.25K	10K	12.5K	25K	50K	0.5K	8.33K
+write	0 1 2 3 4 5 6 7 8
+read	0 1 2 3 4 5 6 7 8 -1 -1 -1 -1 -1 -1 -1
+int	settings_bdefchan	Default Channel	TD-H9-GMRS  Specific/VFO A/B Channel/VFO B Channel	Set the default B Channel Number.	u8	3245	1	199
+choice	settings_fmworkmode	FM Workmode	TD-H9-GMRS  Specific/FM Broadcast	Set the FM broadcast workmode.
+bits	3242:7
+opts	VFO	CH
+write	0 1
+read	0 1
+choice	settings_fmdefch	Default Channel	TD-H9-GMRS  Specific/FM Broadcast	Set the default FM broadcast channel for 'CH' workmode.
+bits	3246:0 3246:1 3246:2 3246:3 3246:4 3246:5 3246:6 3246:7
+opts	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15	16	17	18	19	20	21	22	23	24	25
+write	1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25
+read	-1 0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	settings_fmrec	FM Interrupt	TD-H9-GMRS  Specific/FM Broadcast	Set to allow radio RX to interrupt FM broadcast RX.
+bits	3242:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_on	BT On/Off	TD-H9-GMRS  Specific/Bluetooth	Set the Bluetooth extended connectivity On/Off.
+bits	7977:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	bluetooth_mode	BT Mode	TD-H9-GMRS  Specific/Bluetooth	Select the Bluetooth operation Mode
+bits	7978:0 7978:1 7978:2 7978:3 7978:4 7978:5 7978:6 7978:7
+opts	Receiver	Emitter
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odptt	OD PTT	TD-H9-GMRS  Specific/Bluetooth	Select the Bluetooth OD PTT operation
+bits	7981:0 7981:1 7981:2 7981:3 7981:4 7981:5 7981:6 7981:7
+opts	OD	OD+Analog
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_odmode	OD Mode	TD-H9-GMRS  Specific/Bluetooth	Select the Bluetooth OD Mode
+bits	7982:0 7982:1 7982:2 7982:3 7982:4 7982:5 7982:6 7982:7
+opts	Local Mode	Forward Mode	Full Mode
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_micgain	BT Mic Gain	TD-H9-GMRS  Specific/Bluetooth	Select the internal Bluetooth Mic Gain
+bits	7979:0 7979:1 7979:2 7979:3 7979:4 7979:5 7979:6 7979:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	bluetooth_spkgain	BT Spk Gain	TD-H9-GMRS  Specific/Bluetooth	Select the internal Bluetooth Speaker Gain
+bits	7980:0 7980:1 7980:2 7980:3 7980:4 7980:5 7980:6 7980:7
+opts	Gain Level 1	Gain Level 2	Gain Level 3	Gain Level 4	Gain Level 5
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_on	SMS On/Off	TD-H9-GMRS  Specific/SMS	Turn the SMS function On or Off
+bits	12317:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	sms_mode	SMS Mode	TD-H9-GMRS  Specific/SMS	Set the SMS TX/RX Mode
+bits	12318:0 12318:1 12318:2 12318:3 12318:4 12318:5 12318:6 12318:7
+opts	RF	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	sms_rxfilter	RX Filter	TD-H9-GMRS  Specific/SMS	Set to enable the SMS RX Filter
+bits	12319:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_on	Morse On/Off	TD-H9-GMRS  Specific/Morse	Turn the Morse Code function On or Off
+bits	12330:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	morse_keytype	CW Key	TD-H9-GMRS  Specific/Morse	Select the Morse CW Key type
+bits	12331:6 12331:7
+opts	Straight	Iambic
+write	0 1
+read	0 1 -1 -1
+choice	morse_speed	CW Speed	TD-H9-GMRS  Specific/Morse	Select the Morse Code CW Speed in WPM
+bits	12330:1 12330:2 12330:3
+opts	5 WPM	8 WPM	12 WPM	18 WPM	24 WPM
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1
+choice	morse_tone	CW Tone	TD-H9-GMRS  Specific/Morse	Select the audible CW Tone to use with Morse Code
+bits	12330:4 12330:5 12330:6 12330:7
+opts	500 Hz	600 Hz	700 Hz	800 Hz	1000 Hz
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	morse_power	CW Power	TD-H9-GMRS  Specific/Morse	Select Morse CW Power
+bits	12331:4 12331:5
+opts	Low Power	Middle Power	High Power
+write	0 1 2
+read	0 1 2 -1
+choice	morse_rxthresh	RX Threshold	TD-H9-GMRS  Specific/Morse	Select the Morse Code RX sensitivity threshold
+bits	12331:0 12331:1 12331:2 12331:3
+opts	Weak	Med-Weak	Medium	Med-Str	Strong
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_on	GPS On/Off	TD-H9-GMRS  Specific/GNSS	Turn the GNSS GPS function On or Off
+bits	12398:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	gnss_gpspos	Position	TD-H9-GMRS  Specific/GNSS	Set the GPS coordinate display format
+bits	12399:0 12399:1 12399:2 12399:3 12399:4 12399:5 12399:6 12399:7
+opts	Deg	Deg.min	Deg.min.s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpstz	Time Zone	TD-H9-GMRS  Specific/GNSS	Select the GPS tinezone offset value for 'local' time
+bits	12400:0 12400:1 12400:2 12400:3 12400:4 12400:5 12400:6 12400:7
+opts	UTC-12	UTC-11	UTC-10	UTC-9	UTC-8	UTC-7	UTC-6	UTC-5	UTC-4	UTC-3	UTC-2	UTC-1	UTC+0	UTC+1	UTC+2	UTC+3	UTC+4	UTC+5	UTC+6	UTC+7	UTC+8	UTC+9	UTC+10	UTC+11	UTC+12
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsspeed	Speed Unit	TD-H9-GMRS  Specific/GNSS	Select the GPS Speed display Unit
+bits	12401:0 12401:1 12401:2 12401:3 12401:4 12401:5 12401:6 12401:7
+opts	Km/h	Knot	m/s
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsdist	Distance Unit	TD-H9-GMRS  Specific/GNSS	Select the GPS Distance display Unit
+bits	12402:0 12402:1 12402:2 12402:3 12402:4 12402:5 12402:6 12402:7
+opts	Km	Sea	Mile
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	gnss_gpsalt	Altitude Unit	TD-H9-GMRS  Specific/GNSS	Select the GPS Altitude display Unit
+bits	12403:0 12403:1 12403:2 12403:3 12403:4 12403:5 12403:6 12403:7
+opts	M	Ft
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+latlon	gnss.fixlon.lon	Fix Lon	TD-H9-GMRS  Specific/GNSS	Set the GPS Fixed Longitude in decimal degrees. Negitive values indicate West Longitude
+latlon	gnss.fixlon.lat	Fix Lat	TD-H9-GMRS  Specific/GNSS	Set the GPS Fixed Latitude in decial degrees. Negitive values indicate South Latitude
+alt	gnss.fixalt	Fix Alt	TD-H9-GMRS  Specific/GNSS	Set the GPS Fixed Altitude in Feet
+choice	aprs_on	APRS Switch	TD-H9-GMRS  Specific/APRS	Turn the APRS function On or Off
+bits	12420:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_gpssite	Site Type	TD-H9-GMRS  Specific/APRS	Select the APRS site type
+bits	12419:0 12419:1 12419:2 12419:3 12419:4 12419:5 12419:6 12419:7
+opts	Fix Coord	GPS Coord
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_call	Call Sign	TD-H9-GMRS  Specific/APRS/Beacon Set	Enter the APRS Call Sign	rstrip0	12421	6	0	1	6	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_ssid	SSID	TD-H9-GMRS  Specific/APRS/Beacon Set	Set the APRS SSID value
+bits	12427:0 12427:1 12427:2 12427:3 12427:4 12427:5 12427:6 12427:7
+opts	0	1	2	3	4	5	6	7	8	9	10	11	12	13	14	15
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_ssidsymbol	SSID Symbol	TD-H9-GMRS  Specific/APRS/Beacon Set	Set the APRS SSID Symbol value
+bits	12428:0 12428:1 12428:2 12428:3 12428:4 12428:5 12428:6 12428:7
+opts	/ (Primary Table)	\\ (Alternate Table)
+write	47 92
+read	-1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_custinfo	Custom Info	TD-H9-GMRS  Specific/APRS/Beacon Set	Enter the APRS Beacon Custom Info	rstrip0	12445	64	0	0	64	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_icon	Icon Settings	TD-H9-GMRS  Specific/APRS/Beacon Set	Set the APRS Icon
+bits	12510:0 12510:1 12510:2 12510:3 12510:4 12510:5 12510:6 12510:7
+opts	! Police	" Rain Cloud	# Digi	$ Phone	% DX Cluster	& Gateway	' Aircraft	( Cloudy	) Gas Station	* Snow	+ Red Cross	, Boy Scout	- House QTH	. X	/ Dot	0 Circle	1 Circle	2 Circle	3 Circle	4 Circle	5 Circle	6 Circle	7 Circle	8 Circle	9 Circle	: Fire	; Campground	< Motorcycle	= Railroad	> Car	? Server	@ Hurricane	A Aid Station	B BBS	C Canoe	D Eyeball	E Horse	F Fire Truck	G Glider	H Hospital	I IOTA	J Jeep	K School	L Laptop	M Mic-E	N Node	O Balloon	P Police	Q Earthuake	R Restaurant	S Shuttle	T SSTV	U Bus	V ATV	W WX Station	X Helicopter	Y Yacht	Z Shelter	[ Human	\\ Triangle	] PBBS	^ Aircraft	_ WX Site	` Dish Antenna	a Ambulance	b Bike	c Incident	d Fire Dept	e Horse	f Fire Truck	g Glider	h Hospital	i Island	j Jeep	k Truck	l Laptop	m Mic-E	n Node	o EOC	p Dog	q Grid Square	r Repeater	s Ship	t Tornado	u Truck	v Van	w Water Station	x X-Aprs	y House	z Shelter	{ Fog	| Stream	] Snow Shower	~ TNC Stream
+opts2	! Emergency	" Rain	# Digi	$ Bank	% Power Plant	& Diamond	' Crash Site	( Storm	) Gas	* Snowflake	+ Church	, Girl Scout	- House	. Ambiguous	/ Waypoint	0 Circle 0	1 Circle 1	2 Circle 2	3 Circle 3	4 Circle 4	5 Circle 5	6 Circle 6	7 Circle 7	8 Circle 8	9 Circle 9	: Hail	; Park	< Advisory	= Overlay	> Car (Side)	? Info Kiosk	@ Hurricane	A Box	B Blowing Snow	C Coast Guard	D Drizzle	E Smoke	F Freezing Rain	G Snow Shower	H Haze	I Rain Shower	J Lightning	K Kenwood	L Lighthouse	M Maars	N Navigation	O Rocket	P Parking	Q Quake	R Restaurant	S Satellite	T Thunderstorm	U Sunny	V VORTAC	W NWS Site	X Pharmacy	Y Radios	Z Hot	[ Humid	\\ Rain	] PBBS	^ Aircraft	_ Weather Site	` Dish	a Automobile	b Blowing Dust	c Civil Defense	d DX Spot	e Sleet	f Funnel Cloud	g Gale	h Store	i HAM Store	j WorkZone	k SUV	l Area	m Mist	n Network	o Balloon	p Police	q TBD	r Restrooms	s Ship	t Truck Stop	u Truck	v Van	w Flooding	x Wreck	y Skywarn	z Shelter	{ Fog	| TNC	] Snow	~ TNC
+write	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93
+read	0 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_micestart	MIC-E Start	TD-H9-GMRS  Specific/APRS/Beacon Set	Set to enable MIC-E at Start
+bits	12511:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_mictype	MIC Type	TD-H9-GMRS  Specific/APRS/Beacon Set	Set the MIC Type
+bits	12512:0 12512:1 12512:2 12512:3 12512:4 12512:5 12512:6 12512:7
+opts	0: Off Duty	1: En Route	2: In Service	3: Returning	4: Commited	5: Special	6: Priority	7: Emergency
+write	0 1 2 3 4 5 6 7
+read	0 1 2 3 4 5 6 7 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route1	Route 1	TD-H9-GMRS  Specific/APRS/Beacon Set	Enter the APRS Route 1 name	rstrip0	12513	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route1count	Route 1 Count	TD-H9-GMRS  Specific/APRS/Beacon Set	Select the APRS Route 1 count value
+bits	12521:0 12521:1 12521:2 12521:3 12521:4 12521:5 12521:6 12521:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_route2	Route 2	TD-H9-GMRS  Specific/APRS/Beacon Set	Enter the APRS Route 2 name	rstrip0	12522	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_route2count	Route 2 Count	TD-H9-GMRS  Specific/APRS/Beacon Set	Select the APRS Route 2 count value
+bits	12530:0 12530:1 12530:2 12530:3 12530:4 12530:5 12530:6 12530:7
+opts	0	1	2	3	4	5	6	7	8	9
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_reportvoltage	Report Voltage	TD-H9-GMRS  Specific/APRS/Beacon Set	Set to enable Voltage Reporting
+bits	12531:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportsats	Report Sats	TD-H9-GMRS  Specific/APRS/Beacon Set	Set to enable Satalite Reporting
+bits	12532:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_reportmilage	Report Milage	TD-H9-GMRS  Specific/APRS/Beacon Set	Set to enable Milage Reporting
+bits	12533:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_ptt_linkage	PTT Linkage	TD-H9-GMRS  Specific/APRS/Beacon Type	Set to enable the APRS PTT linkage function
+bits	12534:0
+opts	Off	On
+write	0 1
+read	0 1
+choice	aprs_timed_beacon	Timed Beacon	TD-H9-GMRS  Specific/APRS/Beacon Type	Set to enable the APRS timed beacon function
+bits	12535:0
+opts	Off	On
+write	0 1
+read	0 1
+int	aprs_timing	Beacon Timing	TD-H9-GMRS  Specific/APRS/Beacon Type	Set the APRS timed beacon interval in seconds	ul16	12536	1	65534
+choice	aprs_digifwdch	DIGI Forward CH	TD-H9-GMRS  Specific/APRS/Relay Set	Select the Channel to use for DIGI Forward
+bits	12538:0 12538:1 12538:2 12538:3 12538:4 12538:5 12538:6 12538:7
+opts	CH-A	CH-B	CHA+CHB
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_digi1on	DIGI1 Enable	TD-H9-GMRS  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 1
+bits	12539:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi1name	DIGI1 Name	TD-H9-GMRS  Specific/APRS/Relay Set	Enter the Relay DIGI 1 Name	rstrip0	12540	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digi2on	DIGI2 Enable	TD-H9-GMRS  Specific/APRS/Relay Set	Set to enable APRS relay on DIGI 2
+bits	12548:0
+opts	Off	On
+write	0 1
+read	0 1
+str	aprs_digi2name	DIGI2 Name	TD-H9-GMRS  Specific/APRS/Relay Set	Enter the Relay DIGI 2 Name	rstrip0	12549	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_digiwaitb4fwd	Wait before FWD	TD-H9-GMRS  Specific/APRS/Relay Set	Select delay be for DIGI forwarding
+bits	12557:0 12557:1 12557:2 12557:3 12557:4 12557:5 12557:6 12557:7
+opts	0S	1S	2S	3S	4S	5S	6S	7S	8S	9S
+write	0 1 2 3 4 5 6 7 8 9
+read	0 1 2 3 4 5 6 7 8 9 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+str	aprs_remotepw	Remote Password	TD-H9-GMRS  Specific/APRS/Relay Set	Enter the APRS DIGI Relay Remote Passwrod	rstrip0	12558	8	0	1	8	 !"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~
+choice	aprs_rxchan	APRS RX CH	TD-H9-GMRS  Specific/APRS/Advanced Set	Select the APRS RX Channel
+bits	12566:0 12566:1 12566:2 12566:3 12566:4 12566:5 12566:6 12566:7
+opts	OFF	CH-A	CH-B
+write	0 1 2
+read	0 1 2 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_txchan	APRS TX CH	TD-H9-GMRS  Specific/APRS/Advanced Set	Select the APRS TX Channel
+bits	12567:0 12567:1 12567:2 12567:3 12567:4 12567:5 12567:6 12567:7
+opts	CHA-Lock	CHB-Lock	CHA-Auto	CHB-Auto	CHA+CHB
+write	0 1 2 3 4
+read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_pttprio	PTT Priority	TD-H9-GMRS  Specific/APRS/Advanced Set	Select the APRS PTT Priority value
+bits	12568:0 12568:1 12568:2 12568:3 12568:4 12568:5 12568:6 12568:7
+opts	Call	APRS
+write	0 1
+read	0 1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+choice	aprs_rxautopop	RX Auto Popup	TD-H9-GMRS  Specific/APRS/Advanced Set	Set to enable the RX Auto Popup function
+bits	12571:0
+opts	Off	On
+write	0 1
+read	0 1

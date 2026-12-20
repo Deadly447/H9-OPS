@@ -563,6 +563,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             case BULLETINS: res = R.drawable.ic_sc_bulletins; break;
             case RECORD: res = R.drawable.ic_sc_record; break;
             case OVERLAYS: res = R.drawable.ic_sc_overlays; break;
+            case PROGRAM: res = R.drawable.ic_sc_program; break;
             default: res = R.drawable.ic_sc_mapfile; break;
         }
         android.graphics.drawable.Drawable d = getDrawable(res);
@@ -584,6 +585,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             case RECORD: toggleTrack(); break;
             case MAP_FILE: mapFileDialog(); break;
             case OVERLAYS: overlaysDialog(); break;
+            case PROGRAM: openProgrammer(); break;
         }
     }
 
@@ -1021,6 +1023,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     @Override
     protected void onActivityResult(int req, int result, Intent data) {
         super.onActivityResult(req, result, data);
+        if (programmer != null && programmer.onResult(req, result, data)) return;
         if (result != RESULT_OK || data == null || data.getData() == null) return;
         if (req == REQ_MAP_FILE) { importMap(data.getData(), false); return; }
         if (req == REQ_TERRAIN_FILE) { importMap(data.getData(), true); return; }
@@ -3033,6 +3036,14 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         ClipboardManager cm = (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
         if (cm != null) cm.setPrimaryClip(ClipData.newPlainText("APRS", s));
         if (Build.VERSION.SDK_INT < 33) toast("Copied");
+    }
+
+    /** The radio programmer (kept while the app runs, so edits survive closing the page). */
+    private Programmer programmer;
+
+    private void openProgrammer() {
+        if (programmer == null) programmer = new Programmer(this, repo);
+        programmer.show();
     }
 
     void toast(String s) {

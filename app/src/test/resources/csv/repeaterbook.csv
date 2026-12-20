@@ -1,0 +1,7 @@
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,DtcsCode,DtcsPolarity,Mode,TStep,Skip,Comment,URCALL,RPT1CALL,RPT2CALL
+0,W0ABC,146.940000,-,0.600000,Tone,100.0,100.0,023,NN,FM,5.00,,Example City Example County Rptr,,,
+1,K0XYZ,147.195000,+,0.600000,TSQL,131.8,131.8,023,NN,FM,5.00,,Example Town,,,
+2,N0CALL,444.925000,+,5.000000,DTCS,88.5,88.5,047,NN,FM,5.00,,Example Hill,,,
+3,KD0AAA,443.300000,+,5.000000,,88.5,88.5,023,NN,NFM,5.00,,Example Valley,,,
+4,WB0BBB,145.310000,-,0.600000,Tone,186.2,186.2,023,NN,FM,5.00,,Example Ridge,,,
+5,KE0CCC,224.560000,-,1.600000,Tone,100.0,100.0,023,NN,FM,5.00,,Example 220,,,

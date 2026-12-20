@@ -26,7 +26,8 @@ public final class Shortcuts {
         BULLETINS("Bulletins", "Bulletins…", false),
         RECORD("Record", "Record track", false),
         MAP_FILE("Map file", "Map file…", false),
-        OVERLAYS("Overlays", "Map overlays…", false);
+        OVERLAYS("Overlays", "Map overlays…", false),
+        PROGRAM("Program", "Program radio…", false);
 
         /** Short label for a row button; the longer one for the ⋮ menu and the settings list. */
         public final String label, menuLabel;

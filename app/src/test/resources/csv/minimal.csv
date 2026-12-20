@@ -1,0 +1,4 @@
+Location,Name,Frequency,Duplex,Offset,Tone,rToneFreq
+1,MIN1,146.940000,-,0.600000,Tone,100.0
+2,MIN2,147.000000,+,0.600000,TSQL,141.3
+3,MIN3,446.000000,,0.000000,,88.5

@@ -13,7 +13,8 @@ public class ShortcutsTest {
         Shortcuts s = new Shortcuts();
         assertEquals(Arrays.asList(Shortcuts.Item.STATIONS, Shortcuts.Item.MESSAGES, Shortcuts.Item.LOG, Shortcuts.Item.MAP), s.row(0));
         assertEquals(Arrays.asList(Shortcuts.Item.WEATHER, Shortcuts.Item.TRACKS, Shortcuts.Item.OBJECTS, Shortcuts.Item.ALERTS), s.row(1));
-        assertEquals(Arrays.asList(Shortcuts.Item.BULLETINS, Shortcuts.Item.RECORD, Shortcuts.Item.MAP_FILE, Shortcuts.Item.OVERLAYS), s.menu());
+        assertEquals(Arrays.asList(Shortcuts.Item.BULLETINS, Shortcuts.Item.RECORD, Shortcuts.Item.MAP_FILE, Shortcuts.Item.OVERLAYS,
+                Shortcuts.Item.PROGRAM), s.menu());
         assertEquals("Row 1", Shortcuts.place(3));
         assertEquals("Row 2", Shortcuts.place(4));
         assertEquals("⋮ menu", Shortcuts.place(8));
@@ -26,7 +27,7 @@ public class ShortcutsTest {
         assertEquals(Shortcuts.Item.BULLETINS, s.row(1).get(3));
         assertEquals(Shortcuts.Item.ALERTS, s.menu().get(0));
         assertFalse(s.move(0, -1));          // nothing above the first
-        assertFalse(s.move(11, 1));          // nothing below the last
+        assertFalse(s.move(12, 1));          // nothing below the last
         s.reset();
         assertEquals(new Shortcuts().save(), s.save());
     }

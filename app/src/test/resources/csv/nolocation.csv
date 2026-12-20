@@ -1,0 +1,5 @@
+Name,Frequency,Duplex,Offset,Tone,rToneFreq,cToneFreq,Mode
+NL1,146.520000,,0,,88.5,88.5,FM
+NL2,462.562500,,0,TSQL,88.5,141.3,NFM
+NL3,146.940000,-,0.6,Tone,100.0,100.0,FM
+NL4,162.550000,,0,,88.5,88.5,NFM

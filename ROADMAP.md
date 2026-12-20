@@ -130,18 +130,17 @@ would fit H9 OPS IS.
       protocol on service AE30 (stock did it on TIDRADIO's phone-app service, which P2 replaced
       with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on
       a radio; PocketCHIRP reads with it.
-- [ ] **A programmer in H9 OPS:** read, back up, edit channels and write the radio from the
-      app over Bluetooth (P2.5), or USB. Being built and tested separately first: reading and
-      writing channels work on a radio; CHIRP CSV import (route lists, RepeaterBook) and every
-      radio setting CHIRP has are in testing, both checked against CHIRP itself. Over USB some
-      phones (Galaxy S26+) need a USB-A to C cable on an OTG adapter, as the radio's port
-      doesn't make a phone act as host.
+- [x] **A programmer in H9 OPS** (1.4.0, both editions): read, back up, edit channels and
+      settings, import a CHIRP CSV and write the radio over Bluetooth (P2.5+) or USB-C. CSV
+      import and settings are checked against CHIRP itself. Reading and writing over Bluetooth
+      work on a radio (P2.5). Over USB some phones (Galaxy S26+) need a USB-A to C cable on an
+      OTG adapter, as the radio's port doesn't make a phone act as host.
 - [x] **P2.6: P2 settings over Bluetooth** (public 2026-12-20, not yet tested on a radio).
       Scan speed, APRS mute, SQ tail, RX filter, PTT beep and MDC can be written over
       Bluetooth, not only over USB. The CHIRP driver (h9ops.3) writes them over Bluetooth only
       on P2.6. To confirm on a radio.
-- [ ] **P2 settings from the app** over Bluetooth (P2.6), without CHIRP or a cable: part of the
-      programmer below.
+- [x] **P2 settings from the app** (1.4.0): in Program radio → Radio settings. Over USB-C with
+      P2.1+, over Bluetooth with P2.6 (to confirm on a radio).
 - [ ] **PocketCHIRP writing over Bluetooth:** reading works; the first write test got no
       acknowledgement for block 0. Being looked into.
 - [ ] **A browser page that flashes P2.6** from Chrome or Edge over USB, for

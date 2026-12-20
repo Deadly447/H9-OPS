@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.4.0
+
+### H9 OPS and H9 OPS IS: program the radio from the app
+
+- **⋮ → Program radio…** (also in Settings → Tabs and shortcuts): read the radio over
+  Bluetooth (firmware P2.5 or later) or USB-C, edit its channels, import a CHIRP CSV (a route
+  list, RepeaterBook's CHIRP export, a CHIRP export), change any radio setting CHIRP has, and
+  write it back. Without a computer or CHIRP.
+- Every read and every write is backed up first (**Backups**); a write sends only what changed
+  and reads it all back to check. **Open** and **Save** use CHIRP `.img` files.
+- **Import CSV** puts channels in the first empty channels or at the file's own numbers, with a
+  preview of where each one goes, what it replaces and every row left out and why. It imports
+  exactly as CHIRP does: checked byte for byte against CHIRP itself on every build.
+- **Radio settings**: all of CHIRP's (menus, buttons, DTMF, Bluetooth, GPS, APRS ...), grouped as
+  in CHIRP, plus the P2 firmware settings. Measured from the CHIRP driver and checked against
+  it. A value the radio holds that isn't one of the options shows as `?` and is kept.
+- Over Bluetooth the app's radio link pauses while programming (the radio takes one phone
+  connection) and reconnects when it's done. With a radio PIN set, writing uses the PIN saved
+  in the app. P2 settings are written over USB-C; over Bluetooth they need P2.6.
+- Tested on a radio (P2.5, 2026-12-20): reading and writing over Bluetooth.
+- No new permissions in H9 OPS (still no internet); USB-C programming uses Android's USB host,
+  which asks when the radio is plugged in.
+
 ## Firmware P2.6
 
 - **P2 settings over Bluetooth.** Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep and MDC

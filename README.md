@@ -293,7 +293,7 @@ It also adds scan speed, APRS mute on channel B, battery percent, and squelch
 tail and receive filter options, lets [CHIRP](chirp/) read and set them
 (since P2.1), and saves them only when they change (P2.2). P2.4 adds a PTT beep
 and an MDC-1200 PTT ID on voice transmissions. **P2.5** lets a phone program the radio over
-Bluetooth (CHIRP's protocol, for PocketCHIRP and the coming programmer in H9 OPS); with a radio
+Bluetooth (CHIRP's protocol, for PocketCHIRP and [the app's programmer](#program-the-radio)); with a radio
 PIN set, writing needs the PIN. **P2.6** also takes the P2 settings (scan speed, SQ tail, MDC
 and the rest) over Bluetooth, not only over USB. See [firmware/README.md](firmware/README.md).
 
@@ -597,6 +597,27 @@ IS keeps running in the background and after the phone restarts, with an
 background** (battery: unrestricted).
 
 ## More features
+
+### Program the radio
+
+**⋮ → Program radio…** reads the radio, keeps a backup, and lets you change its channels and
+settings on the phone, then writes them back. No computer or CHIRP needed.
+
+- **Read · Bluetooth** needs firmware P2.5 or later. **Read · USB-C** works with any firmware;
+  some phones (Galaxy S26+) need a USB-A to C cable on a USB-C OTG adapter. Over Bluetooth the
+  app's radio link pauses while it programs and reconnects afterwards.
+- Tap a channel to edit it; **Show empty** lists all 199. **Import CSV** adds channels from a
+  CHIRP CSV (a route list, RepeaterBook's CHIRP export) to the first empty channels or the
+  file's own numbers, with a preview of where each goes and what's left out, and why.
+- **Radio settings**: everything CHIRP has, grouped as in CHIRP, plus the P2 firmware settings.
+  `?` is a value the radio holds that isn't one of the options; it's kept unless you change it.
+- **Write to radio** backs the radio up, writes only what changed, and reads it back to check.
+  With a radio PIN set, it uses the PIN saved under Settings → Radio. P2 settings go over
+  USB-C (over Bluetooth they need P2.6).
+- **Backups**, **Open** and **Save** use CHIRP `.img` files, so a saved file opens in desktop
+  CHIRP too.
+
+Imports and settings work exactly as in CHIRP: every build checks them against CHIRP itself.
 
 ### Radio info
 
