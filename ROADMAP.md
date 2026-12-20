@@ -126,13 +126,13 @@ would fit H9 OPS IS.
 - [ ] **Firmware version in the app.** The radio already answers a version
       request (P2.4); the app will show it on the radio card and warn when the
       firmware is older than the app expects.
-- [ ] **Programming from a phone with PocketCHIRP (beta).** The driver,
-      `chirp/tdh9_p2_pocketchirp.py`, is built and tested against a simulated
-      radio. On a real radio (2026-12-19) Bluetooth doesn't work: P2 doesn't
-      answer CHIRP's programming command on any Bluetooth channel. Next: check
-      whether stock V1.0.38 does, and if so let P2 pass it through (P2.5).
-      USB-C to the phone still to test. Later: PocketCHIRP's KISS Router with
-      other APRS apps.
+- [ ] **Programming from a phone.** On P2 to P2.4 the radio doesn't answer programming over
+      Bluetooth (tested 2026-12-19): stock did it on ODmaster's service, which P2 replaced
+      with BLE KISS. **P2.5** (built, not yet on a radio) answers it on service AE30, and
+      writes need the radio PIN when one is set. A phone programmer is being built, to come
+      into H9 OPS later as a screen of the app; PocketCHIRP (`chirp/tdh9_p2_pocketchirp.py`)
+      can read over Bluetooth with P2.5 too. Over USB some phones (Galaxy S26+) need a USB-A
+      to C cable on an OTG adapter, as the radio's port doesn't make a phone act as host.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
       PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
 - [ ] **A browser page that flashes P2.4** from Chrome or Edge over USB, for
