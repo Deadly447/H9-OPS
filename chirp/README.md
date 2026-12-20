@@ -44,10 +44,14 @@ there: the radio describes its USB port in a way Linux corrects and Windows may 
 **Beta:** [PocketCHIRP](https://www.pocketchirp.com) runs CHIRP drivers on an Android phone.
 `tdh9_p2_pocketchirp.py` is this driver for it, with the same P2 settings.
 
-> **Over Bluetooth this needs firmware P2.5.** P2 to P2.4 don't answer programming over
+> **Over Bluetooth this needs firmware P2.5 or P2.6.** P2 to P2.4 don't answer programming over
 > Bluetooth (stock did it through TIDRADIO's phone-app service, which P2 replaced with the
 > Bluetooth KISS TNC). P2.5 answers it on service `AE30`, the channel PocketCHIRP uses; reading
-> works on a radio (2026-12-20). With a radio PIN set, writing over Bluetooth needs the PIN,
+> works on a radio (2026-12-20); in the first test, writing from PocketCHIRP over Bluetooth
+> didn't go through (the radio didn't acknowledge the first block), which is being looked into.
+> The P2 settings (Settings → P2 Firmware) are written over Bluetooth only with **P2.6**; with
+> P2.5 the driver leaves them out over Bluetooth and says so, so write them over USB. With a
+> radio PIN set, writing over Bluetooth needs the PIN,
 > which PocketCHIRP can't send: it can read but not write. PocketCHIRP writes every block, and
 > the radio rewrites a 4 KB flash sector for each one, so a write over Bluetooth is slow.
 > Over USB-C, some phones (Galaxy S26+) don't see the radio on a C-to-C cable: use a USB-A to C
@@ -63,7 +67,7 @@ there: the radio describes its USB port in a way Linux corrects and Windows may 
 5. Connect:
    - **USB-C:** a data cable between phone and radio. If the phone doesn't see the radio with a
      USB-C to USB-C cable, try a USB-A to USB-C cable on a USB-C OTG adapter.
-   - **Bluetooth** (P2.5, see above): fully close H9 OPS first.
+   - **Bluetooth** (P2.5 or P2.6, see above): fully close H9 OPS first.
      Android lets two apps share one Bluetooth connection, and the app's radio polling gets
      mixed into PocketCHIRP's reads.
 6. Read from the radio, **save a backup**, then change and write as usual. The P2 settings are

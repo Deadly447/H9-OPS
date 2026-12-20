@@ -136,12 +136,15 @@ would fit H9 OPS IS.
       radio setting CHIRP has are in testing, both checked against CHIRP itself. Over USB some
       phones (Galaxy S26+) need a USB-A to C cable on an OTG adapter, as the radio's port
       doesn't make a phone act as host.
-- [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
-      PTT beep and MDC, set over Bluetooth, without CHIRP or a cable. Needs **P2.6**
-      (built 2026-12-20, being tested): P2.5 takes programming over Bluetooth but not the P2
-      settings block, so for now they're set over USB. The CHIRP driver (h9ops.3) already
-      writes them over Bluetooth only when the firmware says it can.
-- [ ] **A browser page that flashes P2.5** from Chrome or Edge over USB, for
+- [x] **P2.6: P2 settings over Bluetooth** (public 2026-12-20, not yet tested on a radio).
+      Scan speed, APRS mute, SQ tail, RX filter, PTT beep and MDC can be written over
+      Bluetooth, not only over USB. The CHIRP driver (h9ops.3) writes them over Bluetooth only
+      on P2.6. To confirm on a radio.
+- [ ] **P2 settings from the app** over Bluetooth (P2.6), without CHIRP or a cable: part of the
+      programmer below.
+- [ ] **PocketCHIRP writing over Bluetooth:** reading works; the first write test got no
+      acknowledgement for block 0. Being looked into.
+- [ ] **A browser page that flashes P2.6** from Chrome or Edge over USB, for
       computers H9 OPS Desktop doesn't run on (Mac, Chromebook).
-- [ ] **P2.5 for newer TIDRADIO firmware** when TIDRADIO releases one, so
+- [ ] **P2.6 for newer TIDRADIO firmware** when TIDRADIO releases one, so
       nobody is stuck needing V1.0.38.

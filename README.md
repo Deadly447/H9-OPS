@@ -15,7 +15,7 @@ position as a message to one station, when you tap 📍 or on a timer you set,
 and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 
 > [!IMPORTANT]
-> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.5 (P2.4, P2.2, P2.1 and P2 work too).**
+> **H9 OPS needs custom firmware on the radio: H9 OPS firmware P2.6 or P2.5 (P2.4, P2.2, P2.1 and P2 work too).**
 > TIDRADIO's stock firmware has no Bluetooth KISS service, so with it the app
 > finds the radio but can't connect ("This radio has no KISS service").
 > See [Step-by-step setup](#step-by-step-setup) below.
@@ -43,7 +43,8 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 
 | What | Download | For |
 |---|---|---|
-| **H9 OPS firmware P2.5** | [`TD-H9-V1.0.38.P2.5.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.5.fw) | the radio |
+| **H9 OPS firmware P2.6** *(new, not yet tested on a radio)* | [`TD-H9-V1.0.38.P2.6.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.6.fw) | the radio |
+| **H9 OPS firmware P2.5** *(tested on a radio)* | [`TD-H9-V1.0.38.P2.5.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.5.fw) | the radio |
 | **Official TD-H9 firmware V1.0.38** | [`TD-H9-V1.0.38.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.fw) | going back to stock, if you ever want to |
 | **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.1/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
@@ -83,12 +84,12 @@ Then open **H9 OPS Desktop** from the app menu.
    finds it within a few seconds (**BR23 IN UPDATE MODE**). If Windows offers to
    format the radio's disk, click **Cancel**.
 3. It loads your newest `.fw` download by itself. Check it shows
-   `TD-H9-V1.0.38.P2.5.fw` with a green **checks OK** (or click it in **Recent downloads**, or
+   `TD-H9-V1.0.38.P2.6.fw` (or `.P2.5.fw`) with a green **checks OK** (or click it in **Recent downloads**, or
    **OPEN…**).
 4. Click **UPDATE** and confirm. It backs up the whole radio to `h9-backups` in your home folder,
    writes the firmware (channels and settings are never touched), reads it all back, compares,
    and restarts the radio. Don't unplug it until the log says **update: done**.
-5. On the radio, **Menu → Radio Info** should show `V1.0.38.P2.5`.
+5. On the radio, **Menu → Radio Info** should show `V1.0.38.P2.6` (or `V1.0.38.P2.5`).
 
 If anything goes wrong, just put the radio in update mode again and click UPDATE again: update
 mode is built into the radio's chip, so it can always be retried. More in
@@ -128,8 +129,9 @@ The P2 firmware settings (Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep, M
 **From a phone instead (beta):** PocketCHIRP runs CHIRP drivers on Android. Install
 **PocketCHIRP** and **PocketCHIRP CHIRP Engine** from Google Play, copy
 `tdh9_p2_pocketchirp.py` to the phone's Download folder, load it with **Load Driver (.py)**, and
-choose **TIDRADIO TD-H9 (P2)**. **Over Bluetooth this needs P2.5:** earlier firmware doesn't
-answer programming over Bluetooth. Close H9 OPS first. If the radio has a PIN, PocketCHIRP can
+choose **TIDRADIO TD-H9 (P2)**. **Over Bluetooth this needs P2.5 or P2.6:** earlier firmware
+doesn't answer programming over Bluetooth, and the P2 settings are written over Bluetooth only
+with P2.6 (with P2.5, over USB). Close H9 OPS first. If the radio has a PIN, PocketCHIRP can
 read but not write (writing needs the PIN, which it can't send). Over USB-C, some phones need a
 USB-A to C cable on an OTG adapter. Steps in [chirp/README.md](chirp/README.md#pocketchirp-android).
 
@@ -257,7 +259,7 @@ release.
 - [Step-by-step setup](#step-by-step-setup)
 - [Why it works this way](#why-it-works-this-way)
 - [Who it's for](#who-its-for)
-- [Radio firmware (P2.5)](#radio-firmware-p25)
+- [Radio firmware (P2.6)](#radio-firmware-p26)
 - [Install](#install)
 - [Getting started](#getting-started)
 - [Messaging](#messaging)
@@ -272,11 +274,11 @@ release.
 - [License](#license)
 - [Roadmap](ROADMAP.md)
 
-## Radio firmware (P2.5)
+## Radio firmware (P2.6)
 
 The app talks to the radio through services that only exist in the custom
-firmware. **P2.5** is the newest, and what this version of the app is built for (P2.4, P2.2,
-P2.1 and P2, the versions before it, work the same with the app). It is
+firmware. **P2.6** is the newest (new, not yet tested on a radio) and **P2.5** the newest
+tested on one; the app works the same with either (and with P2.4, P2.2, P2.1 and P2). It is
 based on TD-H9 firmware V1.0.38 and adds:
 
 | Feature | What it does for the app |
@@ -292,13 +294,16 @@ tail and receive filter options, lets [CHIRP](chirp/) read and set them
 (since P2.1), and saves them only when they change (P2.2). P2.4 adds a PTT beep
 and an MDC-1200 PTT ID on voice transmissions. **P2.5** lets a phone program the radio over
 Bluetooth (CHIRP's protocol, for PocketCHIRP and the coming programmer in H9 OPS); with a radio
-PIN set, writing needs the PIN. See [firmware/README.md](firmware/README.md).
+PIN set, writing needs the PIN. **P2.6** also takes the P2 settings (scan speed, SQ tail, MDC
+and the rest) over Bluetooth, not only over USB. See [firmware/README.md](firmware/README.md).
 
 **Getting it:** download the ready-made
-[`TD-H9-V1.0.38.P2.5.fw`](TD-H9-V1.0.38.P2.5.fw) from this repository, or make it from the
-official V1.0.38 file (also here, [`TD-H9-V1.0.38.fw`](TD-H9-V1.0.38.fw)) yourself, offline, with
-[`firmware/p25-patcher.html`](firmware/p25-patcher.html) (in a browser) or
-[`firmware/patch_p25.py`](firmware/patch_p25.py); both check the file before and after. Flash
+[`TD-H9-V1.0.38.P2.6.fw`](TD-H9-V1.0.38.P2.6.fw) (or [`TD-H9-V1.0.38.P2.5.fw`](TD-H9-V1.0.38.P2.5.fw))
+from this repository, or make it from the official V1.0.38 file (also here,
+[`TD-H9-V1.0.38.fw`](TD-H9-V1.0.38.fw)) yourself, offline, with
+[`firmware/p26-patcher.html`](firmware/p26-patcher.html) (in a browser) or
+[`firmware/patch_p26.py`](firmware/patch_p26.py) (P2.5: `p25-patcher.html`, `patch_p25.py`); all
+check the file before and after. Flash
 it with the
 [H9 OPS Desktop](tools/h9flash/) on Linux or Windows (backs up the radio first and
 verifies what it wrote) or TIDRADIO's own updater. Earlier builds in the files
@@ -323,7 +328,7 @@ has the comparison and the steps, with or without Obtainium.
 Requirements:
 
 - Android 8.0 or later, with Bluetooth LE.
-- A TD-H9 running H9 OPS firmware P2.5 (or P2.4, P2.2, P2.1, P2).
+- A TD-H9 running H9 OPS firmware P2.6 or P2.5 (or P2.4, P2.2, P2.1, P2).
 - An amateur radio licence to transmit (listening needs none).
 
 Both apps are signed with the same key (certificate in

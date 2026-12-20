@@ -1,5 +1,25 @@
 # Changelog
 
+## Firmware P2.6
+
+- **P2 settings over Bluetooth.** Scan Speed, APRS Mute, SQ Tail, RX Filter, PTT Beep and MDC
+  can now be written over Bluetooth (PocketCHIRP, and the phone programmer coming to H9 OPS),
+  not only over USB. With P2.5 a Bluetooth write of those settings went to a spare flash area
+  and didn't change them. With a radio PIN set, they need the PIN like any other write.
+- Nothing else changes from P2.5: the firmware differs from it in four places (the Bluetooth
+  write path, one feature bit apps read, the version text, and a 10-byte routine in unused
+  space), checked by unpacking both and comparing. Radio Info shows `V1.0.38.P2.6`.
+- **New, not yet tested on a radio** (emulator-tested). P2.5 stays available and is tested.
+- Download [`TD-H9-V1.0.38.P2.6.fw`](TD-H9-V1.0.38.P2.6.fw), or make it with
+  [`firmware/p26-patcher.html`](firmware/p26-patcher.html) or
+  [`firmware/patch_p26.py`](firmware/patch_p26.py) (SHA-256
+  `7971612f937e2cf3ac743435ad214844d8d7859ea7247f31068a5837382f890d`).
+
+## CHIRP driver h9ops.3
+
+- The P2 settings are written back only when they changed, and over Bluetooth only on P2.6.
+- A DTMF code byte that isn't a DTMF digit no longer breaks the Settings tab.
+
 ## Firmware P2.5
 
 - **Programming over Bluetooth.** A phone can read and write the radio's channels and settings
@@ -11,7 +31,7 @@
   (`H9PP` + PIN on the KISS service, reply `U`); the unlock ends when the phone disconnects or
   60 s after the last block written. Reading never needs it. No PIN: open, as in stock.
 - Nothing else changes: the radio, H9 OPS and CHIRP over USB work as with P2.4. Radio Info shows
-  `V1.0.38.P2.5`. Make it with [`firmware/p25-patcher.html`](firmware/p25-patcher.html) or
+  `V1.0.38.P2.5`. Download [`TD-H9-V1.0.38.P2.5.fw`](TD-H9-V1.0.38.P2.5.fw), or make it with [`firmware/p25-patcher.html`](firmware/p25-patcher.html) or
   [`firmware/patch_p25.py`](firmware/patch_p25.py) (SHA-256 `b140b34b64ed4723a8707c9bae8f8f6ee0360a6a981ae6bcd218284a82a7248c`).
   Tested on a radio (2026-12-20): reading and writing over Bluetooth.
 
