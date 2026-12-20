@@ -1,7 +1,8 @@
 # Test Module for TD-H3, TD-H3 Plus, TD-H8 Gen2, 3 & 4,
 # TD-H9 and Radtel RT-730 Support.
-# Ver beta 120926.1 + h9ops.2 (receive-only channels, block retries,
-#   USB-C prompts, P2.1+ firmware settings, P2.4 PTT Beep and MDC, out-of-range settings; see H9 OPS chirp/README.md)
+# Ver beta 120926.1 + h9ops.3 (receive-only channels, block retries,
+#   USB-C prompts, P2.1+ firmware settings, P2.4 PTT Beep and MDC, out-of-range settings,
+#   P2 settings over Bluetooth only on P2.6, stray DTMF bytes; see H9 OPS chirp/README.md)
 # Copyright 2026 Fred Trimble <chirpdriver@gmail.com>
 # CHIRP driver for the TIDRADIO TD-H8 Gen 2, 3 & 4, TD-H3 & Plus
 # and TD-H9  and Radtel RT-730 handheld radios
