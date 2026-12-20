@@ -131,11 +131,16 @@ would fit H9 OPS IS.
       with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on
       a radio; PocketCHIRP reads with it.
 - [ ] **A programmer in H9 OPS:** read, back up, edit channels and write the radio from the
-      app over Bluetooth (P2.5), or USB. Being built and tested separately first. Over USB some
+      app over Bluetooth (P2.5), or USB. Being built and tested separately first: reading and
+      writing channels work on a radio; CHIRP CSV import (route lists, RepeaterBook) and every
+      radio setting CHIRP has are in testing, both checked against CHIRP itself. Over USB some
       phones (Galaxy S26+) need a USB-A to C cable on an OTG adapter, as the radio's port
       doesn't make a phone act as host.
 - [ ] **P2 settings from the app.** Scan speed, APRS mute, SQ tail, RX filter,
-      PTT beep and MDC, set over Bluetooth, without CHIRP or a cable.
+      PTT beep and MDC, set over Bluetooth, without CHIRP or a cable. Needs **P2.6**
+      (built 2026-12-20, being tested): P2.5 takes programming over Bluetooth but not the P2
+      settings block, so for now they're set over USB. The CHIRP driver (h9ops.3) already
+      writes them over Bluetooth only when the firmware says it can.
 - [ ] **A browser page that flashes P2.5** from Chrome or Edge over USB, for
       computers H9 OPS Desktop doesn't run on (Mac, Chromebook).
 - [ ] **P2.5 for newer TIDRADIO firmware** when TIDRADIO releases one, so
