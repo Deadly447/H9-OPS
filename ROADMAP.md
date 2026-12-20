@@ -128,8 +128,8 @@ would fit H9 OPS IS.
       firmware is older than the app expects.
 - [ ] **Programming from a phone.** On P2 to P2.4 the radio doesn't answer programming over
       Bluetooth (tested 2026-12-19): stock did it on ODmaster's service, which P2 replaced
-      with BLE KISS. **P2.5** answers it on service AE30 (a read over Bluetooth worked on a
-      radio, 2026-12-20; writing still to test), and
+      with BLE KISS. **P2.5** answers it on service AE30 (reading and writing over Bluetooth
+      work on a radio, 2026-12-20), and
       writes need the radio PIN when one is set. A phone programmer is being built, to come
       into H9 OPS later as a screen of the app; PocketCHIRP (`chirp/tdh9_p2_pocketchirp.py`)
       should be able to read over Bluetooth with P2.5 too. Over USB some phones (Galaxy S26+) need a USB-A
