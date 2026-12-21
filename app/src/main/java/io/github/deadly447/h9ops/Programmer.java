@@ -59,6 +59,7 @@ import io.github.deadly447.h9prog.core.Channel;
 import io.github.deadly447.h9prog.core.Clone;
 import io.github.deadly447.h9prog.core.CsvImport;
 import io.github.deadly447.h9prog.core.Image;
+import io.github.deadly447.h9prog.core.ImageDiff;
 import io.github.deadly447.h9prog.core.Link;
 import io.github.deadly447.h9prog.core.RadioSettings;
 import io.github.deadly447.h9prog.link.BleLink;
@@ -83,6 +84,7 @@ final class Programmer {
     final Handler ui = new Handler(Looper.getMainLooper());
 
     Image image;               // what's being edited; kept while H9 OPS runs
+    Image asRead;              // the radio as last read, compared or written; null for a file
     boolean changed, running, showEmpty;
     private boolean resumeLink;
     private Runnable afterUsb;
@@ -442,6 +444,7 @@ final class Programmer {
         File f = backup(img, "read");
         post(() -> {
             image = img;
+            asRead = img.copy();
             changed = false;
             refresh();
             say("Read " + img.model().model + (img.hasP2() ? " (P2 firmware)" : "") + " over "
@@ -456,16 +459,57 @@ final class Programmer {
             if (!pr.isEmpty()) { say("Channel " + n + ": " + pr.get(0)); return; }
         }
         Image toWrite = image.copy();
+        boolean compare = asRead == null;
         new AlertDialog.Builder(a)
                 .setTitle("Write to the radio?")
-                .setMessage("The radio is read and backed up first, then this is written to it and read back "
-                        + "to check. Keep the radio on and near until it says Done."
+                .setMessage((compare
+                        ? "This didn't come from reading this radio (a file or a backup): the radio is read "
+                        + "first and you see what would change before anything is written."
+                        : "The radio is read and backed up first, then this is written to it and read back "
+                        + "to check. Keep the radio on and near until it says Done.")
                         + "\n\nOver Bluetooth, H9 OPS's radio link pauses meanwhile; writing uses the radio PIN "
                         + "saved in H9 OPS.")
-                .setPositiveButton("Bluetooth", (d, w) -> withBle(link -> writeJob(link, toWrite)))
-                .setNeutralButton("USB-C", (d, w) -> withUsb(link -> writeJob(link, toWrite)))
+                .setPositiveButton("Bluetooth", (d, w) -> withBle(link -> {
+                    if (compare) compareJob(link, toWrite, true); else writeJob(link, toWrite);
+                }))
+                .setNeutralButton("USB-C", (d, w) -> withUsb(link -> {
+                    if (compare) compareJob(link, toWrite, false); else writeJob(link, toWrite);
+                }))
                 .setNegativeButton("Cancel", null)
                 .show();
+    }
+
+    /** Reads the radio and shows what writing toWrite would change; Write goes on from there.
+     *  A file or backup for another model or mode is refused. */
+    void compareJob(Link link, Image toWrite, boolean ble) throws Exception {
+        Image radio = clone(link).download((d, t, w) -> progress(d, t, "Reading the radio"));
+        ImageDiff diff = ImageDiff.of(toWrite, radio);
+        log("compare: radio " + describe(radio) + "; " + (diff.otherRadio ? "other model or mode"
+                : diff.channels.size() + " channels, " + diff.settings.size() + " settings, "
+                + diff.blocks + " blocks differ"));
+        post(() -> {
+            if (diff.otherRadio) {
+                say(diff.text(0));
+                new AlertDialog.Builder(a).setTitle("Not this radio").setMessage(diff.text(0))
+                        .setPositiveButton("OK", null).show();
+                return;
+            }
+            if (diff.same()) {
+                asRead = radio;
+                say("Nothing to write: the radio already holds this.");
+                return;
+            }
+            int n = diff.channels.size() + diff.settings.size();
+            say("Read the radio: " + (n == 0 ? "its memory differs from this" : n + (n == 1 ? " change" : " changes"))
+                    + " to write.");
+            new AlertDialog.Builder(a).setTitle("Write these changes?")
+                    .setMessage(diff.text(8) + "\n\nThe radio is backed up again just before writing.")
+                    .setPositiveButton("Write", (d, w) -> {
+                        asRead = radio;
+                        if (ble) withBle(l -> writeJob(l, toWrite)); else withUsb(l -> writeJob(l, toWrite));
+                    })
+                    .setNegativeButton("Cancel", null).show();
+        });
     }
 
     void writeJob(Link link, Image toWrite) throws Exception {
@@ -477,6 +521,18 @@ final class Programmer {
         Image before = c.download((d, t, w) -> progress(d, t, "Backing up"));
         log("radio before the write: " + describe(before));
         File f = backup(before, "before-write");
+        ImageDiff kind = ImageDiff.of(img, before);
+        if (kind.otherRadio) throw new Exception(kind.text(0) + " (backup: " + f.getName() + ")");
+        Image base = asRead;
+        List<Integer> moved = base == null ? null : Clone.differences(base, before);
+        if (moved == null || !moved.isEmpty()) {
+            log("radio changed since it was read: " + (moved == null ? "nothing read" : moved.size() + " blocks"));
+            post(() -> asRead = null);
+            throw new Exception("The radio isn't as it was when it was read" + (moved == null ? ""
+                    : " (" + moved.size() + (moved.size() == 1 ? " block differs" : " blocks differ")
+                    + ", e.g. changed on the keypad)") + ". Nothing was written (backup: " + f.getName()
+                    + "). Tap Write again to see what would change.");
+        }
         if (link instanceof BleLink && !pin.isEmpty()) {
             post(() -> say("Unlocking with the radio PIN…"));
             char r = ((BleLink) link).unlock(pin);
@@ -501,6 +557,7 @@ final class Programmer {
         if (plan.isEmpty() && !(windowChanged && windowWritable)) {
             String why = windowChanged ? " P2 settings over Bluetooth need P2.6 firmware: write them over USB-C." : "";
             post(() -> {
+                asRead = before;
                 if (!windowChanged) changed = false;
                 refresh();
                 say((windowChanged ? "Nothing written." : "Nothing to write: the radio already holds this.")
@@ -545,7 +602,9 @@ final class Programmer {
         }
         final String note = p2note;
         final boolean all = !note.contains("NOT");
+        final Image now = want;
         post(() -> {
+            asRead = now.copy();
             if (all) changed = false;
             refresh();
             say("Done: written over " + link.kind() + " and checked by reading it back." + note
@@ -768,6 +827,7 @@ final class Programmer {
     void load(byte[] file, String name) {
         try {
             image = Image.fromImg(file);
+            asRead = null;
             changed = false;
             refresh();
             say("Opened " + name + " (" + image.model().model + ").");

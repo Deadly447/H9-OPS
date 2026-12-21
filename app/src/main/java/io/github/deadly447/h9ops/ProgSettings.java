@@ -54,7 +54,7 @@ final class ProgSettings {
             rows.addView(note);
             for (Map.Entry<String, List<Setting>> e : groups.entrySet()) {
                 int unknown = 0;
-                for (Setting s : e.getValue()) if (s.display(image) == null) unknown++;
+                for (Setting s : e.getValue()) if (s.display(image) == null && s.kind != Kind.MHZ) unknown++;
                 String sum = e.getValue().size() + (e.getValue().size() == 1 ? " setting" : " settings")
                         + (unknown > 0 ? " · " + unknown + " ?" : "")
                         + (e.getKey().equals("P2 Firmware") && !RadioSettings.p2WindowOverBluetooth(image)
@@ -81,7 +81,8 @@ final class ProgSettings {
                         : "Written over USB-C. Over Bluetooth these need P2.6 firmware."));
             for (Setting s : list) {
                 String v = s.display(image);
-                String shown = v == null ? "? (radio's own value, kept)" : v.isEmpty() ? "(empty)" : v;
+                String shown = v == null ? (s.kind == Kind.MHZ ? String.format(Locale.US, "%.1f (built-in)", s.builtIn())
+                        : "? (radio's own value, kept)") : v.isEmpty() ? "(empty)" : v;
                 if (s.kind == Kind.ALT && v != null) shown += image.bytes()[0x3073] == 1 ? " ft" : " m";
                 rows.addView(SettingsPages.navRow(a, s.label, shown, () -> edit(s, fill[0])));
             }
@@ -120,6 +121,7 @@ final class ProgSettings {
             return;
         }
         String cur = s.display(image);
+        if (cur == null && s.kind == Kind.MHZ) cur = String.format(Locale.US, "%.1f", s.builtIn());
         EditText e = a.edit(cur == null ? "" : cur, "");
         switch (s.kind) {
             case INT: case ALT:
@@ -128,6 +130,9 @@ final class ProgSettings {
             case LATLON:
                 e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_SIGNED
                         | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+                break;
+            case MHZ:
+                e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
                 break;
             default:
                 e.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
@@ -147,6 +152,7 @@ final class ProgSettings {
                     case INT: s.setInt(image, Integer.parseInt(t.trim())); break;
                     case ALT: s.setAltitude(image, Integer.parseInt(t.trim())); break;
                     case LATLON: s.setDegrees(image, Double.parseDouble(t.trim())); break;
+                    case MHZ: s.setMhz(image, Double.parseDouble(t.trim())); break;
                     default: s.setText(image, s.kind == Kind.DTMF ? t.toUpperCase(Locale.US) : t);
                 }
                 dlg.dismiss();
@@ -166,6 +172,7 @@ final class ProgSettings {
             case INT: return doc + s.min + " to " + s.max;
             case LATLON: return doc + "Decimal degrees, " + (s.name.endsWith("lon") ? "west" : "south") + " negative";
             case ALT: return doc + "In the radio's altitude unit";
+            case MHZ: return doc + "18.0 to 600.0 MHz, in 0.1 MHz steps";
             case DTMF: return doc + "Digits 0-9, A-D, * and #, up to " + s.maxLen;
             case STR: return doc + (s.minLen == s.maxLen ? s.maxLen + ""
                     : (s.minLen > 0 ? s.minLen + "-" : "up to ") + s.maxLen) + " characters";

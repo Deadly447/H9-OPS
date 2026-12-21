@@ -1,8 +1,9 @@
 # Test Module for TD-H3, TD-H3 Plus, TD-H8 Gen2, 3 & 4,
 # TD-H9 and Radtel RT-730 Support.
-# Ver beta 120926.1 + h9ops.3 (receive-only channels, block retries,
+# Ver beta 120926.1 + h9ops.4 (receive-only channels, block retries,
 #   USB-C prompts, P2.1+ firmware settings, P2.4 PTT Beep and MDC, out-of-range settings,
-#   P2 settings over Bluetooth only on P2.6, stray DTMF bytes; see H9 OPS chirp/README.md)
+#   P2 settings over Bluetooth only on P2.6, stray DTMF bytes, TD-H9 band limits;
+#   see H9 OPS chirp/README.md)
 # Copyright 2026 Fred Trimble <chirpdriver@gmail.com>
 # CHIRP driver for the TIDRADIO TD-H8 Gen 2, 3 & 4, TD-H3 & Plus
 # and TD-H9  and Radtel RT-730 handheld radios
@@ -3146,6 +3147,7 @@ class TDH9(TDH3_Plus):
                self._name_format + self._button_format +
                self._settings_format + self._memory_format +
                self._end_format) % self._mem_params
+        fmt += self._limits_format
         if self.has_p2():
             fmt += self._p2_format % self._p2_offset()
         self._memobj = bitwise.parse(fmt, self._mmap)
@@ -3698,9 +3700,85 @@ class TDH9(TDH3_Plus):
         mset.set_doc('Set to enable the RX Auto Popup function')
         advanced_set.append(mset)
 
+    # h9ops: the transmit range limits the TD-H9 keeps at image 0x0CC8-0x0CCF:
+    # VHF low, VHF high, UHF low, UHF high, each 2 bytes of BCD in tenths of a
+    # MHz (13 60 = 136.0). Stock V1.0.38 reads them at power-on (app+0x0720A4)
+    # only in Normal mode; a first byte of 00 or FF keeps its built-in limit.
+    # HAM mode always uses the built-in 136-174 / 400-520 MHz; GMRS has its
+    # own channel table.
+    _limits_format = """
+    #seekto 0x0cc8;
+    struct {
+      u8 vhf_low[2];
+      u8 vhf_high[2];
+      u8 uhf_low[2];
+      u8 uhf_high[2];
+    } limits;
+    """
+    _limits = [('vhf_low', 'VHF Lower Limit (MHz)', 1360),
+               ('vhf_high', 'VHF Upper Limit (MHz)', 1740),
+               ('uhf_low', 'UHF Lower Limit (MHz)', 4000),
+               ('uhf_high', 'UHF Upper Limit (MHz)', 5200)]
+
+    @staticmethod
+    def _limit_tenths(raw):
+        """Tenths of a MHz the radio uses, or None if it keeps its built-in
+        limit (first byte 00 or FF) or the bytes aren't BCD in 18.0-600.0."""
+        hi, lo = int(raw[0]), int(raw[1])
+        if hi in (0x00, 0xFF):
+            return None
+        digits = [hi >> 4, hi & 15, lo >> 4, lo & 15]
+        if max(digits) > 9:
+            return None
+        v = digits[0] * 1000 + digits[1] * 100 + digits[2] * 10 + digits[3]
+        return v if 180 <= v <= 6000 else None
+
+    def get_settings_limits(self, group, limits):
+        values = {}
+        for name, label, default in self._limits:
+            raw = getattr(limits, name)
+            tenths = self._limit_tenths(raw)
+            rs = RadioSettingValueFloat(18.0, 600.0,
+                                        (tenths or default) / 10.0, 0.1, 1)
+            # not stored (or unusable): show the built-in limit; the radio's
+            # bytes stay as they are unless this is changed
+            rs.was_invalid = tenths is None
+            rset = RadioSetting('limits.' + name, label, rs)
+            values[name] = rs
+
+            def _apply(setting, raw=raw, name=name, values=values):
+                tenths = int(round(float(setting.value) * 10))
+                pair = {'vhf_low': ('vhf_high', 1), 'vhf_high': ('vhf_low', -1),
+                        'uhf_low': ('uhf_high', 1), 'uhf_high': ('uhf_low', -1)}
+                other, sign = pair[name]
+                o = int(round(float(values[other]) * 10))
+                # checked when either end is changed; a pair the radio already
+                # holds is left as it is
+                if (setting.value.changed() or values[other].changed()) and \
+                        (o - tenths) * sign <= 0:
+                    raise InvalidValueError(
+                        'Each band\'s lower limit must be below its upper limit')
+                raw[0] = (tenths // 1000) << 4 | (tenths // 100) % 10
+                raw[1] = ((tenths // 10) % 10) << 4 | tenths % 10
+            rset.set_apply_callback(_apply)
+            rset.set_doc('Transmit range limit the radio uses in Normal mode '
+                         '(HAM and GMRS modes keep their own). Built-in: %.1f '
+                         'MHz. Changes apply when the radio is turned on '
+                         'again.' % (default / 10.0))
+            group.append(rset)
+
     def get_settings_spec(self, spec_settings, settings_mem):
         _settings_mem = self._memobj.gnss
         super().get_settings_spec(spec_settings, settings_mem)
+        # h9ops: band limits, with the 200/350/500 TX switches
+        limits = RadioSettingGroup('limits', 'Band Limits & TX')
+        self.get_settings_limits(limits, self._memobj.limits)
+        for name in ('settings_tx200', 'settings_tx350', 'settings_tx500'):
+            if name in spec_settings:
+                el = spec_settings[name]
+                del spec_settings[el]
+                limits.append(el)
+        spec_settings.append(limits)
         # GNSS
         gnss = RadioSettingGroup('gnss', 'GNSS')
         self.get_settings_gnss(gnss, _settings_mem)

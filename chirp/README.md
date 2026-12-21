@@ -107,6 +107,13 @@ Radio on normally (not in update mode). **Radio → Download from radio**: port
   window there (header byte 3, bit 2: P2.6); otherwise use USB.
 - **DTMF codes with stray bytes** (h9ops.3). A byte in a DTMF code that isn't a DTMF digit
   made the Settings tab fail; that code now shows empty, like other unreadable codes.
+- **Band limits** (h9ops.4). **Settings → TD-H9 Specific → Band Limits & TX** shows the VHF
+  and UHF transmit range limits the radio stores at image 0x0CC8–0x0CCF (BCD, tenths of a MHz),
+  with the 200 TX, 350 TX and 500 TX switches moved there. Stock V1.0.38 reads them at power-on
+  and uses them only in Normal mode (HAM mode always uses 136–174 / 400–520 MHz; GMRS has its
+  channel table), so a change takes effect after turning the radio off and on. A limit the radio
+  hasn't stored shows its built-in value and its bytes are kept unless you change it; a lower
+  limit must stay below its upper one.
 - **Receive-only channels.** The TD-H9 stores "no transmit" as TX bytes `65 66 66 66`.
   The beta read that as "split 666.66665 MHz"; it now reads as Duplex **off**, and
   setting off writes the radio's own bytes back.

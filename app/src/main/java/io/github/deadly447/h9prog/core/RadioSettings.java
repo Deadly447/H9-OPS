@@ -24,7 +24,7 @@ import java.util.Map;
 public final class RadioSettings {
     private RadioSettings() {}
 
-    public enum Kind { CHOICE, INT, STR, DTMF, LATLON, ALT }
+    public enum Kind { CHOICE, INT, STR, DTMF, LATLON, ALT, MHZ }
 
     public static final class Setting {
         public final Kind kind;
@@ -41,6 +41,9 @@ public final class RadioSettings {
         String reader, charset;
         int len, pad;
         public int minLen, maxLen;
+        // mhz (band limits): default in tenths of a MHz, the other end of the band
+        int fallback;
+        Setting partner;
 
         Setting(Kind kind, String name, String label, String group, String doc) {
             this.kind = kind; this.name = name; this.label = label; this.group = group; this.doc = doc;
@@ -159,6 +162,17 @@ public final class RadioSettings {
 
         public void setAltitude(Image img, int v) { GpsFix.setAltitude(img, v); }
 
+        /** MHZ: the band limit the radio uses, in tenths of a MHz; null when it keeps its
+         *  built-in one (first byte 00 or FF; or bytes that aren't BCD in 18.0-600.0 MHz). */
+        public Integer tenths(Image img) { return BandLimit.tenths(img.bytes(), offset); }
+
+        /** MHZ: the built-in limit the radio uses when none is stored, in MHz. */
+        public double builtIn() { return fallback / 10.0; }
+
+        /** MHZ: stores a limit (18.0-600.0 MHz, 0.1 MHz steps) as 4 BCD digits. A lower limit
+         *  must stay below its band's upper one (the stored one, or the built-in). */
+        public void setMhz(Image img, double mhz) { BandLimit.set(this, img, mhz); }
+
         /** Shown value as text, or null when the radio's value is unknown. */
         public String display(Image img) {
             switch (kind) {
@@ -177,6 +191,10 @@ public final class RadioSettings {
                 case ALT: {
                     Integer a = altitude(img);
                     return a == null ? null : String.valueOf(a);
+                }
+                case MHZ: {
+                    Integer t = tenths(img);
+                    return t == null ? null : String.format(Locale.US, "%.1f", t / 10.0);
                 }
                 default: return text(img);
             }
@@ -259,13 +277,22 @@ public final class RadioSettings {
                         s.charset = f[11];
                     } else if (k == Kind.DTMF) {
                         Dtmf.layout(s);
+                    } else if (k == Kind.MHZ) {
+                        s.offset = Integer.parseInt(f[5]);
+                        s.fallback = Integer.parseInt(f[6]);
                     }
                     cur.add(s);
                 }
             }
         }
-        for (Map.Entry<Image.Model, List<Setting>> e : out.entrySet())
+        for (Map.Entry<Image.Model, List<Setting>> e : out.entrySet()) {
+            for (Setting a : e.getValue())                      // band limits: low <-> high
+                if (a.kind == Kind.MHZ)
+                    for (Setting b : e.getValue())
+                        if (b.kind == Kind.MHZ && b.offset == (BandLimit.lower(a) ? a.offset + 2 : a.offset - 2))
+                            a.partner = b;
             e.setValue(Collections.unmodifiableList(e.getValue()));
+        }
         return out;
     }
 
@@ -395,6 +422,51 @@ public final class RadioSettings {
     }
 
     static int u(byte[] b, int k) { return b[P2 + k] & 0xFF; }
+
+    // ---- band limits (the driver's get_settings_limits) -----------------------------------
+
+    /** The TD-H9's transmit range limits at image 0x0CC8-0x0CCF (VHF low, VHF high, UHF low,
+     *  UHF high), 2 bytes of BCD in tenths of a MHz each. Stock V1.0.38 reads them at power-on,
+     *  in Normal mode only; a first byte of 00 or FF keeps its built-in limit. */
+    static final class BandLimit {
+        static final int MIN = 180, MAX = 6000;
+
+        static boolean lower(Setting s) { return ((s.offset - 0x0CC8) & 2) == 0; }
+
+        static Integer tenths(byte[] b, int at) {
+            int hi = b[at] & 0xFF, lo = b[at + 1] & 0xFF;
+            if (hi == 0x00 || hi == 0xFF) return null;
+            int d0 = hi >> 4, d1 = hi & 15, d2 = lo >> 4, d3 = lo & 15;
+            if (d0 > 9 || d1 > 9 || d2 > 9 || d3 > 9) return null;
+            int v = d0 * 1000 + d1 * 100 + d2 * 10 + d3;
+            return v >= MIN && v <= MAX ? v : null;
+        }
+
+        static int used(Setting s, Image img) {
+            Integer t = s.tenths(img);
+            return t != null ? t : s.fallback;
+        }
+
+        static void set(Setting s, Image img, double mhz) {
+            long t = Math.round(mhz * 10);
+            if (Double.isNaN(mhz) || t < MIN || t > MAX)
+                throw new IllegalArgumentException(s.label + ": 18.0 to 600.0 MHz");
+            if (Math.abs(mhz * 10 - t) > 1e-6)
+                throw new IllegalArgumentException(s.label + ": steps of 0.1 MHz");
+            int v = (int) t;
+            if (s.tenths(img) != null && s.tenths(img) == v) return;         // already stored
+            if (s.partner != null) {
+                int o = used(s.partner, img);
+                if (lower(s) ? v >= o : v <= o)
+                    throw new IllegalArgumentException(lower(s)
+                            ? "Must be below the upper limit (" + o / 10.0 + " MHz)"
+                            : "Must be above the lower limit (" + o / 10.0 + " MHz)");
+            }
+            byte[] b = img.bytes();
+            b[s.offset] = (byte) ((v / 1000) << 4 | (v / 100) % 10);
+            b[s.offset + 1] = (byte) (((v / 10) % 10) << 4 | v % 10);
+        }
+    }
 
     // ---- DTMF codes (the driver's decode_dtmf / encode_dtmf, TD-H9 layout) -----------
 

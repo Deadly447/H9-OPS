@@ -613,9 +613,14 @@ settings on the phone, then writes them back. No computer or CHIRP needed.
   file's own numbers, with a preview of where each goes and what's left out, and why.
 - **Radio settings**: everything CHIRP has, grouped as in CHIRP, plus the P2 firmware settings.
   `?` is a value the radio holds that isn't one of the options; it's kept unless you change it.
+  **Band Limits & TX** has the VHF and UHF transmit range limits the radio uses in Normal mode
+  (HAM and GMRS modes keep their own); a change takes effect when the radio is turned on again.
 - **Write to radio** backs the radio up, writes only what changed, and reads it back to check.
   With a radio PIN set, it uses the PIN saved under Settings → Radio. P2 settings go over
   USB-C (over Bluetooth they need P2.6).
+- **Restoring a backup or file** reads the radio first and shows what would change before
+  anything is written; a file for another model or mode is refused. If the radio was changed
+  (on the keypad, say) after you read it, Write stops instead of undoing that.
 - **Backups**, **Open** and **Save** use CHIRP `.img` files, so a saved file opens in desktop
   CHIRP too.
 

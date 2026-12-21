@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.2
+
+### H9 OPS and H9 OPS IS: Program radio
+
+- **Band limits.** Radio settings → **Band Limits & TX**: the VHF and UHF transmit range limits the TD-H9 stores (18.0-600.0 MHz, 0.1 MHz steps), with the 200 TX, 350 TX and 500 TX switches now in the same place. Stock firmware V1.0.38 reads these limits at power-on and uses them only in Normal mode (HAM mode always uses 136-174 / 400-520 MHz; GMRS has its own channels), so a change takes effect after the radio is turned off and on. A limit the radio hasn't stored shows its built-in value and is left as it is unless you change it; a lower limit has to stay below its upper one.
+- **Restoring a file or backup is compared with the radio first.** Write reads the radio and shows what would change (channels added, changed or cleared, settings old → new) before anything is written; a file for another model or mode (a GMRS image on a Normal radio, say) is refused. After a normal read and edit, Write also stops if the radio changed since it was read (on the keypad, say), so it can't undo those changes; tap Write again to see the difference.
+
+### CHIRP driver (h9ops.4)
+
+- **TD-H9 Specific → Band Limits & TX**: the same four limits in desktop CHIRP and PocketCHIRP, with the 200/350/500 TX switches moved there. Unstored limits keep the radio's bytes.
+
 ## 1.4.1
 
 ### H9 OPS and H9 OPS IS

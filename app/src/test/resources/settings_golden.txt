@@ -313,6 +313,64 @@ set	N	1	settings_bdefchan	103	3245:67
 set	N	1	settings_bdefchan	104	3245:68
 set	N	1	settings_bdefchan	171	3245:ab
 set	N	1	settings_bdefchan	199	3245:c7
+set	N	0	limits.vhf_low	144.5	3272:14 3273:45
+set	N	0	limits.vhf_low	18.0	3272:01 3273:80
+set	N	0	limits.vhf_low	56.0	3272:05 3273:60
+set	N	1	limits.vhf_low	144.5	3272:14 3273:45
+set	N	1	limits.vhf_low	18.0	3272:01 3273:80
+set	N	1	limits.vhf_low	79.6	3272:07 3273:96
+set	N	0	limits.vhf_high	139.8	3274:13 3275:98
+set	N	0	limits.vhf_high	144.5	3274:14 3275:45
+set	N	0	limits.vhf_high	213.0	3274:21 3275:30
+set	N	0	limits.vhf_high	265.1	3274:26 3275:51
+set	N	0	limits.vhf_high	300.0	3274:30 3275:00
+set	N	0	limits.vhf_high	378.6	3274:37 3275:86
+set	N	0	limits.vhf_high	400.0	3274:40 3275:00
+set	N	0	limits.vhf_high	409.8	3274:40 3275:98
+set	N	0	limits.vhf_high	433.7	3274:43 3275:37
+set	N	0	limits.vhf_high	520.0	3274:52 3275:00
+set	N	0	limits.vhf_high	600.0	3274:60 3275:00
+set	N	1	limits.vhf_high	139.0	3274:13 3275:90
+set	N	1	limits.vhf_high	144.5	3274:14 3275:45
+set	N	1	limits.vhf_high	154.5	3274:15 3275:45
+set	N	1	limits.vhf_high	228.7	3274:22 3275:87
+set	N	1	limits.vhf_high	241.2	3274:24 3275:12
+set	N	1	limits.vhf_high	300.0	3274:30 3275:00
+set	N	1	limits.vhf_high	330.7	3274:33 3275:07
+set	N	1	limits.vhf_high	400.0	3274:40 3275:00
+set	N	1	limits.vhf_high	433.7	3274:43 3275:37
+set	N	1	limits.vhf_high	520.0	3274:52 3275:00
+set	N	1	limits.vhf_high	600.0	3274:60 3275:00
+set	N	0	limits.uhf_low	136.0	3276:13 3277:60
+set	N	0	limits.uhf_low	144.5	3276:14 3277:45
+set	N	0	limits.uhf_low	174.0	3276:17 3277:40
+set	N	0	limits.uhf_low	18.0	3276:01 3277:80
+set	N	0	limits.uhf_low	191.1	3276:19 3277:11
+set	N	0	limits.uhf_low	209.7	3276:20 3277:97
+set	N	0	limits.uhf_low	300.0	3276:30 3277:00
+set	N	0	limits.uhf_low	409.9	3276:40 3277:99
+set	N	0	limits.uhf_low	426.2	3276:42 3277:62
+set	N	0	limits.uhf_low	433.7	3276:43 3277:37
+set	N	0	limits.uhf_low	52.5	3276:05 3277:25
+set	N	1	limits.uhf_low	100.2	3276:10 3277:02
+set	N	1	limits.uhf_low	136.0	3276:13 3277:60
+set	N	1	limits.uhf_low	144.5	3276:14 3277:45
+set	N	1	limits.uhf_low	165.5	3276:16 3277:55
+set	N	1	limits.uhf_low	174.0	3276:17 3277:40
+set	N	1	limits.uhf_low	18.0	3276:01 3277:80
+set	N	1	limits.uhf_low	300.0	3276:30 3277:00
+set	N	1	limits.uhf_low	335.7	3276:33 3277:57
+set	N	1	limits.uhf_low	365.1	3276:36 3277:51
+set	N	1	limits.uhf_low	433.7	3276:43 3277:37
+set	N	0	limits.uhf_high	403.8	3278:40 3279:38
+set	N	0	limits.uhf_high	433.7	3278:43 3279:37
+set	N	0	limits.uhf_high	537.9	3278:53 3279:79
+set	N	0	limits.uhf_high	600.0	3278:60 3279:00
+set	N	1	limits.uhf_high	428.3	3278:42 3279:83
+set	N	1	limits.uhf_high	433.5	3278:43 3279:35
+set	N	1	limits.uhf_high	433.7	3278:43 3279:37
+set	N	1	limits.uhf_high	567.2	3278:56 3279:72
+set	N	1	limits.uhf_high	600.0	3278:60 3279:00
 set	N	0	gnss.fixlon.lon	-1.5	12404:00 12405:16 12406:e3 12407:60 12408:57
 set	N	0	gnss.fixlon.lon	-109.3456	12404:06 12405:84 12406:7b 12407:40 12408:57
 set	N	0	gnss.fixlon.lon	-179.9999	12404:0a 12405:ba 12406:94 12407:9c 12408:57
@@ -542,9 +600,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	=	7
 value	button_ltopkey1	?	0
-value	settings_tx200	=	0
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -588,6 +643,13 @@ value	morse_speed	?	0
 value	morse_tone	?	0
 value	morse_power	?	0
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	0
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -672,9 +734,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	?	0
 value	button_ltopkey1	?	0
-value	settings_tx200	=	1
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -718,6 +777,13 @@ value	morse_speed	=	3
 value	morse_tone	?	0
 value	morse_power	=	2
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	1
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -992,12 +1058,6 @@ set	N	2	button_ltopkey1	3	3227:03
 set	N	2	button_ltopkey1	4	3227:04
 set	N	2	button_ltopkey1	5	3227:05
 set	N	2	button_ltopkey1	6	3227:06
-set	N	2	settings_tx200	0	
-set	N	2	settings_tx200	1	3251:3f
-set	N	2	settings_tx350	0	3251:27
-set	N	2	settings_tx350	1	
-set	N	2	settings_tx500	0	3251:2b
-set	N	2	settings_tx500	1	
 set	N	2	group_code	0	6193:00
 set	N	2	group_code	1	6193:ff
 set	N	2	group_code	2	6193:0e
@@ -1126,6 +1186,12 @@ set	N	2	morse_rxthresh	1	12331:81
 set	N	2	morse_rxthresh	2	12331:82
 set	N	2	morse_rxthresh	3	12331:83
 set	N	2	morse_rxthresh	4	12331:84
+set	N	2	settings_tx200	0	
+set	N	2	settings_tx200	1	3251:3f
+set	N	2	settings_tx350	0	3251:27
+set	N	2	settings_tx350	1	
+set	N	2	settings_tx500	0	3251:2b
+set	N	2	settings_tx500	1	
 set	N	2	gnss_on	0	12398:00
 set	N	2	gnss_on	1	
 set	N	2	gnss_gpspos	0	12399:00
@@ -1655,6 +1721,64 @@ set	H	4	settings_bdefchan	103	3245:67
 set	H	4	settings_bdefchan	104	3245:68
 set	H	4	settings_bdefchan	171	3245:ab
 set	H	4	settings_bdefchan	199	3245:c7
+set	H	3	limits.vhf_low	144.5	3272:14 3273:45
+set	H	3	limits.vhf_low	18.0	3272:01 3273:80
+set	H	3	limits.vhf_low	56.0	3272:05 3273:60
+set	H	4	limits.vhf_low	144.5	3272:14 3273:45
+set	H	4	limits.vhf_low	18.0	3272:01 3273:80
+set	H	4	limits.vhf_low	79.6	3272:07 3273:96
+set	H	3	limits.vhf_high	139.8	3274:13 3275:98
+set	H	3	limits.vhf_high	144.5	3274:14 3275:45
+set	H	3	limits.vhf_high	213.0	3274:21 3275:30
+set	H	3	limits.vhf_high	265.1	3274:26 3275:51
+set	H	3	limits.vhf_high	300.0	3274:30 3275:00
+set	H	3	limits.vhf_high	378.6	3274:37 3275:86
+set	H	3	limits.vhf_high	400.0	3274:40 3275:00
+set	H	3	limits.vhf_high	409.8	3274:40 3275:98
+set	H	3	limits.vhf_high	433.7	3274:43 3275:37
+set	H	3	limits.vhf_high	520.0	3274:52 3275:00
+set	H	3	limits.vhf_high	600.0	3274:60 3275:00
+set	H	4	limits.vhf_high	139.0	3274:13 3275:90
+set	H	4	limits.vhf_high	144.5	3274:14 3275:45
+set	H	4	limits.vhf_high	154.5	3274:15 3275:45
+set	H	4	limits.vhf_high	228.7	3274:22 3275:87
+set	H	4	limits.vhf_high	241.2	3274:24 3275:12
+set	H	4	limits.vhf_high	300.0	3274:30 3275:00
+set	H	4	limits.vhf_high	330.7	3274:33 3275:07
+set	H	4	limits.vhf_high	400.0	3274:40 3275:00
+set	H	4	limits.vhf_high	433.7	3274:43 3275:37
+set	H	4	limits.vhf_high	520.0	3274:52 3275:00
+set	H	4	limits.vhf_high	600.0	3274:60 3275:00
+set	H	3	limits.uhf_low	136.0	3276:13 3277:60
+set	H	3	limits.uhf_low	144.5	3276:14 3277:45
+set	H	3	limits.uhf_low	174.0	3276:17 3277:40
+set	H	3	limits.uhf_low	18.0	3276:01 3277:80
+set	H	3	limits.uhf_low	191.1	3276:19 3277:11
+set	H	3	limits.uhf_low	209.7	3276:20 3277:97
+set	H	3	limits.uhf_low	300.0	3276:30 3277:00
+set	H	3	limits.uhf_low	409.9	3276:40 3277:99
+set	H	3	limits.uhf_low	426.2	3276:42 3277:62
+set	H	3	limits.uhf_low	433.7	3276:43 3277:37
+set	H	3	limits.uhf_low	52.5	3276:05 3277:25
+set	H	4	limits.uhf_low	100.2	3276:10 3277:02
+set	H	4	limits.uhf_low	136.0	3276:13 3277:60
+set	H	4	limits.uhf_low	144.5	3276:14 3277:45
+set	H	4	limits.uhf_low	165.5	3276:16 3277:55
+set	H	4	limits.uhf_low	174.0	3276:17 3277:40
+set	H	4	limits.uhf_low	18.0	3276:01 3277:80
+set	H	4	limits.uhf_low	300.0	3276:30 3277:00
+set	H	4	limits.uhf_low	335.7	3276:33 3277:57
+set	H	4	limits.uhf_low	365.1	3276:36 3277:51
+set	H	4	limits.uhf_low	433.7	3276:43 3277:37
+set	H	3	limits.uhf_high	403.8	3278:40 3279:38
+set	H	3	limits.uhf_high	433.7	3278:43 3279:37
+set	H	3	limits.uhf_high	537.9	3278:53 3279:79
+set	H	3	limits.uhf_high	600.0	3278:60 3279:00
+set	H	4	limits.uhf_high	428.3	3278:42 3279:83
+set	H	4	limits.uhf_high	433.5	3278:43 3279:35
+set	H	4	limits.uhf_high	433.7	3278:43 3279:37
+set	H	4	limits.uhf_high	567.2	3278:56 3279:72
+set	H	4	limits.uhf_high	600.0	3278:60 3279:00
 set	H	3	gnss.fixlon.lon	-1.5	12404:00 12405:16 12406:e3 12407:60 12408:57
 set	H	3	gnss.fixlon.lon	-109.3456	12404:06 12405:84 12406:7b 12407:40 12408:57
 set	H	3	gnss.fixlon.lon	-179.9999	12404:0a 12405:ba 12406:94 12407:9c 12408:57
@@ -1884,9 +2008,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	=	7
 value	button_ltopkey1	?	0
-value	settings_tx200	=	0
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -1930,6 +2051,13 @@ value	morse_speed	?	0
 value	morse_tone	?	0
 value	morse_power	?	0
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	0
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -2014,9 +2142,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	?	0
 value	button_ltopkey1	?	0
-value	settings_tx200	=	1
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -2060,6 +2185,13 @@ value	morse_speed	=	3
 value	morse_tone	?	0
 value	morse_power	=	2
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	1
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -2334,12 +2466,6 @@ set	H	5	button_ltopkey1	3	3227:03
 set	H	5	button_ltopkey1	4	3227:04
 set	H	5	button_ltopkey1	5	3227:05
 set	H	5	button_ltopkey1	6	3227:06
-set	H	5	settings_tx200	0	
-set	H	5	settings_tx200	1	3251:3f
-set	H	5	settings_tx350	0	3251:27
-set	H	5	settings_tx350	1	
-set	H	5	settings_tx500	0	3251:2b
-set	H	5	settings_tx500	1	
 set	H	5	group_code	0	6193:00
 set	H	5	group_code	1	6193:ff
 set	H	5	group_code	2	6193:0e
@@ -2468,6 +2594,12 @@ set	H	5	morse_rxthresh	1	12331:81
 set	H	5	morse_rxthresh	2	12331:82
 set	H	5	morse_rxthresh	3	12331:83
 set	H	5	morse_rxthresh	4	12331:84
+set	H	5	settings_tx200	0	
+set	H	5	settings_tx200	1	3251:3f
+set	H	5	settings_tx350	0	3251:27
+set	H	5	settings_tx350	1	
+set	H	5	settings_tx500	0	3251:2b
+set	H	5	settings_tx500	1	
 set	H	5	gnss_on	0	12398:00
 set	H	5	gnss_on	1	
 set	H	5	gnss_gpspos	0	12399:00
@@ -2997,6 +3129,64 @@ set	G	7	settings_bdefchan	103	3245:67
 set	G	7	settings_bdefchan	104	3245:68
 set	G	7	settings_bdefchan	171	3245:ab
 set	G	7	settings_bdefchan	199	3245:c7
+set	G	6	limits.vhf_low	144.5	3272:14 3273:45
+set	G	6	limits.vhf_low	18.0	3272:01 3273:80
+set	G	6	limits.vhf_low	56.0	3272:05 3273:60
+set	G	7	limits.vhf_low	144.5	3272:14 3273:45
+set	G	7	limits.vhf_low	18.0	3272:01 3273:80
+set	G	7	limits.vhf_low	79.6	3272:07 3273:96
+set	G	6	limits.vhf_high	139.8	3274:13 3275:98
+set	G	6	limits.vhf_high	144.5	3274:14 3275:45
+set	G	6	limits.vhf_high	213.0	3274:21 3275:30
+set	G	6	limits.vhf_high	265.1	3274:26 3275:51
+set	G	6	limits.vhf_high	300.0	3274:30 3275:00
+set	G	6	limits.vhf_high	378.6	3274:37 3275:86
+set	G	6	limits.vhf_high	400.0	3274:40 3275:00
+set	G	6	limits.vhf_high	409.8	3274:40 3275:98
+set	G	6	limits.vhf_high	433.7	3274:43 3275:37
+set	G	6	limits.vhf_high	520.0	3274:52 3275:00
+set	G	6	limits.vhf_high	600.0	3274:60 3275:00
+set	G	7	limits.vhf_high	139.0	3274:13 3275:90
+set	G	7	limits.vhf_high	144.5	3274:14 3275:45
+set	G	7	limits.vhf_high	154.5	3274:15 3275:45
+set	G	7	limits.vhf_high	228.7	3274:22 3275:87
+set	G	7	limits.vhf_high	241.2	3274:24 3275:12
+set	G	7	limits.vhf_high	300.0	3274:30 3275:00
+set	G	7	limits.vhf_high	330.7	3274:33 3275:07
+set	G	7	limits.vhf_high	400.0	3274:40 3275:00
+set	G	7	limits.vhf_high	433.7	3274:43 3275:37
+set	G	7	limits.vhf_high	520.0	3274:52 3275:00
+set	G	7	limits.vhf_high	600.0	3274:60 3275:00
+set	G	6	limits.uhf_low	136.0	3276:13 3277:60
+set	G	6	limits.uhf_low	144.5	3276:14 3277:45
+set	G	6	limits.uhf_low	174.0	3276:17 3277:40
+set	G	6	limits.uhf_low	18.0	3276:01 3277:80
+set	G	6	limits.uhf_low	191.1	3276:19 3277:11
+set	G	6	limits.uhf_low	209.7	3276:20 3277:97
+set	G	6	limits.uhf_low	300.0	3276:30 3277:00
+set	G	6	limits.uhf_low	409.9	3276:40 3277:99
+set	G	6	limits.uhf_low	426.2	3276:42 3277:62
+set	G	6	limits.uhf_low	433.7	3276:43 3277:37
+set	G	6	limits.uhf_low	52.5	3276:05 3277:25
+set	G	7	limits.uhf_low	100.2	3276:10 3277:02
+set	G	7	limits.uhf_low	136.0	3276:13 3277:60
+set	G	7	limits.uhf_low	144.5	3276:14 3277:45
+set	G	7	limits.uhf_low	165.5	3276:16 3277:55
+set	G	7	limits.uhf_low	174.0	3276:17 3277:40
+set	G	7	limits.uhf_low	18.0	3276:01 3277:80
+set	G	7	limits.uhf_low	300.0	3276:30 3277:00
+set	G	7	limits.uhf_low	335.7	3276:33 3277:57
+set	G	7	limits.uhf_low	365.1	3276:36 3277:51
+set	G	7	limits.uhf_low	433.7	3276:43 3277:37
+set	G	6	limits.uhf_high	403.8	3278:40 3279:38
+set	G	6	limits.uhf_high	433.7	3278:43 3279:37
+set	G	6	limits.uhf_high	537.9	3278:53 3279:79
+set	G	6	limits.uhf_high	600.0	3278:60 3279:00
+set	G	7	limits.uhf_high	428.3	3278:42 3279:83
+set	G	7	limits.uhf_high	433.5	3278:43 3279:35
+set	G	7	limits.uhf_high	433.7	3278:43 3279:37
+set	G	7	limits.uhf_high	567.2	3278:56 3279:72
+set	G	7	limits.uhf_high	600.0	3278:60 3279:00
 set	G	6	gnss.fixlon.lon	-1.5	12404:00 12405:16 12406:e3 12407:60 12408:57
 set	G	6	gnss.fixlon.lon	-109.3456	12404:06 12405:84 12406:7b 12407:40 12408:57
 set	G	6	gnss.fixlon.lon	-179.9999	12404:0a 12405:ba 12406:94 12407:9c 12408:57
@@ -3226,9 +3416,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	=	7
 value	button_ltopkey1	?	0
-value	settings_tx200	=	0
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -3272,6 +3459,13 @@ value	morse_speed	?	0
 value	morse_tone	?	0
 value	morse_power	?	0
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	0
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -3356,9 +3550,6 @@ value	button_ssidekey2	?	0
 value	button_lsidekey2	?	0
 value	button_stopkey1	?	0
 value	button_ltopkey1	?	0
-value	settings_tx200	=	1
-value	settings_tx350	=	1
-value	settings_tx500	=	1
 value	group_code	?	0
 value	id.code	=	   
 value	dtmf.0.code	=	               
@@ -3402,6 +3593,13 @@ value	morse_speed	=	3
 value	morse_tone	?	0
 value	morse_power	=	2
 value	morse_rxthresh	?	0
+value	limits.vhf_low	?	136.0
+value	limits.vhf_high	?	174.0
+value	limits.uhf_low	?	400.0
+value	limits.uhf_high	?	520.0
+value	settings_tx200	=	1
+value	settings_tx350	=	1
+value	settings_tx500	=	1
 value	gnss_on	=	1
 value	gnss_gpspos	?	0
 value	gnss_gpstz	?	0
@@ -3676,12 +3874,6 @@ set	G	8	button_ltopkey1	3	3227:03
 set	G	8	button_ltopkey1	4	3227:04
 set	G	8	button_ltopkey1	5	3227:05
 set	G	8	button_ltopkey1	6	3227:06
-set	G	8	settings_tx200	0	
-set	G	8	settings_tx200	1	3251:3f
-set	G	8	settings_tx350	0	3251:27
-set	G	8	settings_tx350	1	
-set	G	8	settings_tx500	0	3251:2b
-set	G	8	settings_tx500	1	
 set	G	8	group_code	0	6193:00
 set	G	8	group_code	1	6193:ff
 set	G	8	group_code	2	6193:0e
@@ -3810,6 +4002,12 @@ set	G	8	morse_rxthresh	1	12331:81
 set	G	8	morse_rxthresh	2	12331:82
 set	G	8	morse_rxthresh	3	12331:83
 set	G	8	morse_rxthresh	4	12331:84
+set	G	8	settings_tx200	0	
+set	G	8	settings_tx200	1	3251:3f
+set	G	8	settings_tx350	0	3251:27
+set	G	8	settings_tx350	1	
+set	G	8	settings_tx500	0	3251:2b
+set	G	8	settings_tx500	1	
 set	G	8	gnss_on	0	12398:00
 set	G	8	gnss_on	1	
 set	G	8	gnss_gpspos	0	12399:00

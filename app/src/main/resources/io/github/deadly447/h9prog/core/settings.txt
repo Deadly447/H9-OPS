@@ -200,21 +200,6 @@ bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
 opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
 write	0 1 2 3 4 5 6
 read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
-choice	settings_tx200	200 TX	TD-H9  Specific	Set to allow TX on 200 Mhz band
-bits	3251:4
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx350	350 TX	TD-H9  Specific	Set to allow TX on 350 Mhz band
-bits	3251:3
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx500	500 TX	TD-H9  Specific	Set to allow TX on 500 Mhz band
-bits	3251:2
-opts	Off	On
-write	0 1
-read	0 1
 choice	group_code	Group Code	TD-H9  Specific/DTMF	Set the radio DTMF Group Code.
 bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
 opts		Off	*	#	A	B	C	D
@@ -370,6 +355,25 @@ bits	12331:0 12331:1 12331:2 12331:3
 opts	Weak	Med-Weak	Medium	Med-Str	Strong
 write	0 1 2 3 4
 read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+mhz	limits.vhf_low	VHF Lower Limit (MHz)	TD-H9  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 136.0 MHz. Changes apply when the radio is turned on again.	3272	1360
+mhz	limits.vhf_high	VHF Upper Limit (MHz)	TD-H9  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 174.0 MHz. Changes apply when the radio is turned on again.	3274	1740
+mhz	limits.uhf_low	UHF Lower Limit (MHz)	TD-H9  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 400.0 MHz. Changes apply when the radio is turned on again.	3276	4000
+mhz	limits.uhf_high	UHF Upper Limit (MHz)	TD-H9  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 520.0 MHz. Changes apply when the radio is turned on again.	3278	5200
+choice	settings_tx200	200 TX	TD-H9  Specific/Band Limits & TX	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9  Specific/Band Limits & TX	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9  Specific/Band Limits & TX	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
 choice	gnss_on	GPS On/Off	TD-H9  Specific/GNSS	Turn the GNSS GPS function On or Off
 bits	12398:0
 opts	Off	On
@@ -723,21 +727,6 @@ bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
 opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
 write	0 1 2 3 4 5 6
 read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
-choice	settings_tx200	200 TX	TD-H9-HAM  Specific	Set to allow TX on 200 Mhz band
-bits	3251:4
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx350	350 TX	TD-H9-HAM  Specific	Set to allow TX on 350 Mhz band
-bits	3251:3
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx500	500 TX	TD-H9-HAM  Specific	Set to allow TX on 500 Mhz band
-bits	3251:2
-opts	Off	On
-write	0 1
-read	0 1
 choice	group_code	Group Code	TD-H9-HAM  Specific/DTMF	Set the radio DTMF Group Code.
 bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
 opts		Off	*	#	A	B	C	D
@@ -893,6 +882,25 @@ bits	12331:0 12331:1 12331:2 12331:3
 opts	Weak	Med-Weak	Medium	Med-Str	Strong
 write	0 1 2 3 4
 read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+mhz	limits.vhf_low	VHF Lower Limit (MHz)	TD-H9-HAM  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 136.0 MHz. Changes apply when the radio is turned on again.	3272	1360
+mhz	limits.vhf_high	VHF Upper Limit (MHz)	TD-H9-HAM  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 174.0 MHz. Changes apply when the radio is turned on again.	3274	1740
+mhz	limits.uhf_low	UHF Lower Limit (MHz)	TD-H9-HAM  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 400.0 MHz. Changes apply when the radio is turned on again.	3276	4000
+mhz	limits.uhf_high	UHF Upper Limit (MHz)	TD-H9-HAM  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 520.0 MHz. Changes apply when the radio is turned on again.	3278	5200
+choice	settings_tx200	200 TX	TD-H9-HAM  Specific/Band Limits & TX	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9-HAM  Specific/Band Limits & TX	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9-HAM  Specific/Band Limits & TX	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
 choice	gnss_on	GPS On/Off	TD-H9-HAM  Specific/GNSS	Turn the GNSS GPS function On or Off
 bits	12398:0
 opts	Off	On
@@ -1246,21 +1254,6 @@ bits	3227:0 3227:1 3227:2 3227:3 3227:4 3227:5 3227:6 3227:7
 opts	None	FM Radio	GNSS SW	Cancel Sq	Tone	Alarm	Weather
 write	0 1 2 3 4 5 6
 read	0 1 2 3 4 5 6 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
-choice	settings_tx200	200 TX	TD-H9-GMRS  Specific	Set to allow TX on 200 Mhz band
-bits	3251:4
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx350	350 TX	TD-H9-GMRS  Specific	Set to allow TX on 350 Mhz band
-bits	3251:3
-opts	Off	On
-write	0 1
-read	0 1
-choice	settings_tx500	500 TX	TD-H9-GMRS  Specific	Set to allow TX on 500 Mhz band
-bits	3251:2
-opts	Off	On
-write	0 1
-read	0 1
 choice	group_code	Group Code	TD-H9-GMRS  Specific/DTMF	Set the radio DTMF Group Code.
 bits	6193:0 6193:1 6193:2 6193:3 6193:4 6193:5 6193:6 6193:7
 opts		Off	*	#	A	B	C	D
@@ -1416,6 +1409,25 @@ bits	12331:0 12331:1 12331:2 12331:3
 opts	Weak	Med-Weak	Medium	Med-Str	Strong
 write	0 1 2 3 4
 read	0 1 2 3 4 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+mhz	limits.vhf_low	VHF Lower Limit (MHz)	TD-H9-GMRS  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 136.0 MHz. Changes apply when the radio is turned on again.	3272	1360
+mhz	limits.vhf_high	VHF Upper Limit (MHz)	TD-H9-GMRS  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 174.0 MHz. Changes apply when the radio is turned on again.	3274	1740
+mhz	limits.uhf_low	UHF Lower Limit (MHz)	TD-H9-GMRS  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 400.0 MHz. Changes apply when the radio is turned on again.	3276	4000
+mhz	limits.uhf_high	UHF Upper Limit (MHz)	TD-H9-GMRS  Specific/Band Limits & TX	Transmit range limit the radio uses in Normal mode (HAM and GMRS modes keep their own). Built-in: 520.0 MHz. Changes apply when the radio is turned on again.	3278	5200
+choice	settings_tx200	200 TX	TD-H9-GMRS  Specific/Band Limits & TX	Set to allow TX on 200 Mhz band
+bits	3251:4
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx350	350 TX	TD-H9-GMRS  Specific/Band Limits & TX	Set to allow TX on 350 Mhz band
+bits	3251:3
+opts	Off	On
+write	0 1
+read	0 1
+choice	settings_tx500	500 TX	TD-H9-GMRS  Specific/Band Limits & TX	Set to allow TX on 500 Mhz band
+bits	3251:2
+opts	Off	On
+write	0 1
+read	0 1
 choice	gnss_on	GPS On/Off	TD-H9-GMRS  Specific/GNSS	Turn the GNSS GPS function On or Off
 bits	12398:0
 opts	Off	On

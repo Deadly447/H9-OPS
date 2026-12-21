@@ -130,6 +130,10 @@ would fit H9 OPS IS.
       protocol on service AE30 (stock did it on TIDRADIO's phone-app service, which P2 replaced
       with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on
       a radio; PocketCHIRP reads with it.
+- [x] **Band limits and compare before restoring** (1.4.2): the VHF/UHF transmit range limits
+      the radio stores (used in Normal mode) in Program radio → Radio settings and the CHIRP
+      driver (h9ops.4); restoring a file or backup first shows what would change, and a file for
+      another model or mode is refused. To try on a radio.
 - [x] **Stations: All · Direct · Via** (1.4.1): Direct is heard on RF by your own radio; digipeated,
       iGated and APRS-IS stations go under Via.
 - [x] **Programmer in the developer log** (1.4.1): steps, retries and errors, for reports.

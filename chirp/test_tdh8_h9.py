@@ -616,3 +616,69 @@ def test_real_image_settings_tab_opens():
         r = radio_from(f.read()[:8 + new.TDH9._memsize])
     for s in _all_settings(r):
         assert isinstance(str(s.value), str), s.get_name()
+
+
+# ---- band limits (image 0x0CC8-0x0CCF) --------------------------------------
+
+def _limits(r):
+    return {s.get_name(): s for s in _all_settings(r) if s.get_name().startswith("limits.")}
+
+
+def _with_limits(raw):
+    data = bytearray(synthetic_image())
+    data[0x0CC8:0x0CD0] = raw
+    return bytes(data)
+
+
+def test_stored_limits_show_in_mhz():
+    r = radio_from(_with_limits(bytes.fromhex("1360174040005200")))
+    shown = {k: float(v.value) for k, v in _limits(r).items()}
+    assert shown == {"limits.vhf_low": 136.0, "limits.vhf_high": 174.0,
+                     "limits.uhf_low": 400.0, "limits.uhf_high": 520.0}
+    assert not any(v.value.was_invalid for v in _limits(r).values())
+
+
+def test_unset_limits_show_the_built_in_ones_and_keep_the_bytes():
+    for fill in (b"\x00" * 8, b"\xff" * 8, bytes.fromhex("1A60174040005200")):
+        r = radio_from(_with_limits(fill))
+        lim = _limits(r)
+        assert float(lim["limits.vhf_low"].value) == 136.0
+        assert lim["limits.vhf_low"].value.was_invalid
+        r.set_settings(r.get_settings())
+        assert bytes(r._mmap.get_packed())[0x0CC8:0x0CCA] == fill[:2]
+
+
+def test_changing_a_limit_writes_bcd():
+    r = radio_from(_with_limits(bytes.fromhex("1360174040005200")))
+    s = r.get_settings()
+    lim = {e.get_name(): e for e in _walk(s) if e.get_name().startswith("limits.")}
+    lim["limits.uhf_high"].value.set_value(599.9)
+    lim["limits.vhf_low"].value.set_value(18.0)
+    r.set_settings(s)
+    assert bytes(r._mmap.get_packed())[0x0CC8:0x0CD0] == bytes.fromhex("0180174040005999")
+
+
+def test_a_lower_limit_above_the_upper_is_refused():
+    r = radio_from(_with_limits(b"\xff" * 8))
+    s = r.get_settings()
+    lim = {e.get_name(): e for e in _walk(s) if e.get_name().startswith("limits.")}
+    lim["limits.vhf_low"].value.set_value(200.0)       # upper is the built-in 174.0
+    from chirp import settings as S
+    with pytest.raises(S.InvalidValueError):
+        r.set_settings(s)
+
+
+def test_tx_switches_sit_with_the_limits():
+    from chirp import settings as S
+    spec = [g for g in radio_from(synthetic_image()).get_settings() if g.get_name() == "spec"][0]
+    grp = [g for g in spec if isinstance(g, S.RadioSettingGroup) and g.get_name() == "limits"][0]
+    assert [e.get_name() for e in grp][-3:] == ["settings_tx200", "settings_tx350", "settings_tx500"]
+
+
+def _walk(g):
+    from chirp import settings as S
+    for e in g:
+        if isinstance(e, S.RadioSetting):
+            yield e
+        elif isinstance(e, S.RadioSettingGroup):
+            yield from _walk(e)

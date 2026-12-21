@@ -60,6 +60,7 @@ public class RadioSettingsTest {
                 case INT: s.setInt(img, Integer.parseInt(v)); break;
                 case LATLON: s.setDegrees(img, Double.parseDouble(v)); break;
                 case ALT: s.setAltitude(img, (int) Double.parseDouble(v)); break;
+                case MHZ: s.setMhz(img, Double.parseDouble(v)); break;
                 case DTMF: s.setText(img, v.substring(1, v.length() - 1)); break;   // a Python repr
                 default: s.setText(img, v);
             }
@@ -97,6 +98,7 @@ public class RadioSettingsTest {
                 case CHOICE: assertEquals(what, Integer.parseInt(v), s.choice(img)); break;
                 case INT: case ALT: assertEquals(what, (int) Double.parseDouble(v), Integer.parseInt(s.display(img))); break;
                 case LATLON: assertEquals(what, Double.parseDouble(v), s.degrees(img), 1e-9); break;
+                case MHZ: assertEquals(what, Double.parseDouble(v), Double.parseDouble(s.display(img)), 1e-9); break;
                 default: assertEquals(what, RadioSettings.rstrip(v), s.text(img));
             }
             n++;
