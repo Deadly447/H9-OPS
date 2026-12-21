@@ -103,6 +103,20 @@ public final class Station {
         return lastVia == null ? "RF direct" : "RF via " + lastVia;
     }
 
+    /** Your own radio heard it straight from the station: on RF, no digipeater, not gated in by an
+     *  iGate, and (H9 OPS IS) not from APRS-IS. */
+    public static boolean rfDirect(AprsPacket p) {
+        return p != null && !p.viaIs && !p.thirdParty && p.heardVia == null;
+    }
+
+    /** For the Direct filter: any of its recent packets (the last {@value #KEEP_PACKETS}) was heard
+     *  direct by your radio, so a later copy from a digipeater or APRS-IS doesn't move it. */
+    public boolean heardDirect() {
+        if (rfDirect(last)) return true;
+        for (Heard h : history) if (rfDirect(h.packet)) return true;
+        return false;
+    }
+
     public Station(String name) {
         this.name = name;
     }

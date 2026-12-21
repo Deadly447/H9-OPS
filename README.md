@@ -351,7 +351,9 @@ has no internet permission; Obtainium does the checking for updates.
 5. **Stations** shows each station once, newest first: symbol, callsign, how
    long ago, and whether it was heard direct or through a digipeater. Tap one
    for its position, speed, altitude, comment, weather, telemetry and recent
-   packets.
+   packets. **All · Direct · Via** above the list: **Direct** is stations your
+   own radio heard on RF with no digipeater; **Via** is digipeated, iGated and
+   (H9 OPS IS) APRS-IS stations.
 6. **Log** shows every packet in order. Tap one for the raw text.
 
 The app keeps listening in the background (there is a notification with a

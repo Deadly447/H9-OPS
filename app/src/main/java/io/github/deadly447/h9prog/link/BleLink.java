@@ -52,6 +52,14 @@ public final class BleLink implements Link {
         return UUID.fromString(String.format("0000%04x-0000-1000-8000-00805f9b34fb", u));
     }
 
+    /** Connection details for an app's developer log (set before connecting). */
+    public static volatile io.github.deadly447.h9prog.core.Trace trace = io.github.deadly447.h9prog.core.Trace.NONE;
+
+    private static void note(String s) {
+        io.github.deadly447.h9prog.core.Trace t = trace;
+        if (t != null) t.note(s);
+    }
+
     public BleLink(Context ctx, BluetoothDevice dev) throws IOException {
         // Two tries: a first connect often fails on Android (status 133) and works straight after.
         for (int attempt = 1; attempt <= 2; attempt++) {
@@ -60,6 +68,7 @@ public final class BleLink implements Link {
             buf.reset();
             kissIn.reset();
             ready = new CountDownLatch(1);
+            note("Bluetooth: connecting, try " + attempt);
             gatt = dev.connectGatt(ctx, false, cb, BluetoothDevice.TRANSPORT_LE);
             try {
                 if (!ready.await(15, TimeUnit.SECONDS)) failure = "The radio didn't answer over Bluetooth";
@@ -76,13 +85,16 @@ public final class BleLink implements Link {
         if (failure == null && mtu < 40)
             failure = "The Bluetooth link is too small for programming (MTU " + mtu + "; needs 40)";
         if (failure != null) {
+            note("Bluetooth: " + failure);
             close();
             throw new IOException(failure);
         }
+        note("Bluetooth: ready, MTU " + mtu + (kissTx != null ? ", KISS service there (PIN unlock possible)" : ", no KISS service"));
     }
 
     private final BluetoothGattCallback cb = new BluetoothGattCallback() {
         @Override public void onConnectionStateChange(BluetoothGatt g, int status, int state) {
+            note("Bluetooth: state " + state + ", status " + status);
             if (state == BluetoothProfile.STATE_CONNECTED) {
                 g.requestConnectionPriority(BluetoothGatt.CONNECTION_PRIORITY_HIGH);
                 // a whole 37-byte block in one packet; if Android refuses the request there is
@@ -100,6 +112,7 @@ public final class BleLink implements Link {
         }
 
         @Override public void onMtuChanged(BluetoothGatt g, int m, int status) {
+            note("Bluetooth: MTU " + m + ", status " + status);
             if (status == BluetoothGatt.GATT_SUCCESS) mtu = m;
             g.discoverServices();
         }
@@ -127,6 +140,8 @@ public final class BleLink implements Link {
         }
 
         @Override public void onDescriptorWrite(BluetoothGatt g, BluetoothGattDescriptor d, int status) {
+            if (status != BluetoothGatt.GATT_SUCCESS) note("Bluetooth: subscription " + d.getCharacteristic().getUuid()
+                    + " refused, status " + status);
             if (status != BluetoothGatt.GATT_SUCCESS && d != kissCccd) {
                 failure = "The radio refused to send replies (notifications on AE02, status " + status + ")";
                 ready.countDown();
@@ -150,6 +165,7 @@ public final class BleLink implements Link {
         }
 
         @Override public void onCharacteristicWrite(BluetoothGatt g, BluetoothGattCharacteristic c, int status) {
+            if (status != BluetoothGatt.GATT_SUCCESS) note("Bluetooth: write to " + c.getUuid() + " failed, status " + status);
             writeDone.release();
         }
     };

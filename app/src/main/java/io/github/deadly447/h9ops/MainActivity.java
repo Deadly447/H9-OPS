@@ -91,6 +91,11 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private final List<Shortcuts.Item> slotItems = new ArrayList<>();
     private boolean slotsRecording;
     private LinearLayout msgRow;
+    /** Stations tab: All / Direct / Via filter. */
+    private LinearLayout filterRow;
+    private final Button[] filterBtns = new Button[3];
+    /** 0 all, 1 heard direct on RF by your radio, 2 everything else (digipeaters, iGates, APRS-IS). */
+    private int stationFilter;
     private View headerView, tabsView;
     private android.widget.FrameLayout mapHolder;
     private MapPane mapPane;        // created the first time the Map tab opens
@@ -252,7 +257,17 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     }
 
     private void refreshList() {
-        stationAdapter.setItems(repo.store.stations());
+        List<Station> all = repo.store.stations();
+        if (stationFilter != 0) {
+            List<Station> keep = new ArrayList<>();
+            for (Station st : all) {
+                // Direct: your radio heard it on RF with no digipeater. Via: everything else
+                // (digipeaters, iGates, and in H9 OPS IS, APRS-IS).
+                if (st.heardDirect() == (stationFilter == 1)) keep.add(st);
+            }
+            all = keep;
+        }
+        stationAdapter.setItems(all);
         logAdapter.setItems(repo.store.log());
         List<String> peers = new ArrayList<>(repo.messenger.peers());
         peerAdapter.setItems(peers);
@@ -264,8 +279,17 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                     : "No messages yet.\n\nMessages to " + repo.myCall() + " show up here. Tap New message to send one.")
                 : "Nothing heard yet.\n\nChoose your radio, press Connect, and packets the radio "
                     + "decodes will show up here.");
+        if (empty && tab == TAB_STATIONS && stationFilter != 0 && !repo.store.stations().isEmpty()) {
+            emptyText.setText(stationFilter == 1 ? "No stations heard direct on RF by your radio.\n\nTap All to see every station."
+                    : "No stations heard through a digipeater, an iGate or APRS-IS.\n\nTap All to see every station.");
+        }
         emptyText.setVisibility(empty && tab != TAB_MAP ? View.VISIBLE : View.GONE);
         msgRow.setVisibility(tab == TAB_MESSAGES ? View.VISIBLE : View.GONE);
+        filterRow.setVisibility(tab == TAB_STATIONS ? View.VISIBLE : View.GONE);
+        for (int k = 0; k < 3; k++) {
+            if (k == stationFilter) Ui.filled(filterBtns[k], 12);
+            else Ui.outline(filterBtns[k]);
+        }
         if (tab == TAB_MESSAGES) {
             int n = repo.board.entries(System.currentTimeMillis()).size(), unseen = repo.board.unseen();
             bulletinsBtn.setText("📢 Bulletins" + (n > 0 ? " · " + n : "") + (unseen > 0 ? " NEW" : ""));
@@ -356,6 +380,26 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
         nl.setMargins(dp(16), dp(2), dp(16), dp(6));
         root.addView(msgRow, nl);
+
+        // Stations: All / Direct / Via
+        filterRow = new LinearLayout(this);
+        String[] fl = {"All", "Direct", "Via"};
+        stationFilter = getSharedPreferences("ui", MODE_PRIVATE).getInt("station_filter", 0);
+        for (int k = 0; k < 3; k++) {
+            final int which = k;
+            filterBtns[k] = button(fl[k], v -> {
+                stationFilter = which;
+                getSharedPreferences("ui", MODE_PRIVATE).edit().putInt("station_filter", which).apply();
+                refreshList();
+                list.setSelection(0);
+            });
+            LinearLayout.LayoutParams fp = new LinearLayout.LayoutParams(0, dp(38), 1);
+            if (k > 0) fp.setMargins(dp(8), 0, 0, 0);
+            filterRow.addView(filterBtns[k], fp);
+        }
+        LinearLayout.LayoutParams frl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38));
+        frl.setMargins(dp(16), dp(2), dp(16), dp(6));
+        root.addView(filterRow, frl);
 
         emptyText = new TextView(this);
         emptyText.setGravity(Gravity.CENTER);

@@ -244,11 +244,19 @@ final class Programmer {
     }
 
     void say(String s) {
+        if (!s.equals(lastStatus) && !s.endsWith("%")) log("status: " + s);
         lastStatus = s;
         if (status != null) status.setText(s);
     }
 
     void post(Runnable r) { ui.post(r); }
+
+    /** To the developer log (when it's on): the programmer's steps, retries and errors. */
+    void log(String s) { repo.dev.log("PRG", s); }
+
+    static String err(Exception e) {
+        return e.getClass().getSimpleName() + ": " + (e.getMessage() == null ? "(no message)" : e.getMessage());
+    }
 
     boolean idle() {
         if (running) a.toast("Busy: wait until it's done");
@@ -283,6 +291,7 @@ final class Programmer {
     void releaseLink(Runnable then) {
         if (repo.state() == Repo.State.STOPPED) { then.run(); return; }
         resumeLink = true;
+        log("pausing the app's radio link (state " + repo.state() + ")");
         say("Pausing H9 OPS's radio link…");
         RadioService.stop(a);
         long t0 = SystemClock.elapsedRealtime();
@@ -299,6 +308,7 @@ final class Programmer {
     void resumeLink() {
         if (!resumeLink) return;
         resumeLink = false;
+        log("starting the app's radio link again");
         repo.markManualConnect();
         RadioService.start(a);
     }
@@ -314,10 +324,15 @@ final class Programmer {
         running = true;
         busy(true);
         say("Connecting…");
+        BleLink.trace = this::log;
         worker.execute(() -> {
+            long t0 = SystemClock.elapsedRealtime();
             try (Link link = maker.make()) {
+                log("connected over " + link.kind());
                 job.run(link);
+                log("job done in " + (SystemClock.elapsedRealtime() - t0) / 1000 + " s");
             } catch (Exception e) {
+                log("job failed after " + (SystemClock.elapsedRealtime() - t0) / 1000 + " s: " + err(e));
                 post(() -> say(e.getMessage() == null ? e.toString() : e.getMessage()));
             } finally {
                 post(() -> {
@@ -336,6 +351,8 @@ final class Programmer {
     @SuppressLint("MissingPermission")
     void withBle(LinkJob job) {
         String mac = repo.radioAddress(), name = repo.radioName();
+        log("Bluetooth job: radio " + name + " " + mac + ", Android " + Build.VERSION.RELEASE + " (API "
+                + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL);
         if (mac == null) { say("Choose your radio in H9 OPS first (⋮ → Choose radio)."); return; }
         String[] perms = Build.VERSION.SDK_INT >= 31
                 ? new String[]{Manifest.permission.BLUETOOTH_SCAN, Manifest.permission.BLUETOOTH_CONNECT}
@@ -361,6 +378,7 @@ final class Programmer {
                     if (done[0] || !(mac.equalsIgnoreCase(d.getAddress()) || (name != null && name.equals(n)))) return;
                     done[0] = true;
                     try { sc.stopScan(this); } catch (RuntimeException ignored) { }
+                    log("found " + n + " " + d.getAddress() + ", signal " + r.getRssi() + " dBm");
                     post(() -> {
                         running = false;
                         runJob(() -> new BleLink(a, d), job);
@@ -372,6 +390,7 @@ final class Programmer {
                 if (done[0]) return;
                 done[0] = true;
                 try { sc.stopScan(cb); } catch (RuntimeException ignored) { }
+                log("radio not found in 12 s (Android 11 and older need Location on to find Bluetooth devices)");
                 running = false;
                 busy(false);
                 resumeLink();
@@ -390,6 +409,8 @@ final class Programmer {
                     + "If it still isn't seen, try a USB-A to C cable on a USB-C OTG adapter.");
             return;
         }
+        log(String.format(Locale.US, "USB: %s %04X:%04X, permission %s", dev.getDeviceName(), dev.getVendorId(),
+                dev.getProductId(), um.hasPermission(dev) ? "yes" : "asking"));
         if (!um.hasPermission(dev)) {
             afterUsb = () -> withUsb(job);
             Intent i = new Intent(USB_PERMISSION).setPackage(a.getPackageName());
@@ -412,11 +433,12 @@ final class Programmer {
     // ---- read / write ---------------------------------------------------------------------
 
     Clone clone(Link link) {
-        return new Clone(link).timeout(link instanceof BleLink ? 1000 : 500);
+        return new Clone(link).timeout(link instanceof BleLink ? 1000 : 500).trace(this::log);
     }
 
     void read(Link link) throws Exception {
         Image img = clone(link).download(this::progress);
+        log("read " + describe(img));
         File f = backup(img, "read");
         post(() -> {
             image = img;
@@ -451,11 +473,14 @@ final class Programmer {
         String pin = saved == null ? "" : saved;
         Image img = toWrite;
         Clone c = clone(link);
+        log("write: PIN " + (pin.isEmpty() ? "none saved" : "saved (" + pin.length() + " digits)"));
         Image before = c.download((d, t, w) -> progress(d, t, "Backing up"));
+        log("radio before the write: " + describe(before));
         File f = backup(before, "before-write");
         if (link instanceof BleLink && !pin.isEmpty()) {
             post(() -> say("Unlocking with the radio PIN…"));
             char r = ((BleLink) link).unlock(pin);
+            log("PIN unlock answer: " + (r == 0 ? "none" : String.valueOf(r)));
             if (r == 'B') throw new Exception("The radio says the PIN saved in H9 OPS is wrong. Nothing was "
                     + "written (backup: " + f.getName() + "). Fix it in Settings → Radio.");
             if (r == 'X') throw new Exception("Too many wrong PINs. Confirm APRS Mute in the radio's menu, "
@@ -469,6 +494,10 @@ final class Programmer {
         byte[] window = img.hasP2() && before.hasP2() ? RadioSettings.p2Block(img) : null;
         boolean windowChanged = window != null && !Arrays.equals(window, RadioSettings.p2Block(before));
         boolean windowWritable = usb || RadioSettings.p2WindowOverBluetooth(before);
+        log("write plan: " + plan.size() + " blocks" + (plan.isEmpty() ? "" : String.format(Locale.US,
+                " (0x%04X-0x%04X)", plan.get(0), plan.get(plan.size() - 1))) + "; P2 window "
+                + (window == null ? "none" : windowChanged ? (windowWritable ? "changed, writing" : "changed, not over Bluetooth before P2.6")
+                : "unchanged"));
         if (plan.isEmpty() && !(windowChanged && windowWritable)) {
             String why = windowChanged ? " P2 settings over Bluetooth need P2.6 firmware: write them over USB-C." : "";
             post(() -> {
@@ -498,6 +527,8 @@ final class Programmer {
                 for (int pass = 1; ; pass++) {
                     Image back = c.download((d, t, w) -> progress(d, t, "Checking"));
                     List<Integer> bad = Clone.differences(want, back);
+                    log("check " + pass + ": " + (bad.isEmpty() ? "all blocks match"
+                            : bad.size() + String.format(Locale.US, " differ (first 0x%04X)", bad.get(0))));
                     if (bad.isEmpty()) break;
                     if (pass > 3) throw new IOException(bad.size() + " blocks still don't match after "
                             + "3 rewrites (first at 0x" + Integer.toHexString(bad.get(0)) + ")");
@@ -520,6 +551,15 @@ final class Programmer {
             say("Done: written over " + link.kind() + " and checked by reading it back." + note
                     + " The radio as it was is backed up as " + f.getName() + ".");
         });
+    }
+
+    /** Model, ident and P2 features, for the log. */
+    static String describe(Image img) {
+        StringBuilder b = new StringBuilder(img.model().model).append(", ident ");
+        for (int i = 0; i < Image.IDENT_LEN; i++) b.append(String.format("%02X", img.bytes()[i] & 0xFF));
+        if (img.hasP2()) b.append(", P2 features ").append(img.bytes()[Image.IDENT_LEN + Image.MEMSIZE + 3] & 0xFF);
+        else b.append(", no P2 window");
+        return b.toString();
     }
 
     // ---- files ----------------------------------------------------------------------------

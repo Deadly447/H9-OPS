@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4.1
+
+### H9 OPS and H9 OPS IS
+
+- **Stations: All · Direct · Via.** **Direct** is stations your own radio heard on RF, straight
+  from the station: no digipeater, not gated in by an iGate. **Via** is everything else:
+  digipeated, iGated, and in H9 OPS IS everything from APRS-IS. A station stays under Direct
+  while one of its last 30 packets was heard direct, so a later APRS-IS or digipeated copy
+  doesn't move it. The choice is remembered.
+- **Program radio writes to the developer log** (Settings → developer log): which link, the
+  phone and Android version, the radio found and its signal, the Bluetooth link size and
+  subscriptions, the radio's model and firmware features, each handshake or block retry and
+  why, the write plan, the PIN answer, every read-back check, and the exact error. Export the
+  log after a failed write and it shows where it stopped. (It logs whether a PIN is saved and
+  how many digits, never the PIN.)
+
 ## 1.4.0
 
 ### H9 OPS and H9 OPS IS: program the radio from the app

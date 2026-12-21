@@ -130,6 +130,9 @@ would fit H9 OPS IS.
       protocol on service AE30 (stock did it on TIDRADIO's phone-app service, which P2 replaced
       with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on
       a radio; PocketCHIRP reads with it.
+- [x] **Stations: All · Direct · Via** (1.4.1): Direct is heard on RF by your own radio; digipeated,
+      iGated and APRS-IS stations go under Via.
+- [x] **Programmer in the developer log** (1.4.1): steps, retries and errors, for reports.
 - [x] **A programmer in H9 OPS** (1.4.0, both editions): read, back up, edit channels and
       settings, import a CHIRP CSV and write the radio over Bluetooth (P2.5+) or USB-C. CSV
       import and settings are checked against CHIRP itself. Reading and writing over Bluetooth

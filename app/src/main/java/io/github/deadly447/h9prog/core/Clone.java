@@ -29,6 +29,11 @@ public final class Clone {
 
     public Clone(Link link) { this.link = link; }
 
+    private Trace trace = Trace.NONE;
+
+    /** Reports retries and their reasons (an app's developer log). */
+    public Clone trace(Trace t) { this.trace = t == null ? Trace.NONE : t; return this; }
+
     /** Longer waits for a slow link (Bluetooth). */
     public Clone timeout(int ms) { this.timeoutMs = ms; return this; }
 
@@ -42,17 +47,23 @@ public final class Clone {
             link.write(MAGIC);
             byte[] a = link.read(1, timeoutMs * Math.min(i + 1, BACKOFF_MAX));
             if (a.length > 0) heard = true;
-            if (a.length != 1 || a[0] != ACK) continue;
+            if (a.length != 1 || a[0] != ACK) {
+                trace.note("handshake " + (i + 1) + ": " + (a.length == 0 ? "no answer to the magic"
+                        : String.format("answer 0x%02X, not OK", a[0] & 0xFF)));
+                continue;
+            }
             link.write(new byte[]{0x02});
             byte[] id = readIdent(timeoutMs * Math.min(i + 1, BACKOFF_MAX));
             if (id.length != 8) {
                 last = new RadioException("The radio's ident was " + id.length + " bytes, not 8");
+                trace.note("handshake " + (i + 1) + ": " + last.getMessage());
                 exit();
                 continue;
             }
             if (!(id[0] == 'T' && id[1] == 'D' && id[2] == 'H' && id[3] == '9')) {
                 last = new RadioException("This isn't a TD-H9 (it says "
                         + new String(id, 0, 4, java.nio.charset.StandardCharsets.ISO_8859_1) + ")");
+                trace.note("handshake " + (i + 1) + ": " + last.getMessage());
                 exit();
                 continue;
             }
@@ -60,10 +71,12 @@ public final class Clone {
             byte[] a2 = link.read(1, timeoutMs * Math.min(i + 1, BACKOFF_MAX));
             if (a2.length != 1 || a2[0] != ACK) {
                 last = new RadioException("The radio didn't accept programming mode");
+                trace.note("handshake " + (i + 1) + ": no OK after the ident");
                 exit();
                 continue;
             }
             drain();          // a late duplicate ACK (see readIdent) mustn't meet the first block
+            trace.note("programming mode: ident " + hex(id) + (i > 0 ? " after " + (i + 1) + " tries" : ""));
             return id;
         }
         if (last != null) throw last;
@@ -161,6 +174,7 @@ public final class Clone {
             try {
                 b = readBlock(addr, size, t);
             } catch (RadioException e) {
+                trace.note("read try " + t + ": " + e.getMessage());
                 if (e.silent || t == limit) throw e;
                 drain(t);
                 continue;
@@ -198,6 +212,7 @@ public final class Clone {
                 writeBlock(addr, data, t);
                 return;
             } catch (RadioException e) {
+                trace.note("write try " + t + ": " + e.getMessage());
                 if (t == BLOCK_TRIES) throw e;
                 drain(t);
             }
@@ -353,5 +368,11 @@ public final class Clone {
         } finally {
             exit();
         }
+    }
+
+    static String hex(byte[] b) {
+        StringBuilder s = new StringBuilder();
+        for (byte x : b) s.append(String.format("%02X", x & 0xFF));
+        return s.toString();
     }
 }
