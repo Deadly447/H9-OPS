@@ -2,6 +2,8 @@
 
 ## 1.4.3
 
+- **Firmware P2.6 is tested on a radio** (2026-12-22): flashed and working. P2.5 stays
+  available.
 - **Stations: All · RF · Via.** RF is every station your own radio heard and passed to the
   phone, straight from the station or through a digipeater (or gated onto RF by an iGate).
   Via is what came from APRS-IS (H9 OPS IS). In 1.4.1–1.4.2, "Direct" left out digipeated

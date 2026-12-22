@@ -4,10 +4,10 @@
 firmware V1.0.38 with additions. The radio works as before; the stock menus,
 channels and settings stay. The Radio Info screen shows `V1.0.38.P2.6`.
 
-> **P2.6 is new (2026-12-20) and hasn't been tested on a radio yet**; it was checked in an
-> emulator and against P2.5 byte by byte (see below). **P2.5** is tested on a radio and stays
-> here. P2.6 only changes how the P2 settings are written over Bluetooth, so if anything is
-> wrong with it, flash P2.5 and everything else is the same.
+> **P2.6 is tested on a radio** (2026-12-22), after an emulator check and a byte-by-byte
+> comparison with P2.5 (see below). **P2.5** stays here. P2.6 only changes how the P2 settings
+> are written over Bluetooth, so if anything is wrong with it, flash P2.5 and everything else
+> is the same.
 
 | Added | What it does |
 |---|---|

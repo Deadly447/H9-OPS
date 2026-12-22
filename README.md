@@ -43,7 +43,7 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 
 | What | Download | For |
 |---|---|---|
-| **H9 OPS firmware P2.6** *(new, not yet tested on a radio)* | [`TD-H9-V1.0.38.P2.6.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.6.fw) | the radio |
+| **H9 OPS firmware P2.6** *(tested on a radio)* | [`TD-H9-V1.0.38.P2.6.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.6.fw) | the radio |
 | **H9 OPS firmware P2.5** *(tested on a radio)* | [`TD-H9-V1.0.38.P2.5.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.P2.5.fw) | the radio |
 | **Official TD-H9 firmware V1.0.38** | [`TD-H9-V1.0.38.fw`](https://github.com/Deadly447/H9-OPS/raw/main/TD-H9-V1.0.38.fw) | going back to stock, if you ever want to |
 | **H9 OPS Desktop** | Windows: [`H9-OPS-Desktop.exe`](https://github.com/Deadly447/H9-OPS/releases/download/desktop-v0.6.1/H9-OPS-Desktop.exe) · Linux: [this repository as a ZIP](https://github.com/Deadly447/H9-OPS/archive/refs/heads/main.zip) | flashing the radio and making offline maps |
@@ -277,8 +277,8 @@ release.
 ## Radio firmware (P2.6)
 
 The app talks to the radio through services that only exist in the custom
-firmware. **P2.6** is the newest (new, not yet tested on a radio) and **P2.5** the newest
-tested on one; the app works the same with either (and with P2.4, P2.2, P2.1 and P2). It is
+firmware. **P2.6** is the newest (tested on a radio 2026-12-22; **P2.5** stays
+available); the app works the same with either (and with P2.4, P2.2, P2.1 and P2). It is
 based on TD-H9 firmware V1.0.38 and adds:
 
 | Feature | What it does for the app |

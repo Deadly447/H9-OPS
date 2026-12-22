@@ -144,7 +144,7 @@ would fit H9 OPS IS.
       import and settings are checked against CHIRP itself. Reading and writing over Bluetooth
       work on a radio (P2.5). Over USB some phones (Galaxy S26+) need a USB-A to C cable on an
       OTG adapter, as the radio's port doesn't make a phone act as host.
-- [x] **P2.6: P2 settings over Bluetooth** (public 2026-12-20, not yet tested on a radio).
+- [x] **P2.6: P2 settings over Bluetooth** (public 2026-12-20, tested on a radio 2026-12-22).
       Scan speed, APRS mute, SQ tail, RX filter, PTT beep and MDC can be written over
       Bluetooth, not only over USB. The CHIRP driver (h9ops.3) writes them over Bluetooth only
       on P2.6. To confirm on a radio.
