@@ -83,6 +83,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private final Handler ui = new Handler(Looper.getMainLooper());
     private TextView emptyText, footer;
     private RadioCard radioCard;
+    private CollapsingHeader cardHeader;   // the card closes as the list scrolls
     private Button newMsgBtn, bulletinsBtn;
     /** The two rows under the radio card (Settings → Tabs and shortcuts). */
     private Shortcuts shortcuts;
@@ -312,6 +313,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             bulletinsBtn.setText("📢 Bulletins" + (n > 0 ? " · " + n : "") + (unseen > 0 ? " NEW" : ""));
         }
         if (mapPane != null) mapPane.stationsChanged();
+        if (cardHeader != null) list.post(cardHeader::update);
     }
 
     // ---------------------------------------------------------------- layout
@@ -355,13 +357,20 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         // On the Map tab the card is one line; a tap opens it fully (another tap: radio details).
         radioCard = new RadioCard(this, v -> {
             if (radioCard.compact()) radioCard.setCompact(false);
+            else if (cardHeader != null && cardHeader.collapsed()) cardHeader.scrollToTop();
             else showRadioInfo();
         }, v -> toggleConnection());
+        // The card and the rows under it sit over the top of the list, in one frame with it;
+        // as the list scrolls the card closes in step (CollapsingHeader).
+        android.widget.FrameLayout body = new android.widget.FrameLayout(this);
+        LinearLayout topCol = new LinearLayout(this);
+        topCol.setOrientation(LinearLayout.VERTICAL);
+        topCol.setBackgroundColor(Ui.BG);
         View card = radioCard.root;
         LinearLayout.LayoutParams cl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         cl.setMargins(dp(16), dp(8), dp(16), 0);
-        root.addView(card, cl);
+        topCol.addView(card, cl);
 
         // two rows: four tabs in a segmented bar, then four tools (Settings → Tabs and shortcuts)
         LinearLayout slots = new LinearLayout(this);
@@ -380,7 +389,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         LinearLayout.LayoutParams tbl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.WRAP_CONTENT);
         tbl.setMargins(dp(16), dp(14), dp(16), dp(8));
-        root.addView(slots, tbl);
+        topCol.addView(slots, tbl);
         buildSlots();
 
         newMsgBtn = button("New message", v -> newMessage(null));
@@ -396,7 +405,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         LinearLayout.LayoutParams nl = new LinearLayout.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, dp(44));
         nl.setMargins(dp(16), dp(2), dp(16), dp(6));
-        root.addView(msgRow, nl);
+        topCol.addView(msgRow, nl);
 
         // Stations: All / RF / Via
         filterRow = new LinearLayout(this);
@@ -416,14 +425,15 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         }
         LinearLayout.LayoutParams frl = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(38));
         frl.setMargins(dp(16), dp(2), dp(16), dp(6));
-        root.addView(filterRow, frl);
+        topCol.addView(filterRow, frl);
 
         emptyText = new TextView(this);
         emptyText.setGravity(Gravity.CENTER);
         emptyText.setTextColor(Ui.muted);
         emptyText.setTextSize(14);
         emptyText.setPadding(dp(32), dp(48), dp(32), dp(16));
-        root.addView(emptyText);
+        body.addView(emptyText, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
 
         list = new ListView(this);
         list.setDivider(new android.graphics.drawable.ColorDrawable(Ui.DIVIDER));
@@ -446,11 +456,18 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                     .show();
             return true;
         });
-        root.addView(list, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        body.addView(list, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
 
         mapHolder = new android.widget.FrameLayout(this);
         mapHolder.setVisibility(View.GONE);
-        root.addView(mapHolder, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        body.addView(mapHolder, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+        body.addView(topCol, new android.widget.FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT));
+        root.addView(body, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1));
+        cardHeader = new CollapsingHeader(topCol, radioCard, list, new View[]{slots, msgRow, filterRow},
+                new View[]{emptyText, mapHolder});
 
         footer = new TextView(this);
         footer.setTypeface(Ui.mono());

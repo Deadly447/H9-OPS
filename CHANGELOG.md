@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.5
+
+- **The radio card closes as you scroll.** Scrolling the Stations, Messages or Log list closes
+  the card from the bottom up, in step with your finger, down to its top line (link state and
+  battery); the tabs and filter rows move up with it. Back at the top it's open again. Let go
+  half-way and it glides to open or closed. Tap the one-line card to go back to the top.
+- A row no longer stays highlighted when a swipe starts on it.
+
 ## 1.4.4
 
 - **Firmware version.** The radio card shows the radio's firmware (`P2.6`, `P2.5` ...; P2 to

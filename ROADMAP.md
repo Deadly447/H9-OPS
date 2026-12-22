@@ -123,6 +123,8 @@ would fit H9 OPS IS.
       Linux leaves the radio at *APRS Info: Querying...* (Windows fixes it),
       though USB captures of both look the same. Once found, the APRS CHIP tab
       sends the update itself, on Linux and Windows.
+- [x] **Radio card closes as the list scrolls** (1.4.5): in step with the finger, down to its
+      top line; open again at the top.
 - [x] **Firmware version in the app** (1.4.4): the radio card shows it (P2.6, P2.5 ...),
       with a note when a newer P2 is out; the Radio dialog and exported logs give the full
       version, and the programmer says which firmware the radio has when P2 settings over

@@ -23,10 +23,11 @@ import android.widget.TextView;
  * and the Connect / Disconnect button. Tapping the card opens the radio details.
  */
 final class RadioCard {
-    final LinearLayout root;
+    final CutLayout root;
     final Button button;
     private final Context c;
     private final View dot;
+    private View topRow;
     private final TextView state, battery, device;
     private final LinearLayout bar, table;
     private final View barFill, barRest;
@@ -40,10 +41,9 @@ final class RadioCard {
 
     RadioCard(Context c, View.OnClickListener onCard, View.OnClickListener onButton) {
         this.c = c;
-        root = new LinearLayout(c);
+        root = new CutLayout(c, new Brackets(dp(1), dp(2), dp(14), dp(6)));
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(dp(14), dp(14), dp(14), dp(12));
-        root.setBackground(new Brackets(dp(1), dp(2), dp(14), dp(6)));
         root.setOnClickListener(onCard);
 
         // RADIO LINK  ● LISTENING                    62% · 7.74V
@@ -61,6 +61,7 @@ final class RadioCard {
         battery = text("", 13, Ui.text, true);
         top.addView(battery);
         root.addView(top);
+        topRow = top;
 
         // battery bar
         bar = new LinearLayout(c);
@@ -146,6 +147,70 @@ final class RadioCard {
     }
 
     boolean compact() { return compact; }
+
+    /** How far the card can close while a list scrolls: all but its top line (link state and
+     *  battery). 0 when it is already one line. */
+    int collapsible() {
+        if (compact || topRow == null || root.getHeight() == 0) return 0;
+        return Math.max(0, root.getHeight() - (topRow.getBottom() + dp(10)));
+    }
+
+    /** Hides the lowest px of the card (brackets redrawn at the new bottom), fading the rows
+     *  under the top line as they go. */
+    void setCut(int px) {
+        int max = collapsible();
+        if (max == 0) px = 0;
+        root.setCut(px);
+        float a = max == 0 ? 1f : Math.max(0f, 1f - px / (0.6f * max));
+        for (int i = 0; i < root.getChildCount(); i++) {
+            View v = root.getChildAt(i);
+            if (v != topRow) v.setAlpha(a);
+        }
+    }
+
+    int cut() { return root.cut(); }
+
+    /**
+     * The card's layout. It draws its brackets itself so that, with part of it hidden, the
+     * bottom brackets sit at the visible bottom edge (a view background would keep its size).
+     */
+    static final class CutLayout extends LinearLayout {
+        private final Drawable frame;
+        private int cut;
+
+        CutLayout(Context c, Drawable frame) {
+            super(c);
+            this.frame = frame;
+            setWillNotDraw(false);
+        }
+
+        void setCut(int px) {
+            px = Math.max(0, px);
+            if (px == cut) return;
+            cut = px;
+            invalidate();
+        }
+
+        int cut() { return cut; }
+
+        @Override
+        public void draw(Canvas cv) {
+            int h = Math.max(0, getHeight() - cut);
+            cv.save();
+            cv.clipRect(0, 0, getWidth(), h);
+            frame.setBounds(0, 0, getWidth(), h);
+            frame.draw(cv);
+            super.draw(cv);
+            cv.restore();
+        }
+
+        @Override
+        public boolean dispatchTouchEvent(android.view.MotionEvent e) {
+            // the hidden part takes no touches (the rows slid over it get them)
+            if (e.getActionMasked() == android.view.MotionEvent.ACTION_DOWN && e.getY() > getHeight() - cut) return false;
+            return super.dispatchTouchEvent(e);
+        }
+    }
 
     private void applyCompact() {
         int full = compact ? View.GONE : View.VISIBLE;
