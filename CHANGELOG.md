@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.4
+
+- **Firmware version.** The radio card shows the radio's firmware (`P2.6`, `P2.5` ...; P2 to
+  P2.3 don't say, so "P2–P2.3"), with "(P2.6 out)" when a newer one is available. Tap the card
+  for the full version (`V1.0.38.P2.6`). Exported logs include it, and Program radio says
+  which firmware the radio has when P2 settings over Bluetooth need P2.6.
+- After programming over Bluetooth, the app waits 2 s before reconnecting, so Android has let
+  go of the programmer's connection (the first try was sometimes refused).
+
 ## 1.4.3
 
 - **Firmware P2.6 is tested on a radio** (2026-12-22): flashed and working. P2.5 stays

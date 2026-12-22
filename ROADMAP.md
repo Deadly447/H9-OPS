@@ -123,9 +123,10 @@ would fit H9 OPS IS.
       Linux leaves the radio at *APRS Info: Querying...* (Windows fixes it),
       though USB captures of both look the same. Once found, the APRS CHIP tab
       sends the update itself, on Linux and Windows.
-- [ ] **Firmware version in the app.** The radio already answers a version
-      request (P2.4); the app will show it on the radio card and warn when the
-      firmware is older than the app expects.
+- [x] **Firmware version in the app** (1.4.4): the radio card shows it (P2.6, P2.5 ...),
+      with a note when a newer P2 is out; the Radio dialog and exported logs give the full
+      version, and the programmer says which firmware the radio has when P2 settings over
+      Bluetooth need P2.6.
 - [x] **P2.5: programming over Bluetooth** (public 2026-12-20). The radio answers CHIRP's
       protocol on service AE30 (stock did it on TIDRADIO's phone-app service, which P2 replaced
       with BLE KISS); writing needs the radio PIN when one is set. Reading and writing work on

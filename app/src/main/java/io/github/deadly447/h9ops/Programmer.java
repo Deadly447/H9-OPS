@@ -307,12 +307,22 @@ final class Programmer {
     }
 
     /** Starts H9 OPS's link again if programming stopped it. */
+    /** " (this radio has P2.5)" when the app knows the radio's firmware, else "". */
+    String hasFw() {
+        String fw = repo.firmwareName();
+        return fw == null ? "" : " (this radio has " + fw + ")";
+    }
+
     void resumeLink() {
         if (!resumeLink) return;
         resumeLink = false;
         log("starting the app's radio link again");
         repo.markManualConnect();
-        RadioService.start(a);
+        // a moment for Android to let go of the programmer's Bluetooth connection first
+        // (straight away, the first try was refused: "phone closed the connection")
+        new android.os.Handler(android.os.Looper.getMainLooper()).postDelayed(() -> {
+            if (!running) RadioService.start(a);              // unless another job took the radio
+        }, 2000);
     }
 
     // ---- connections ----------------------------------------------------------------------
@@ -555,7 +565,8 @@ final class Programmer {
                 + (window == null ? "none" : windowChanged ? (windowWritable ? "changed, writing" : "changed, not over Bluetooth before P2.6")
                 : "unchanged"));
         if (plan.isEmpty() && !(windowChanged && windowWritable)) {
-            String why = windowChanged ? " P2 settings over Bluetooth need P2.6 firmware: write them over USB-C." : "";
+            String why = windowChanged ? " P2 settings over Bluetooth need P2.6 firmware" + hasFw()
+                    + ": write them over USB-C, or update the radio." : "";
             post(() -> {
                 asRead = before;
                 if (!windowChanged) changed = false;
@@ -575,7 +586,8 @@ final class Programmer {
                         + "else was written. Backup: " + f.getName() + ".");
             p2note = " P2 settings written.";
         } else if (windowChanged) {
-            p2note = " P2 settings NOT written: over Bluetooth that needs P2.6 firmware; write them over USB-C.";
+            p2note = " P2 settings NOT written: over Bluetooth that needs P2.6 firmware" + hasFw()
+                    + "; write them over USB-C, or update the radio.";
         }
         if (!plan.isEmpty()) {
             try {

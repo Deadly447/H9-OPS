@@ -666,6 +666,49 @@ public final class Repo {
         changed();
     }
 
+    // ---- firmware version (P2.4 and later) ----
+    private FirmwareVersion firmware;
+    private boolean firmwareMissing;
+
+    /** The radio's firmware version on this connection, or null (not asked yet, or older than P2.4). */
+    public FirmwareVersion firmware() { return firmware; }
+
+    void onFirmware(FirmwareVersion v) {
+        boolean news = firmware == null || !firmware.text.equals(v.text);
+        firmware = v;
+        firmwareMissing = false;
+        prefs.edit().putString("radio_firmware", v.text).apply();
+        if (news) dev.log("INFO", "firmware " + v.text);
+        changed();
+    }
+
+    /** No answer to the version question while the info question was answered: P2 to P2.3. */
+    void onFirmwareMissing() {
+        firmwareMissing = true;
+        dev.log("INFO", "no answer to the version question: firmware P2 to P2.3");
+        changed();
+    }
+
+    /** For the radio card and logs: "P2.6", "P2–P2.3", "stock or older than P2", or null when not known yet. */
+    public String firmwareName() {
+        if (firmware != null) return firmware.shortName();
+        if (firmwareMissing) return "P2–P2.3";
+        if (infoMissing) return "older than P2";
+        return null;
+    }
+
+    /** The full version for the developer log and exported logs ("V1.0.38.P2.6"), or the short name. */
+    public String firmwareText() {
+        if (firmware != null) return firmware.text;
+        String n = firmwareName();
+        if (n != null) return n;
+        String last = prefs.getString("radio_firmware", null);
+        return last == null ? "not known yet" : last + " (last seen)";
+    }
+
+    /** A newer H9 OPS firmware is out than the radio has (P2 to P2.5). */
+    public boolean firmwareOutdated() { return firmwareMissing || (firmware != null && firmware.outdated()); }
+
     // ---- connection state ----
     public State state() { return state; }
     public String stateText() { return stateText; }
@@ -676,6 +719,8 @@ public final class Repo {
             long now = connectedAt;
             radioInfo = null;
             infoMissing = false;
+            firmware = null;
+            firmwareMissing = false;
             checkWanted = channelReminder();
             checklistDue = ChannelCheck.remind(channelReminder(), now, prefs.getLong("chb_shown", 0), manualConnect);
             if (checklistDue) manualConnect = false;

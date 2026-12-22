@@ -201,7 +201,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         boolean connected = s == Repo.State.CONNECTED;
         String name = repo.radioName(), mac = repo.radioAddress();
         String radio = mac == null ? "No radio chosen" : (name != null ? name.replace("(BLE)", "").trim() : mac)
-                + " · BLE" + (repo.radioPin() != null ? " · PIN LOCKED" : "");
+                + " · BLE" + (repo.radioPin() != null ? " · PIN LOCKED" : "") + firmwareTag();
         String link = repo.linkStatus();                     // H9 OPS IS: APRS-IS status
         radioCard.update(s, repo.radioInfo(), radio, link == null ? repo.stateText() : repo.stateText() + "\n" + link,
                 repo.quietHint());
@@ -242,6 +242,23 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         }
     }
 
+    /** " · P2.6" on the radio card while connected, with a note when a newer firmware is out. */
+    private String firmwareTag() {
+        String fw = repo.state() == Repo.State.CONNECTED ? repo.firmwareName() : null;
+        if (fw == null) return "";
+        return " · " + fw + (repo.firmwareOutdated() ? " (" + FirmwareVersion.NEWEST + " out)" : "");
+    }
+
+    /** The firmware line at the top of the Radio dialog. */
+    private String firmwareLine() {
+        FirmwareVersion v = repo.firmware();
+        String fw = v != null ? v.text : repo.firmwareName();
+        if (fw == null) return "";
+        return "Firmware: " + fw + (repo.firmwareOutdated()
+                ? "\n" + FirmwareVersion.NEWEST + " is out (P2 settings over Bluetooth); see the H9 OPS firmware page on GitHub." : "")
+                + "\n\n";
+    }
+
     /** Tap on the connection card: what the radio reports (P2 firmware). */
     private void showRadioInfo() {
         RadioInfo info = repo.radioInfo();
@@ -251,7 +268,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             return;
         }
         new AlertDialog.Builder(this).setTitle("Radio")
-                .setMessage(info.details() + "\n\nRead from the radio over Bluetooth, every minute.")
+                .setMessage(firmwareLine() + info.details() + "\n\nRead from the radio over Bluetooth, every minute.")
                 .setPositiveButton("OK", null)
                 .show();
     }
@@ -1060,7 +1077,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         try { ver = getPackageManager().getPackageInfo(getPackageName(), 0).versionName; } catch (Exception ignored) { }
         return "# H9 OPS " + ver + " " + what + ", exported " + new SimpleDateFormat("yyyy-MM-dd HH:mm:ss Z", Locale.US).format(new Date())
                 + "\n# Android " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + "), " + Build.MANUFACTURER + " " + Build.MODEL
-                + "\n# radio " + (repo.radioName() != null ? repo.radioName() : "?") + ", callsign "
+                + "\n# radio " + (repo.radioName() != null ? repo.radioName() : "?") + ", firmware " + repo.firmwareText() + ", callsign "
                 + (repo.myCall() != null ? repo.myCall() : "not set") + ", " + repo.stateText() + "\n";
     }
 

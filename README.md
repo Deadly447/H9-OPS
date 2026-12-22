@@ -629,11 +629,12 @@ Imports and settings work exactly as in CHIRP: every build checks them against C
 ### Radio info
 
 The radio card at the top shows the link state, the battery (percent, voltage
-and a bar) and both channels:
+and a bar), the radio's firmware (P2.4 and later say which; "P2–P2.3" for older
+ones, with a note when a newer P2 is out) and both channels:
 
 ```
 RADIO LINK ● LISTENING        62% · 7.74V
-TD-H9-1234 · BLE · PIN LOCKED
+TD-H9-1234 · BLE · PIN LOCKED · P2.6
     FREQ MHz   CH   PWR  BW  USE
 ▶A  146.520    04   HI   W   TX
  B  144.390    18   LO   W   APRS

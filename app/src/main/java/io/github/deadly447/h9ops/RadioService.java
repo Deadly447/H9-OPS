@@ -90,6 +90,7 @@ public class RadioService extends Service implements Repo.Listener {
     private int attempt;          // ignores callbacks from a connection we already gave up on
     private boolean wdAnswered;   // the radio answered this connection's watchdog question
     private boolean infoAnswered, infoSeen;   // radio info: answered the last question / any this connection
+    private boolean versionAnswered;         // firmware version (P2.4+): answered this connection
     private static final long INFO_EVERY_MS = 30_000;   // often enough to tag packets with a changed channel
     private long lastNotifyUpdate;
     private BluetoothGattCharacteristic tx;
@@ -471,6 +472,7 @@ public class RadioService extends Service implements Repo.Listener {
             askWatchdog(attempt);
             infoSeen = false;
             askInfo(attempt);
+            askVersion(attempt);
         }
     }
 
@@ -490,6 +492,23 @@ public class RadioService extends Service implements Repo.Listener {
             }
         }, 6000);
         timers.postDelayed(() -> { if (infoSeen) askInfo(myAttempt); }, INFO_EVERY_MS);
+    }
+
+    /**
+     * Asks the radio for its firmware version once per connection (P2.4 and later). No answer
+     * while the info question was answered means P2 to P2.3; no answer to either, older than P2.
+     */
+    private void askVersion(int myAttempt) {
+        versionAnswered = false;
+        // a moment after the info question: the radio keeps one pending question at a time
+        // (firmware kg_query), so asking both at once could lose an answer
+        timers.postDelayed(() -> {
+            if (attempt != myAttempt || readyAt == 0) return;
+            if (!sendRaw(Kiss.command(FirmwareVersion.QUERY))) return;
+            timers.postDelayed(() -> {
+                if (attempt == myAttempt && readyAt != 0 && !versionAnswered && infoSeen) repo.onFirmwareMissing();
+            }, 6000);
+        }, 2000);
     }
 
     /** With the developer log on, asks the radio for its Bluetooth watchdog counters (P2 firmware). */
@@ -581,6 +600,11 @@ public class RadioService extends Service implements Repo.Listener {
                     if (w != null) {
                         wdAnswered = true;
                         dev.log("WATCHDOG", w.describe());
+                    }
+                    FirmwareVersion v = FirmwareVersion.parse(f.payload); // P2.4
+                    if (v != null) {
+                        versionAnswered = true;
+                        repo.onFirmware(v);
                     }
                     RadioInfo info = RadioInfo.parse(f.payload);          // P2
                     if (info != null) {
