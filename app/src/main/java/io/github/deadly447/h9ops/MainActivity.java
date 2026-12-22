@@ -91,7 +91,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private final List<Shortcuts.Item> slotItems = new ArrayList<>();
     private boolean slotsRecording;
     private LinearLayout msgRow;
-    /** Stations tab: All / Direct / Via filter. */
+    /** Stations tab: All / RF / Via filter. */
     private LinearLayout filterRow;
     private final Button[] filterBtns = new Button[3];
     /** 0 all, 1 heard direct on RF by your radio, 2 everything else (digipeaters, iGates, APRS-IS). */
@@ -261,9 +261,9 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         if (stationFilter != 0) {
             List<Station> keep = new ArrayList<>();
             for (Station st : all) {
-                // Direct: your radio heard it on RF with no digipeater. Via: everything else
-                // (digipeaters, iGates, and in H9 OPS IS, APRS-IS).
-                if (st.heardDirect() == (stationFilter == 1)) keep.add(st);
+                // RF: your radio heard it and sent it to the phone (direct, digipeated or
+                // gated onto RF). Via: APRS-IS (H9 OPS IS)
+                if (st.heardOnRf() == (stationFilter == 1)) keep.add(st);
             }
             all = keep;
         }
@@ -280,8 +280,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
                 : "Nothing heard yet.\n\nChoose your radio, press Connect, and packets the radio "
                     + "decodes will show up here.");
         if (empty && tab == TAB_STATIONS && stationFilter != 0 && !repo.store.stations().isEmpty()) {
-            emptyText.setText(stationFilter == 1 ? "No stations heard direct on RF by your radio.\n\nTap All to see every station."
-                    : "No stations heard through a digipeater, an iGate or APRS-IS.\n\nTap All to see every station.");
+            emptyText.setText(stationFilter == 1 ? "No stations heard on RF by your radio yet.\n\nTap All to see every station."
+                    : "No stations from APRS-IS (H9 OPS IS only).\n\nTap All to see every station.");
         }
         emptyText.setVisibility(empty && tab != TAB_MAP ? View.VISIBLE : View.GONE);
         msgRow.setVisibility(tab == TAB_MESSAGES ? View.VISIBLE : View.GONE);
@@ -381,9 +381,9 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
         nl.setMargins(dp(16), dp(2), dp(16), dp(6));
         root.addView(msgRow, nl);
 
-        // Stations: All / Direct / Via
+        // Stations: All / RF / Via
         filterRow = new LinearLayout(this);
-        String[] fl = {"All", "Direct", "Via"};
+        String[] fl = {"All", "RF", "Via"};
         stationFilter = getSharedPreferences("ui", MODE_PRIVATE).getInt("station_filter", 0);
         for (int k = 0; k < 3; k++) {
             final int which = k;

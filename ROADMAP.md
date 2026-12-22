@@ -134,6 +134,8 @@ would fit H9 OPS IS.
       the radio stores (used in Normal mode) in Program radio → Radio settings and the CHIRP
       driver (h9ops.4); restoring a file or backup first shows what would change, and a file for
       another model or mode is refused. To try on a radio.
+- [x] **Stations: All · RF · Via** (1.4.3): RF is everything your own radio heard, digipeated
+      included; Via is APRS-IS (H9 OPS IS). Before, digipeated stations went under Via.
 - [x] **Stations: All · Direct · Via** (1.4.1): Direct is heard on RF by your own radio; digipeated,
       iGated and APRS-IS stations go under Via.
 - [x] **Programmer in the developer log** (1.4.1): steps, retries and errors, for reports.

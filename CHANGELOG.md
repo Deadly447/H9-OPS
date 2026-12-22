@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.3
+
+- **Stations: All · RF · Via.** RF is every station your own radio heard and passed to the
+  phone, straight from the station or through a digipeater (or gated onto RF by an iGate).
+  Via is what came from APRS-IS (H9 OPS IS). In 1.4.1–1.4.2, "Direct" left out digipeated
+  stations and put them under Via.
+
 ## 1.4.2
 
 ### H9 OPS and H9 OPS IS: Program radio
