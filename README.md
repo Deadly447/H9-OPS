@@ -577,6 +577,15 @@ Everything below is **off until you turn it on** in **Settings**.
   set); the automatic one over the radio keeps going with APRS-IS off. Your
   beacons show on your own list and map as `SENT · RF`, `SENT · APRS-IS` or
   `SENT · RF + APRS-IS`.
+  - **Smart beaconing numbers:** *Classic* (driving every 3 min at 100 km/h,
+    30 min parked), *More often* (every minute at 80 km/h, 10 min parked,
+    earlier at corners), or *My own numbers*: fast and slow speed (km/h or
+    mph) and rate, and the corner angle.
+  - **After each automatic beacon** a quiet notification says where it went
+    (`radio ✓ · APRS-IS ✓`) or why not (`APRS-IS ✗ (not connected)`); the
+    APRS-IS status line shows the last one too. The Beacon page warns right
+    away when something stops beacons reaching APRS-IS ("Keep my messages off
+    the internet", passcode, APRS-IS off) or the radio (a PIN not saved).
 
 > [!WARNING]
 > Anything sent to APRS-IS is public: sites like aprs.fi show it to anyone

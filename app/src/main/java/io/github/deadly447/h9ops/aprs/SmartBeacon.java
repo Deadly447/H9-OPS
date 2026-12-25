@@ -47,6 +47,60 @@ public final class SmartBeacon {
         }
     }
 
+    /**
+     * The numbers SmartBeaconing runs on: a profile's, or the user's own (Settings → Beacon →
+     * Adjust). Speeds in mph inside; the settings page shows km/h or mph.
+     */
+    public static final class Tuning {
+        public final double slowMph, fastMph, turnMinDeg, turnSlope;
+        public final long slowMs, fastMs, minTurnMs;
+
+        public Tuning(double slowMph, long slowMs, double fastMph, long fastMs, double turnMinDeg, double turnSlope,
+                      long minTurnMs) {
+            this.slowMph = slowMph;
+            this.slowMs = slowMs;
+            this.fastMph = fastMph;
+            this.fastMs = fastMs;
+            this.turnMinDeg = turnMinDeg;
+            this.turnSlope = turnSlope;
+            this.minTurnMs = minTurnMs;
+        }
+
+        public static Tuning of(Profile p) {
+            return new Tuning(p.slowMph, p.slowMs, p.fastMph, p.fastMs, p.turnMinDeg, p.turnSlope, p.minTurnMs);
+        }
+
+        /** "More often": a beacon every minute when fast, every 10 when slow or parked, earlier
+         *  corners; for people who want a closer track than classic SmartBeaconing. */
+        public static Tuning moreOften(Profile p) {
+            return p == Profile.ON_FOOT
+                    ? new Tuning(1, 10 * 60_000L, 4, 2 * 60_000L, 25, 10, 120_000L)
+                    : new Tuning(5, 10 * 60_000L, 50, 60_000L, 20, 200, 15_000L);
+        }
+
+        /** Something SmartBeaconing can run on: speeds slow &lt; fast, rates fast &lt;= slow, at least 30 s. */
+        public String problem() {
+            if (!(slowMph >= 0 && fastMph > slowMph && fastMph <= 500)) return "the fast speed must be above the slow one";
+            if (fastMs < 30_000L) return "the fast rate must be at least 30 seconds";
+            if (slowMs < fastMs || slowMs > 24 * 3_600_000L) return "the slow rate must be at least the fast one (and at most 24 h)";
+            if (!(turnMinDeg >= 5 && turnMinDeg <= 180)) return "the corner angle must be 5 to 180 degrees";
+            if (minTurnMs < 5_000L || minTurnMs > 3_600_000L) return "the time between corner beacons must be 5 s to 1 h";
+            return null;
+        }
+
+        /** Time between sends at this speed. */
+        public long rateMs(double mph) {
+            if (Double.isNaN(mph) || mph <= slowMph) return slowMs;
+            if (mph >= fastMph) return fastMs;
+            return Math.max(fastMs, Math.min(slowMs, Math.round(fastMs * fastMph / mph)));
+        }
+
+        /** Heading change, degrees, that counts as a corner at this speed. */
+        public double turnDeg(double mph) {
+            return turnMinDeg + turnSlope / Math.max(mph, 0.1);
+        }
+    }
+
     static final double MPS_TO_MPH = 2.2369363;
     /** Speed from two fixes needs them at least this far apart in time... */
     static final long MIN_DT_MS = 20_000;
@@ -57,6 +111,7 @@ public final class SmartBeacon {
     static final long SLACK_MS = 5_000;
 
     public final Profile profile;
+    public final Tuning tuning;
     private double prevLat = Double.NaN, prevLon = Double.NaN;
     private long prevTime;
     private double mph = Double.NaN, course = Double.NaN;
@@ -64,7 +119,12 @@ public final class SmartBeacon {
     /** Checks in a row below the slow speed (one slow check may just be a traffic light). */
     private int slowChecks;
 
-    public SmartBeacon(Profile profile) { this.profile = profile; }
+    public SmartBeacon(Profile profile) { this(profile, Tuning.of(profile)); }
+
+    public SmartBeacon(Profile profile, Tuning tuning) {
+        this.profile = profile;
+        this.tuning = tuning == null ? Tuning.of(profile) : tuning;
+    }
 
     /** Speed at the last check, mph (NaN before the first). */
     public double mph() { return mph; }
@@ -98,20 +158,20 @@ public final class SmartBeacon {
         // The average over the last check is steadier than the GPS's instant speed,
         // which wanders by a mile an hour or so while standing still.
         mph = !Double.isNaN(derived) ? derived : Double.isNaN(reported) ? 0 : reported;
-        course = !Double.isNaN(courseDeg) && !Double.isNaN(reported) && reported >= profile.slowMph
+        course = !Double.isNaN(courseDeg) && !Double.isNaN(reported) && reported >= tuning.slowMph
                 ? courseDeg : derivedCourse;
 
-        boolean moving = mph >= profile.slowMph;
+        boolean moving = mph >= tuning.slowMph;
         slowChecks = moving ? 0 : slowChecks + 1;
         if (lastSent <= 0) return "first";
         long since = now - lastSent;
         // Sent while parked (no heading then): the first heading after it is what a turn is measured from.
         if (Double.isNaN(sentCourse) && moving && !Double.isNaN(course)) sentCourse = course;
         // (a few seconds' slack: checks never land exactly on the minute)
-        if (since + SLACK_MS >= profile.rateMs(mph)) return moving ? "moving" : "parked";
-        if (moving && since >= profile.minTurnMs && !Double.isNaN(course) && !Double.isNaN(sentCourse)
-                && angle(course, sentCourse) > profile.turnDeg(mph)) return "turn";
-        if (slowChecks >= 2 && !Double.isNaN(sentMph) && sentMph >= profile.slowMph) return "stopped";
+        if (since + SLACK_MS >= tuning.rateMs(mph)) return moving ? "moving" : "parked";
+        if (moving && since >= tuning.minTurnMs && !Double.isNaN(course) && !Double.isNaN(sentCourse)
+                && angle(course, sentCourse) > tuning.turnDeg(mph)) return "turn";
+        if (slowChecks >= 2 && !Double.isNaN(sentMph) && sentMph >= tuning.slowMph) return "stopped";
         return null;
     }
 

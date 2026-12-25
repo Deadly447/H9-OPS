@@ -1,6 +1,7 @@
 package io.github.deadly447.h9ops.aprs;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
@@ -108,5 +109,37 @@ public class SmartBeaconTest {
         b.load(java.util.Arrays.asList("N0CALL-9|30|EXACT|0|0|0"), 0);
         assertEquals(30, b.get("N0CALL-9").minutes);
         assertNull(b.get("N0CALL-9").smart);
+    }
+
+    @Test public void moreOftenSendsEveryMinuteWhenFast() {
+        SmartBeacon.Tuning t = SmartBeacon.Tuning.moreOften(SmartBeacon.Profile.DRIVING);
+        assertNull(t.problem());
+        assertEquals(60_000L, t.rateMs(60));
+        assertEquals(600_000L, t.rateMs(2));
+        assertEquals(100_000L, t.rateMs(30));                    // 60 s x 50 mph / 30 mph
+        assertNull(SmartBeacon.Tuning.moreOften(SmartBeacon.Profile.ON_FOOT).problem());
+        // the classic numbers stay as they were
+        assertEquals(180_000L, SmartBeacon.Tuning.of(SmartBeacon.Profile.DRIVING).rateMs(60));
+    }
+
+    @Test public void ownNumbersAreChecked() {
+        assertNotNull(new SmartBeacon.Tuning(5, 600_000L, 4, 60_000L, 20, 200, 15_000L).problem());     // fast below slow
+        assertNotNull(new SmartBeacon.Tuning(5, 600_000L, 50, 10_000L, 20, 200, 15_000L).problem());   // under 30 s
+        assertNotNull(new SmartBeacon.Tuning(5, 30_000L, 50, 60_000L, 20, 200, 15_000L).problem());    // slow < fast
+        assertNotNull(new SmartBeacon.Tuning(Double.NaN, 600_000L, 50, 60_000L, 20, 200, 15_000L).problem());
+        assertNull(new SmartBeacon.Tuning(3, 900_000L, 60, 45_000L, 25, 200, 20_000L).problem());
+    }
+
+    @Test public void aTunedBeaconUsesItsNumbers() {
+        SmartBeacon sb = new SmartBeacon(SmartBeacon.Profile.DRIVING, SmartBeacon.Tuning.moreOften(SmartBeacon.Profile.DRIVING));
+        long t0 = 1_000_000L;
+        // driving east at about 60 mph, a fix every minute, last sent 61 s ago: due under "more often"
+        double lat = 37.0, lon = -109.0;
+        sb.check(lat, lon, t0, 26.8, 90, t0 - 600_000L, t0);
+        String why = sb.check(lat, lon + 0.0181, t0 + 60_000L, 26.8, 90, t0, t0 + 61_000L);
+        assertEquals("moving", why);
+        SmartBeacon classic = new SmartBeacon(SmartBeacon.Profile.DRIVING);
+        classic.check(lat, lon, t0, 26.8, 90, t0 - 600_000L, t0);
+        assertNull(classic.check(lat, lon + 0.0181, t0 + 60_000L, 26.8, 90, t0, t0 + 61_000L));
     }
 }

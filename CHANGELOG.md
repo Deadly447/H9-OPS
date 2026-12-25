@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.4.6
+
+### H9 OPS IS: beacon
+- **Smart beaconing you can tune** (Settings → Beacon → Smart beaconing): *Classic* (as before),
+  *More often* (driving: every minute at 80 km/h and up, 10 min parked, earlier at corners; on
+  foot: every 2 min, 10 min standing), or *My own numbers* for the fast and slow speed (km/h or
+  mph) and rate and the corner angle.
+- **A notification after each automatic beacon**: "radio ✓ · APRS-IS ✓", or which half didn't
+  go and why. A failure that repeats shows once, then every 30 minutes; it can be turned off on
+  the Beacon page. The APRS-IS status line shows the last beacon too, also when none went out.
+- **The Beacon page warns on the spot** when beacons can't reach APRS-IS ("Keep my messages off
+  the internet" on, passcode not accepted, APRS-IS off) or the radio (its PIN not saved).
+- After an automatic beacon that went nowhere, the next try waits 2 minutes (it was every 30 s).
+
 ## 1.4.5
 
 - **The radio card closes as you scroll.** Scrolling the Stations, Messages or Log list closes

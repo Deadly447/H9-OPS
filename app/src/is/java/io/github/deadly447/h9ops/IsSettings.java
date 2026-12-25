@@ -1,6 +1,9 @@
 package io.github.deadly447.h9ops;
 
+import android.content.SharedPreferences;
 import android.text.InputType;
+import android.view.View;
+import android.view.ViewGroup;
 import android.widget.CheckBox;
 import android.widget.EditText;
 import android.widget.LinearLayout;
@@ -13,6 +16,7 @@ import java.util.function.Supplier;
 
 import io.github.deadly447.h9ops.is.AprsIsClient;
 import io.github.deadly447.h9ops.aprs.BeaconText;
+import io.github.deadly447.h9ops.aprs.SmartBeacon;
 
 /** Settings pages for APRS-IS, the APRS-IS parts of Beacon, and the online map (H9 OPS IS only). */
 final class IsSettings {
@@ -160,6 +164,22 @@ final class IsSettings {
         }
         if (via.getCheckedRadioButtonId() == -1) via.check(3001);
         box.addView(via);
+        // what stops it right now, said where you choose it
+        android.widget.TextView warn = a.label("");
+        warn.setTextColor(0xFFFF9F0A);
+        box.addView(warn);
+        Runnable check = () -> {
+            String v = vias[Math.max(0, via.getCheckedRadioButtonId() - 3000)][0];
+            StringBuilder w = new StringBuilder();
+            String isWhy = v.equals("rf") ? null : l.isBlocker(), rfWhy = v.equals("is") ? null : l.rfBlocker();
+            if (isWhy != null) w.append("⚠ APRS-IS: ").append(isWhy).append(". Beacons won't reach APRS-IS until that changes.");
+            if (rfWhy != null && !rfWhy.equals("radio not connected"))
+                w.append(w.length() > 0 ? "\n" : "").append("⚠ Radio: ").append(rfWhy).append('.');
+            warn.setText(w);
+            warn.setVisibility(w.length() == 0 ? View.GONE : View.VISIBLE);
+        };
+        via.setOnCheckedChangeListener((g, id) -> check.run());
+        check.run();
         box.addView(SettingsPages.whatsThis(a, "For the automatic beacon. Send beacon now asks each time when both "
                 + "are possible. Over the radio the beacon uses your path (Settings → Station), with NOGATE when "
                 + "\"Keep my messages off the internet\" is on. To APRS-IS it needs your passcode, and that setting off."));
@@ -184,15 +204,107 @@ final class IsSettings {
         EditText minutes = a.edit(String.valueOf(l.beaconMinutes()), "30");
         minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
         box.addView(minutes);
+        CheckBox note = check(a, "Show a notification after each automatic beacon (where it went, or why not)",
+                l.beaconNote());
+        box.addView(note);
+
+        // ---- smart beaconing numbers ----
+        box.addView(SettingsPages.heading(a, "SMART BEACONING"));
+        android.widget.RadioGroup tune = new android.widget.RadioGroup(a);
+        String[][] tunes = {{"default", "Classic: driving every 3 min at 60 mph (100 km/h), 30 min when parked; "
+                + "on foot every 5 min, 30 min standing"},
+                {"more", "More often: driving every minute at 50 mph (80 km/h), 10 min when parked, earlier at "
+                        + "corners; on foot every 2 min, 10 min standing"},
+                {"custom", "My own numbers (below, for the smart mode chosen above)"}};
+        for (int i = 0; i < tunes.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            rb.setId(4000 + i);
+            rb.setText(tunes[i][1]);
+            tune.addView(rb);
+            if (tunes[i][0].equals(l.smartTune())) tune.check(rb.getId());
+        }
+        if (tune.getCheckedRadioButtonId() == -1) tune.check(4000);
+        box.addView(tune);
+        LinearLayout own = new LinearLayout(a);
+        own.setOrientation(LinearLayout.VERTICAL);
+        CheckBox kmh = check(a, "Speeds in km/h (off: mph)", l.kmh());
+        own.addView(kmh);
+        android.widget.TextView forMode = a.label("");
+        own.addView(forMode);
+        own.addView(a.label("Fast speed and above: one beacon every … seconds"));
+        EditText fastSpd = a.edit("", "80"), fastSec = a.edit("", "60");
+        own.addView(pair(a, fastSpd, fastSec));
+        own.addView(a.label("Slow speed and below (parked): one beacon every … minutes"));
+        EditText slowSpd = a.edit("", "8"), slowMin = a.edit("", "10");
+        own.addView(pair(a, slowSpd, slowMin));
+        own.addView(a.label("A corner: heading change of at least … degrees, at most one every … seconds"));
+        EditText turnDeg = a.edit("", "20"), turnSec = a.edit("", "15");
+        own.addView(pair(a, turnDeg, turnSec));
+        own.addView(SettingsPages.whatsThis(a, "In between the two speeds the time between beacons shrinks as you go "
+                + "faster. A corner sends one early: the sharper the turn and the slower you go, the sooner. The fast "
+                + "rate can be 30 seconds at the least; over the radio, every beacon uses the channel, so don't go "
+                + "lower than you need."));
+        box.addView(own);
+        for (EditText e : new EditText[]{fastSpd, fastSec, slowSpd, slowMin, turnDeg, turnSec})
+            e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
+        String[] shown = {""};
+        boolean[] shownKmh = {l.kmh()};
+        Runnable fill = () -> {
+            String m = modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0].equals("foot") ? "foot" : "drive";
+            shown[0] = m;
+            shownKmh[0] = kmh.isChecked();
+            SmartBeacon.Tuning t = l.smartTune().equals("custom") ? l.tuning(m)
+                    : SmartBeacon.Tuning.moreOften(m.equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING);
+            double f = kmh.isChecked() ? 1.609344 : 1;
+            forMode.setText("For " + (m.equals("foot") ? "on foot" : "driving") + " (" + (kmh.isChecked() ? "km/h" : "mph") + "):");
+            fastSpd.setText(fmt(t.fastMph * f));
+            fastSec.setText(String.valueOf(t.fastMs / 1000));
+            slowSpd.setText(fmt(t.slowMph * f));
+            slowMin.setText(fmt(t.slowMs / 60_000.0));
+            turnDeg.setText(fmt(t.turnMinDeg));
+            turnSec.setText(String.valueOf(t.minTurnMs / 1000));
+        };
+        Runnable showOwn = () -> own.setVisibility(tune.getCheckedRadioButtonId() == 4002 ? View.VISIBLE : View.GONE);
+        // switching the unit converts what's typed; switching the mode shows that mode's numbers
+        kmh.setOnCheckedChangeListener((c, on) -> {
+            double f = on ? 1.609344 : 1 / 1.609344;
+            for (EditText e : new EditText[]{fastSpd, slowSpd}) {
+                double v = dbl(e);
+                if (!Double.isNaN(v)) e.setText(fmt(v * f));
+            }
+            shownKmh[0] = on;
+            forMode.setText("For " + (shown[0].equals("foot") ? "on foot" : "driving") + " (" + (on ? "km/h" : "mph") + "):");
+        });
+        mode.setOnCheckedChangeListener((g, id) -> fill.run());
+        tune.setOnCheckedChangeListener((g, id) -> showOwn.run());
+        fill.run();
+        showOwn.run();
 
         return () -> {
             int every = num(minutes, -1);
             if (every < BeaconText.MIN_MINUTES || every > 1440) return "Every " + BeaconText.MIN_MINUTES + " to 1440 minutes";
-            l.prefs.edit()
-                    .putString("beacon_via", vias[Math.max(0, via.getCheckedRadioButtonId() - 3000)][0])
+            String tn = tunes[Math.max(0, tune.getCheckedRadioButtonId() - 4000)][0];
+            SharedPreferences.Editor ed = l.prefs.edit();
+            if (tn.equals("custom")) {
+                double f = shownKmh[0] ? 1 / 1.609344 : 1;
+                SmartBeacon.Profile p = shown[0].equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
+                SmartBeacon.Tuning t = new SmartBeacon.Tuning(dbl(slowSpd) * f, Math.round(dbl(slowMin) * 60_000),
+                        dbl(fastSpd) * f, Math.round(dbl(fastSec) * 1000), dbl(turnDeg),
+                        SmartBeacon.Tuning.moreOften(p).turnSlope, Math.round(dbl(turnSec) * 1000));
+                String why = t.problem();
+                if (why != null) return "Smart beaconing: " + why;
+                String k = "sb_" + shown[0] + "_";
+                ed.putFloat(k + "slow_mph", (float) t.slowMph).putLong(k + "slow_ms", t.slowMs)
+                        .putFloat(k + "fast_mph", (float) t.fastMph).putLong(k + "fast_ms", t.fastMs)
+                        .putFloat(k + "turn_deg", (float) t.turnMinDeg).putLong(k + "turn_ms", t.minTurnMs);
+            }
+            ed.putString("beacon_via", vias[Math.max(0, via.getCheckedRadioButtonId() - 3000)][0])
                     .putBoolean("beacon", auto.isChecked())
                     .putString("beacon_mode", modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0])
                     .putInt("beacon_min", every)
+                    .putBoolean("beacon_note", note.isChecked())
+                    .putString("sb_tune", tn)
+                    .putBoolean("sb_kmh", kmh.isChecked())
                     .apply();
             l.apply();
             return null;
@@ -254,6 +366,31 @@ final class IsSettings {
         c.setText(text);
         c.setChecked(on);
         return c;
+    }
+
+    /** Two number boxes side by side. */
+    private static LinearLayout pair(MainActivity a, EditText left, EditText right) {
+        LinearLayout row = new LinearLayout(a);
+        row.addView(left, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        android.widget.TextView gap = new android.widget.TextView(a);
+        gap.setText("   ");
+        row.addView(gap);
+        row.addView(right, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1));
+        return row;
+    }
+
+    private static String fmt(double v) {
+        if (Double.isNaN(v)) return "";
+        return Math.abs(v - Math.round(v)) < 0.05 ? String.valueOf(Math.round(v))
+                : String.format(java.util.Locale.US, "%.1f", v);
+    }
+
+    private static double dbl(EditText e) {
+        try {
+            return Double.parseDouble(e.getText().toString().trim().replace(',', '.'));
+        } catch (NumberFormatException x) {
+            return Double.NaN;
+        }
     }
 
     private static int num(EditText e, int bad) {

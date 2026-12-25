@@ -91,6 +91,48 @@ final class IsLink {
     boolean beaconAltitude() { return prefs.getBoolean("beacon_alt", false); }
     /** Notify when my own RF packets show up on APRS-IS through an iGate. */
     boolean heardAlerts() { return prefs.getBoolean("heard_alerts", true); }
+    /** A small notification after each automatic beacon: where it went, or why not. */
+    boolean beaconNote() { return prefs.getBoolean("beacon_note", true); }
+    /** Smart beaconing numbers: "default" (classic), "more" (more often) or "custom". */
+    String smartTune() { return prefs.getString("sb_tune", "default"); }
+    /** Speeds on the Adjust page in km/h (else mph). */
+    boolean kmh() { return prefs.getBoolean("sb_kmh", true); }
+
+    /** The numbers smart beaconing runs on for this mode ("drive" or "foot"). */
+    SmartBeacon.Tuning tuning(String mode) {
+        SmartBeacon.Profile p = mode.equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
+        switch (smartTune()) {
+            case "more": return SmartBeacon.Tuning.moreOften(p);
+            case "custom": {
+                SmartBeacon.Tuning d = SmartBeacon.Tuning.moreOften(p);
+                String k = "sb_" + mode + "_";
+                SmartBeacon.Tuning t = new SmartBeacon.Tuning(
+                        prefs.getFloat(k + "slow_mph", (float) d.slowMph), prefs.getLong(k + "slow_ms", d.slowMs),
+                        prefs.getFloat(k + "fast_mph", (float) d.fastMph), prefs.getLong(k + "fast_ms", d.fastMs),
+                        prefs.getFloat(k + "turn_deg", (float) d.turnMinDeg), d.turnSlope,
+                        prefs.getLong(k + "turn_ms", d.minTurnMs));
+                return t.problem() == null ? t : SmartBeacon.Tuning.of(p);
+            }
+            default: return SmartBeacon.Tuning.of(p);
+        }
+    }
+
+    /** Why a beacon can't go to APRS-IS right now, or null. */
+    String isBlocker() {
+        if (!on()) return "APRS-IS is off (Settings → APRS-IS)";
+        if (repo.rfOnly()) return "\"Keep my messages off the internet\" is on (Settings → Station)";
+        if (client == null || !client.verified())
+            return client != null && client.state() == AprsIsClient.State.CONNECTED
+                    ? "the server didn't accept the passcode" : "not connected to APRS-IS";
+        return null;
+    }
+
+    /** Why a beacon can't go over the radio right now, or null. */
+    String rfBlocker() {
+        if (!repo.radioConnected()) return "radio not connected";
+        if (repo.pinHold()) return "the radio has a PIN: save it in Settings → Radio";
+        return null;
+    }
 
     /** (Re)starts the connection with the current settings. */
     void apply() {
@@ -185,11 +227,11 @@ final class IsLink {
             s += " · " + received + (received == 1 ? " packet" : " packets") + (skipped > 0 ? " (+" + skipped + " not shown)" : "");
             String b = sendBlocker();
             s += send() ? (b == null ? " · sending" : " · not sending: " + b) : "";
-            if (beaconOn()) s += " · beacon " + (fixedPosition() || beaconMode().equals("fixed")
-                    ? "every " + beaconMinutes() + " min" : "smart (" + (beaconMode().equals("foot") ? "on foot" : "driving") + ")")
-                    + (Beacon.get(ctx).lastBeacon() > 0 ? ", last " + ((System.currentTimeMillis() - Beacon.get(ctx).lastBeacon()) / 60_000)
-                    + " min ago (" + Beacon.get(ctx).lastResult() + ")" : "");
         }
+        if (beaconOn()) s += "\nBeacon " + (fixedPosition() || beaconMode().equals("fixed")
+                ? "every " + beaconMinutes() + " min" : "smart (" + (beaconMode().equals("foot") ? "on foot" : "driving")
+                + (smartTune().equals("default") ? "" : smartTune().equals("more") ? ", more often" : ", adjusted") + ")")
+                + (!lastNote.isEmpty() ? ": last " + lastNote : ": none sent yet");
         if (lastHeard > 0) {
             s += "\nYour last packet heard on RF: " + ((System.currentTimeMillis() - lastHeard) / 60_000) + " min ago, " + lastHeardText;
         }
@@ -301,13 +343,15 @@ final class IsLink {
     private void beaconTick(long now) {
         String mode = fixedPosition() ? "fixed" : beaconMode();
         if (mode.equals("fixed")) {
-            if (now - Beacon.get(ctx).lastBeacon() >= beaconMinutes() * 60_000L) beacon(now, "every " + beaconMinutes() + " min");
+            if (now - Beacon.get(ctx).lastBeacon() >= beaconMinutes() * 60_000L && now - lastFailed >= RETRY_MS)
+                beacon(now, "every " + beaconMinutes() + " min");
             return;
         }
         SmartBeacon.Profile prof = mode.equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
-        if (smart == null || !mode.equals(smartMode)) {
-            smart = new SmartBeacon(prof);
-            smartMode = mode;
+        String key = mode + "|" + smartTune() + "|" + prefs.getAll().hashCode();
+        if (smart == null || !key.equals(smartMode)) {
+            smart = new SmartBeacon(prof, tuning(mode));
+            smartMode = key;
         }
         if (now - lastCheck < prof.checkMs - 5_000) return;
         lastCheck = now;
@@ -315,13 +359,46 @@ final class IsLink {
         if (l == null || now - l.getTime() > 2 * prof.checkMs + 60_000) return;     // no current fix
         String why = smart.check(l.getLatitude(), l.getLongitude(), l.getTime(),
                 l.hasSpeed() ? l.getSpeed() : Double.NaN, l.hasBearing() ? l.getBearing() : Double.NaN, Beacon.get(ctx).lastBeacon(), now);
-        if (why != null && now - Beacon.get(ctx).lastBeacon() >= 60_000 && beacon(now, why)) smart.sent();
+        if (why != null && now - Beacon.get(ctx).lastBeacon() >= 30_000 && now - lastFailed >= RETRY_MS
+                && beacon(now, why)) smart.sent();
     }
+
+    /** After an automatic beacon that went nowhere, wait this long before trying again. */
+    private static final long RETRY_MS = 2 * 60_000L;
+    private long lastFailed;
+    private String lastNote = "";
+    private long lastNoteAt;
+
+    /** What the last automatic beacon did ("12:14 → radio ✓ · APRS-IS ✗ (why)"), for the status line. */
+    String lastAttempt() { return lastNote; }
 
     /** The automatic beacon: over the radio and/or to APRS-IS, as Settings → Beacon says. True if it went out. */
     private boolean beacon(long now, String why) {
         String via = Beacon.get(ctx).via();
-        return Beacon.get(ctx).send(now, why, !via.equals("is"), !via.equals("rf")).sent();
+        boolean wantRf = !via.equals("is"), wantIs = !via.equals("rf");
+        String rfWhy = wantRf ? rfBlocker() : null, isWhy = wantIs ? isBlocker() : null;
+        Beacon.Result r = Beacon.get(ctx).send(now, why, wantRf, wantIs);
+        lastFailed = r.sent() ? 0 : now;
+        String t = new java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).format(new java.util.Date(now));
+        String note;
+        if (!r.sent() && (rfWhy == null || !wantRf) && (isWhy == null || !wantIs)) {
+            note = t + " not sent: " + r.problem;                 // no location, no callsign, …
+        } else {
+            StringBuilder b = new StringBuilder(t + " →");
+            if (wantRf) b.append(" radio ").append(r.rf ? "✓" : "✗ (" + (rfWhy != null ? rfWhy : "the radio didn't take it") + ")");
+            if (wantRf && wantIs) b.append(" ·");
+            if (wantIs) b.append(" APRS-IS ").append(r.is ? "✓" : "✗ (" + (isWhy != null ? isWhy : "the server didn't take it") + ")");
+            note = b.toString();
+        }
+        // a failure that keeps repeating: tell once, then again only every 30 minutes
+        boolean same = note.substring(5).equals(lastNote.length() > 5 ? lastNote.substring(5) : "");
+        lastNote = note;
+        if (beaconNote() && (r.sent() || !same || now - lastNoteAt > 30 * 60_000L)) {
+            lastNoteAt = now;
+            BeaconNotice.show(ctx, r.sent() ? "Beacon sent" : "Beacon not sent", note.substring(6) + " · " + why);
+        }
+        repo.transmittersChanged();                                 // status line
+        return r.sent();
     }
 
     /** APRS-IS or the automatic beacon is on: run with the app closed too. */
