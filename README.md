@@ -57,6 +57,10 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 | **Official APRS chip firmware 1.0.15** | [`APRS-1.0.15.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15.bin) | going back to TIDRADIO's APRS decoder, if you ever want to |
 | **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
 
+> [!TIP]
+> If a download opens in the browser instead of saving (common with `.py`, `.bin` and `.fw`
+> files), **right-click the link → Save link as…** to save it straight to disk.
+
 You also need a **USB-C data cable** (one that carries data, not just charge). On Windows, CHIRP
 works most reliably with a **K1 programming cable** instead of the radio's USB-C port.
 Newer versions of the desktop tool show up on the [Releases page](https://github.com/Deadly447/H9-OPS/releases) as **H9 OPS Desktop**.
