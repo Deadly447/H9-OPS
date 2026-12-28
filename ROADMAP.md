@@ -40,41 +40,10 @@ welcome in the issues.
 
 ## H9 OPS IS (APRS-IS edition)
 
-A second app from the same code, for when the internet is up: **H9 OPS IS**. It
-installs next to H9 OPS, which stays exactly as it is, with no internet
-permission.
-
-- [x] **H9 OPS IS 1.3.0:** the radio over Bluetooth plus APRS-IS. Stations,
-      weather and messages around you from APRS-IS, on the same map and lists
-      as the radio, marked APRS-IS or RF. Your own filter on top of the range
-      (up to 500 km, 2000 stations). Optional sending to APRS-IS.
-- [x] **Online map as the main map:** OpenStreetMap, USGS Topo or your own
-      tiles, offline map underneath, tiles kept on the phone.
-- [x] **Beacon to APRS-IS:** fixed interval or SmartBeaconing, fixed position,
-      rounding, course, speed and altitude; Send beacon now; your own beacon
-      on your list and map.
-- [x] **Beacons over the radio too (1.3.2):** Send over the radio, APRS-IS or
-      both; works with no internet.
-- [x] **"Your packet was heard"** notifications; aprs.fi and QRZ.com links.
-- [x] **Releases of H9 OPS IS** next to H9 OPS's (tags `is-v…`), installable
-      with Obtainium.
-- [x] **H9 OPS IS moved to its own repo** ([Deadly447/H9-OPS-IS](https://github.com/Deadly447/H9-OPS-IS)):
-      built from the same code here, released there, so the two apps have one
-      release stream each and don't get confused. Obtainium adds each by its own
-      repo URL, no title filter.
-- [ ] **Callsign lookup:** a station's licence details (name, class, grid,
-      dates) from public databases, with what the app has heard of it.
-- [x] **Acks for APRS-IS messages (1.3.1, 1.3.4):** H9 OPS IS acks messages
-      from APRS-IS when logged in with a passcode and "Keep my messages off the
-      internet" is off. H9 OPS never acks internet messages.
-- [ ] **Acks for APRS-IS messages over APRS-IS only** (security review,
-      December): today they also go out over the radio, so anyone on the
-      internet can key your transmitter by messaging you. Messages an iGate
-      put on the air are still acked on the air.
-- [ ] **Line-length cap on APRS-IS:** stop reading a server line at about
-      1 KB, so a bad server can't run the app out of memory.
-- [x] **Keeps running with the app closed (1.3.5):** APRS-IS and the automatic
-      beacon in a background service, back after a restart.
+The second app from the same code, for when the internet is up. It has its own
+roadmap in its own repo:
+[H9-OPS-IS/ROADMAP.md](https://github.com/Deadly447/H9-OPS-IS/blob/main/ROADMAP.md).
+The two share their code, so most app items on this page reach both.
 
 ## Other apps and radios
 
@@ -116,6 +85,11 @@ would fit H9 OPS IS.
 
 - [x] **H9 OPS Desktop** for Linux and Windows: flashes the firmware (backup,
       write, read back and compare) and makes offline maps.
+- [ ] **A programmer in H9 OPS Desktop** (in testing, not released yet): a
+      PROGRAM tab next to Firmware, APRS Chip and Maps, so one tool flashes
+      the radio and programs it, without setting up CHIRP. Planned: read and
+      write over USB-C (or a K1 cable on Windows), a channel list, CSV import
+      and export, the P2 settings, and a check after writing.
 - [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
       transmissions, set from the radio or CHIRP.
 - [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
@@ -127,8 +101,6 @@ would fit H9 OPS IS.
       Linux leaves the radio at *APRS Info: Querying...* (Windows fixes it),
       though USB captures of both look the same. Once found, the APRS CHIP tab
       sends the update itself, on Linux and Windows.
-- [x] **Beacon you can tune and see** (1.4.6, H9 OPS IS): smart beaconing presets or your own
-      numbers; a notification after each automatic beacon saying where it went or why not.
 - [x] **Radio card closes as the list scrolls** (1.4.5): in step with the finger, down to its
       top line; open again at the top.
 - [x] **Firmware version in the app** (1.4.4): the radio card shows it (P2.6, P2.5 ...),
