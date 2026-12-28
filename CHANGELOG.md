@@ -1,5 +1,18 @@
 # Changelog
 
+## H9 OPS Desktop 0.7.0
+
+- **PROGRAM tab (Linux):** program the TD-H9 from the same tool that flashes it, over USB-C or a
+  K1 cable. Read the radio, change it, write it back; it saves the radio first, then reads it
+  back and compares. Needs CHIRP installed (`chirp/install.sh`). On Windows the tab points to CHIRP.
+  - **Channels:** every per-channel option, edit several at once, copy, paste, move, sort, undo;
+    CSV import (CHIRP's columns, RepeaterBook's CHIRP export) and export; HAM and GMRS mode.
+  - **Radio settings:** all of them, with the P2 firmware settings and 25 FM presets, and a Find box.
+  - **APRS settings:** APRS, digipeater and GPS.
+- **HELP tab:** what every setting does, radio modes, and fixes for "radio not found" and other
+  common problems, with search. Click a setting's name in PROGRAM to jump to it.
+- **Setup guide:** firmware P2.6 is the one to download. P2.5 stays in the repository.
+
 ## 1.4.6
 
 ### H9 OPS IS: beacon

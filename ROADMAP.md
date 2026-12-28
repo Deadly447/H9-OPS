@@ -85,10 +85,12 @@ would fit H9 OPS IS.
 
 - [x] **H9 OPS Desktop** for Linux and Windows: flashes the firmware (backup,
       write, read back and compare) and makes offline maps.
-- [ ] **A programmer in H9 OPS Desktop** (in testing, not available yet): read
-      the radio, edit its channels by CSV and its P2 settings, and write them
-      back, in the same tool that flashes the firmware. It will come in a later
-      H9 OPS Desktop release once it's tested on radios.
+- [x] **A programmer in H9 OPS Desktop** (0.7.0, Linux): read the radio over USB-C or a
+      K1 cable, edit its channels and every radio, P2, APRS and GPS setting, and write them
+      back with a backup first and a compare after. CSV import and export, CHIRP images.
+- [x] **Help in H9 OPS Desktop** (0.7.0): what every setting does and fixes for common
+      problems, with search.
+- [ ] **The H9 OPS Desktop programmer on Windows.** The tab points to CHIRP there for now.
 - [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
       transmissions, set from the radio or CHIRP.
 - [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
@@ -115,9 +117,7 @@ would fit H9 OPS IS.
       driver (h9ops.4); restoring a file or backup first shows what would change, and a file for
       another model or mode is refused. To try on a radio.
 - [x] **Stations: All · RF · Via** (1.4.3): RF is everything your own radio heard, digipeated
-      included; Via is APRS-IS (H9 OPS IS). Before, digipeated stations went under Via.
-- [x] **Stations: All · Direct · Via** (1.4.1): Direct is heard on RF by your own radio; digipeated,
-      iGated and APRS-IS stations go under Via.
+      included; Via is APRS-IS (H9 OPS IS).
 - [x] **Programmer in the developer log** (1.4.1): steps, retries and errors, for reports.
 - [x] **A programmer in H9 OPS** (1.4.0, both editions): read, back up, edit channels and
       settings, import a CHIRP CSV and write the radio over Bluetooth (P2.5+) or USB-C. CSV

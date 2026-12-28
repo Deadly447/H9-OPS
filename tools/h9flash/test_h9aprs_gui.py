@@ -46,7 +46,7 @@ def plug(app, monkeypatch, **chip_kw):
 
 def test_tab_sits_between_firmware_and_maps_and_loads_the_newest_bin(aprs_bin, app):
     names = [b.cget("text") for b in app.tab_buttons.values()]
-    assert names == ["FIRMWARE", "APRS CHIP", "MAPS"]
+    assert names == ["FIRMWARE", "PROGRAM", "APRS CHIP", "MAPS", "HELP"]
     app.show_page("aprs")
     assert app.pages["aprs"].winfo_manager() and G.load_config()["page"] == "aprs"
     p = app.aprs

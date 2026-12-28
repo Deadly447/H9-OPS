@@ -18,9 +18,11 @@ if ! command -v zenity >/dev/null; then
     sudo apt-get install -y zenity
 fi
 
+driver="$here/../../chirp/tdh8.py"; [ -f "$driver" ] || driver="$here/../chirp-h9/tdh8.py"
+
 install -d "$app" ~/.local/bin "$share/applications" "$share/icons/hicolor/scalable/apps"
 install -m 755 "$here/h9flash.py" "$here/h9flash_gui.py" "$here/h9maps.py" "$here/h9aprs.py" "$app/"
-install -m 644 "$here/h9maps_gui.py" "$here/h9aprs_gui.py" "$here/pmtiles_tile.py" "$here/h9flash.png" "$app/"
+install -m 644 "$here/h9maps_gui.py" "$here/h9aprs_gui.py" "$here/h9prog_gui.py" "$here/h9prog_worker.py" "$here/h9help.py" "$here/h9help_gui.py" "$driver" "$here/pmtiles_tile.py" "$here/h9flash.png" "$app/"
 ln -sf "$app/h9flash.py" ~/.local/bin/h9flash
 ln -sf "$app/h9maps.py" ~/.local/bin/h9maps
 ln -sf "$app/h9aprs.py" ~/.local/bin/h9aprs

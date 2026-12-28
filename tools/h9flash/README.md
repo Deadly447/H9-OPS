@@ -1,14 +1,19 @@
 # H9 OPS Desktop
 
-One program for **Linux and Windows** with three tabs:
+One program for **Linux and Windows** with five tabs:
 
 - **Firmware:** update the TD-H9's **main firmware** (h9flash): backs up the whole flash, writes
   only the firmware area, reads everything back and compares, and restarts the radio. Not the
   APRS chip: that's the next tab.
+- **Program:** read the radio, edit its channels and every setting, and write them back, over
+  USB-C or a K1 cable (h9prog). **Linux for now**, and it needs CHIRP installed; on Windows the
+  tab points to CHIRP with the [H9 OPS driver](../../chirp/).
 - **APRS chip:** update the TD-H9's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` (h9aprs).
   Windows; on Linux the tab checks the file only, for now (see below).
 - **Maps:** make the offline map files H9 OPS uses (h9maps): pick an area and the map types,
   see how big they'll be, and save them to a folder. Copy them to the phone yourself.
+- **Help:** what every channel and radio setting does, and fixes for common problems (radio not
+  found, wrong mode, cable, HAM/GMRS mode), with a search box.
 
 ## Linux: install (once)
 
@@ -21,6 +26,10 @@ This puts `h9ops-desktop` (and the command-line `h9flash` and `h9maps`) in `~/.l
 installs `python3-tk` and `zenity` if they're missing, installs a udev rule (so it runs without sudo, and the
 desktop doesn't try to mount the radio as a disk), loads the `sg` driver now and at boot, and
 downloads the BR23 flash loader (pinned version, checksum checked).
+
+For the **PROGRAM** tab, install CHIRP too, with the wheel from
+[archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/):
+`bash chirp/install.sh ~/Downloads/chirp-…-py3-none-any.whl`.
 
 ## Windows
 
@@ -63,6 +72,29 @@ Open **H9 OPS Firmware Flasher** from the app menu (or run `h9flash-gui`); on Wi
 - **UPDATE**: the same steps as `h9flash flash`, with a progress bar and a confirm window first
   that names the file.
 - **LOG**: everything it did, same wording as the command line.
+
+## Program
+
+Radio on normally (not update mode), USB-C cable in, CHIRP closed.
+
+1. **READ RADIO.** A copy goes to `h9-backups` in your home folder every time.
+2. Change what you like. Nothing reaches the radio yet; changed settings turn amber.
+   - **CHANNELS:** double-click to edit, Ctrl or Shift-click several to edit them together; add,
+     delete, copy, paste, move, sort, undo and redo. **IMPORT CSV…** reads CHIRP's columns
+     (RepeaterBook's CHIRP export too).
+   - **RADIO SETTINGS:** everything the CHIRP driver knows, with the P2 firmware settings first and
+     the 25 FM presets. **Find** narrows the list; click a name for what it does.
+   - **APRS SETTINGS:** APRS, digipeater and GPS.
+3. **WRITE TO RADIO.** It saves the radio as it is, writes, reads it back and compares. If the
+   radio changed since you read it, it asks first; if it's in another mode (Normal, HAM, GMRS), it
+   refuses.
+
+**OPEN .IMG…** and **SAVE .IMG…** use CHIRP's own image files, so either program opens the
+other's. Normal/HAM/GMRS mode is changed on the radio (hold PTT + \* while turning it on), which
+can wipe the programming: save an image first.
+
+The work is done by `h9prog_worker.py` with CHIRP's Python and the H9 OPS driver
+([`chirp/tdh8.py`](../../chirp/)); `H9OPS_CHIRP_PYTHON` picks another Python.
 
 ## APRS chip
 

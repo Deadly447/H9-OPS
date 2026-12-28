@@ -85,10 +85,10 @@ jobs:
           $hash = (Get-FileHash $exe -Algorithm SHA256).Hash.ToLower()
           "$hash  H9-OPS-Desktop.exe" | Out-File -Encoding ascii SHA256SUMS.txt
           $notes = @"
-          **H9 OPS Desktop $ver**: back up and update the TD-H9's main firmware, check APRS chip files, and make offline maps for H9 OPS.
+          **H9 OPS Desktop $ver**: back up and update the TD-H9's main firmware, program its channels and settings (Linux for now), update the APRS chip (Windows), make offline maps for H9 OPS, and look up any setting or error in HELP.
 
           - **Windows:** download ``H9-OPS-Desktop.exe`` below and run it (flashing needs administrator: use Restart as administrator on the Firmware tab). SHA-256 ``$hash``.
-          - **Linux:** ``bash tools/h9flash/install.sh`` from the repository.
+          - **Linux:** ``bash tools/h9flash/install.sh`` from the repository. The PROGRAM tab also needs CHIRP: ``bash chirp/install.sh`` with the CHIRP wheel.
 
           See [tools/h9flash/README.md](https://github.com/Deadly447/H9-OPS/blob/main/tools/h9flash/README.md). Built from ${{ github.sha }}.
           "@

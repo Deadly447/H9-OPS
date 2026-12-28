@@ -35,9 +35,11 @@ sys.path.insert(0, os.path.dirname(os.path.realpath(__file__)))
 import h9flash as hf  # noqa: E402
 import h9aprs_gui  # noqa: E402
 import h9maps_gui  # noqa: E402
+import h9prog_gui  # noqa: E402
+import h9help_gui  # noqa: E402
 
 APP = "H9 OPS Desktop"
-VERSION = "0.6.1"
+VERSION = "0.7.0"
 
 # the H9 OPS desktop look
 BG, SURFACE, BORDER, CHIP = "#000000", "#0D0D0D", "#262626", "#333333"
@@ -202,9 +204,9 @@ class App:
         except tk.TclError:
             pass
         root.configure(bg=BG)
-        root.minsize(820, 700)
+        root.minsize(980 if root.winfo_screenwidth() >= 1000 else 820, 700)
         if root.winfo_screenheight() >= 960:
-            root.geometry("900x920")
+            root.geometry("1060x920" if root.winfo_screenwidth() >= 1200 else "900x920")
         self._styles()
         self._build()
         self._draw_recent()
@@ -225,6 +227,8 @@ class App:
                      bordercolor=BORDER, lightcolor=ACCENT, darkcolor=ACCENT, thickness=14)
         st.configure("Dark.Vertical.TScrollbar", background=CHIP, troughcolor=BG, bordercolor=BG,
                      arrowcolor=MUTED, lightcolor=CHIP, darkcolor=CHIP)
+        st.map("Dark.Vertical.TScrollbar", background=[("disabled", SURFACE), ("active", BORDER)],
+               arrowcolor=[("disabled", OFF)])
 
     def _card(self, parent, title):
         outer = tk.Frame(parent, bg=SURFACE, highlightthickness=1, highlightbackground=BORDER)
@@ -262,7 +266,8 @@ class App:
         self.pages_box = tk.Frame(self.root, bg=BG)
         self.pages_box.pack(fill="x")
         self.pages, self.tab_buttons = {}, {}
-        for key, label in (("firmware", "FIRMWARE"), ("aprs", "APRS CHIP"), ("maps", "MAPS")):
+        for key, label in (("firmware", "FIRMWARE"), ("program", "PROGRAM"), ("aprs", "APRS CHIP"),
+                           ("maps", "MAPS"), ("help", "HELP")):
             b = tk.Button(tabs, text=label, command=lambda k=key: self.show_page(k), font=self.f_bold,
                           relief="flat", bd=0, highlightthickness=0, padx=16, pady=6, cursor="hand2",
                           bg=SURFACE, fg=MUTED, activebackground=BORDER, activeforeground=TEXT)
@@ -344,12 +349,13 @@ class App:
         self.l_pct = tk.Label(prow, text="", bg=SURFACE, fg=TEXT, font=self.f_body, width=5, anchor="e")
         self.l_pct.pack(side="left")
 
+        self.prog = h9prog_gui.ProgramPage(self, self.pages["program"])
         self.aprs = h9aprs_gui.AprsPage(self, self.pages["aprs"], FW_ROOTS)
         self.maps = h9maps_gui.MapsPage(self, self.pages["maps"])
-        self.show_page(self.config.get("page", "firmware"))
+        self.help = h9help_gui.HelpPage(self, self.pages["help"])
 
-        # log (both tabs)
-        lf = tk.Frame(self.root, bg=BG)
+        # log (all tabs)
+        lf = self.log_box = tk.Frame(self.root, bg=BG)
         lf.pack(fill="both", expand=True, padx=16, pady=(0, 14))
         tk.Label(lf, text="LOG", bg=BG, fg=MUTED, font=self.f_head).pack(anchor="w")
         box = tk.Frame(lf, bg=BG, highlightthickness=1, highlightbackground=BORDER)
@@ -362,7 +368,9 @@ class App:
         self.t_log.pack(side="left", fill="both", expand=True)
         for tag, col in (("ok", OK), ("err", RED), ("warn", WARN), ("muted", MUTED), ("accent", ACCENT)):
             self.t_log.tag_configure(tag, foreground=col)
+        self.show_page(self.config.get("page", "firmware"))
         self.aprs.start()
+        self.prog.start()
 
     # ---------------------------------------------------------------- helpers
     colors = {"BG": BG, "SURFACE": SURFACE, "BORDER": BORDER, "CHIP": CHIP, "TEXT": TEXT, "MUTED": MUTED,
@@ -376,7 +384,16 @@ class App:
         for k, f in self.pages.items():
             f.pack_forget()
             self.tab_buttons[k].configure(bg=ACCENT if k == key else SURFACE, fg="#000000" if k == key else MUTED)
-        self.pages[key].pack(fill="x")
+        # PROGRAM and HELP take the spare height; the log takes it everywhere else
+        tall = key == "help" or key == "program" and bool(self.prog.python)
+        self.pages_box.pack_configure(fill="both" if tall else "x", expand=tall)
+        self.pages[key].pack(fill="both" if tall else "x", expand=tall)
+        if getattr(self, "log_box", None):
+            if key == "help":                           # nothing happens here to log
+                self.log_box.pack_forget()
+            else:
+                self.log_box.pack(fill="x" if tall else "both", expand=not tall, padx=16, pady=(0, 14))
+            self.t_log.configure(height=5 if tall else 9)
         self.page = key
         if self.config.get("page") != key:
             self.config["page"] = key
@@ -848,6 +865,12 @@ class App:
                              danger=True, default_yes=False):
                 return
             self.aprs.stop.set()
+        elif getattr(self, "prog", None) and self.prog.working == "write":
+            if not self._ask("Writing to the radio", "The radio is being programmed right now.",
+                             "If you close, the write carries on in the background: leave the cable in for another "
+                             "minute. You won't see whether it worked.", "CLOSE ANYWAY", "KEEP OPEN",
+                             danger=True, default_yes=False):
+                return
         elif self.writing:
             if not self._ask("Writing to the radio", "The radio is being written right now.",
                              "Closing can leave it without working firmware (fixable by running the update "
