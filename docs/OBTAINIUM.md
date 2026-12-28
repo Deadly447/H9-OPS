@@ -21,11 +21,10 @@ installs from your browser or file manager once).
    https://github.com/Deadly447/H9-OPS
    ```
 
-3. Open **Additional options** and set **Filter release titles by regex** to
-   `^H9 OPS \d`. The same repository also releases H9 OPS IS
-   and H9 OPS Desktop; this keeps this entry on H9 OPS.
-4. Tap **Add**. Obtainium finds the latest H9 OPS release and its APK.
-5. Tap **Install**, and allow Obtainium to install apps when Android asks.
+3. Tap **Add**. Obtainium finds the latest H9 OPS release and its APK.
+   (H9 OPS IS lives in its own repo, so nothing else shows up here and there's
+   no filter to set. H9 OPS Desktop is attached to the OPS release that ships it.)
+4. Tap **Install**, and allow Obtainium to install apps when Android asks.
 
 ## 3. Updates
 
@@ -50,24 +49,16 @@ fingerprint. If it doesn't match, don't use that APK.
 
 ## H9 OPS IS
 
-H9 OPS IS (the APRS-IS edition) is released from the same repository, under
-tags starting `is-v`. To add it as its own app in Obtainium:
+H9 OPS IS (the APRS-IS edition) has its own repository,
+`https://github.com/Deadly447/H9-OPS-IS`. To add it:
 
-1. **Add App**, paste `https://github.com/Deadly447/H9-OPS` again.
-2. Open **Additional options** and set **Filter release titles by regex** to
-   `^H9 OPS IS `. Leave **Include prereleases** off (test
-   builds are prereleases).
-3. Tap **Add**, then **Install**. Obtainium now follows only H9 OPS IS
-   releases for this entry.
+1. **Add App**, paste `https://github.com/Deadly447/H9-OPS-IS`.
+2. Leave **Include prereleases** off. Tap **Add**, then **Install**.
 
-Want both apps? Add the repository twice: once with the H9 OPS filter above,
-once with the H9 OPS IS filter. Obtainium keeps one app per entry. If an
-existing entry offers the wrong app, open it, tap the **pencil** (edit) at the
-bottom, and put the right filter in **Filter release titles by regex**.
+That's all — this repo only has H9 OPS IS, so there's no filter to set. Want
+both apps? Add both repos (this one and `Deadly447/H9-OPS`) as two entries.
 
 H9 OPS IS is signed with the same key, package `io.github.deadly447.h9ops.is`.
-Test builds from the `h9ops-is` branch use a different (debug) key: uninstall
-a test build before installing a release.
 
 ## Without Obtainium
 

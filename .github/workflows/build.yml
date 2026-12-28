@@ -14,6 +14,12 @@ jobs:
       # The signing key is only handed to builds of main: a push to any other
       # branch builds with the debug key and never sees the real one.
       KEYSTORE_BASE64: ${{ github.ref == 'refs/heads/main' && secrets.KEYSTORE_BASE64 || '' }}
+      # H9 OPS IS releases go to their own repo (Deadly447/H9-OPS-IS) so the two apps
+      # don't get mixed up. This is a fine-grained PAT with Contents: read and write on
+      # that repo only. Until it's set, the IS publish step below is skipped and the main
+      # build stays green.
+      IS_RELEASE_TOKEN: ${{ secrets.IS_RELEASE_TOKEN }}
+      IS_REPO: Deadly447/H9-OPS-IS
     steps:
       # Actions are pinned to exact commits (tag in the comment), so a moved
       # or hijacked tag can't change what runs with your signing key.
@@ -69,18 +75,19 @@ jobs:
           name: H9-OPS-IS-apk
           path: app/build/outputs/apk/is/release/*.apk
 
-      # H9 OPS IS: its own release for each version, tagged is-v<version>, never marked latest.
-      # Published BEFORE H9 OPS's, so H9 OPS's is the newest by date too: Obtainium picks the
-      # newest release, and without a title filter it would otherwise offer H9 OPS IS.
+      # H9 OPS IS: published to its OWN repo (Deadly447/H9-OPS-IS), tagged v<version> there,
+      # so each app has one release stream and Obtainium users can't confuse the two. Built
+      # here from the same code; pushed across with the IS_RELEASE_TOKEN PAT. Skipped until
+      # that secret is set, so the main build keeps passing in the meantime.
       - name: Publish H9 OPS IS release for a new version
-        if: env.KEYSTORE_BASE64 != '' && github.ref == 'refs/heads/main'
+        if: env.KEYSTORE_BASE64 != '' && github.ref == 'refs/heads/main' && env.IS_RELEASE_TOKEN != ''
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.IS_RELEASE_TOKEN }}
         run: |
           VERSION=$(grep -oP "versionName\s+'\K[^']+" app/build.gradle)
-          TAG="is-v$VERSION"
-          if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Release $TAG already exists; nothing to publish."
+          TAG="v$VERSION"
+          if gh release view "$TAG" --repo "$IS_REPO" >/dev/null 2>&1; then
+            echo "Release $TAG already exists in $IS_REPO; nothing to publish."
             exit 0
           fi
           APK="H9-OPS-IS-$VERSION.apk"
@@ -88,12 +95,14 @@ jobs:
           awk -v v="## $VERSION" '$0 ~ "^## " { p = (index($0, v) == 1) ; next } p' CHANGELOG.md > is-notes.md
           {
             echo
-            echo "**H9 OPS IS** is the APRS-IS edition: it installs next to H9 OPS (package"
-            echo "io.github.deadly447.h9ops.is). Radio features need H9 OPS firmware P2.6 or P2.5 (or P2.4, P2.2, P2.1, P2)."
+            echo "**H9 OPS IS** is the APRS-IS (internet) edition. It installs next to H9 OPS"
+            echo "(package io.github.deadly447.h9ops.is). Radio features need H9 OPS firmware"
+            echo "P2.6 or P2.5 (or P2.4, P2.2, P2.1, P2). Firmware, flasher, CHIRP and the no-internet"
+            echo "H9 OPS app are in the main repo: https://github.com/Deadly447/H9-OPS"
             echo
             echo "Built from ${GITHUB_SHA::7}."
           } >> is-notes.md
-          gh release create "$TAG" "$APK" is-permissions.txt --latest=false --target "$GITHUB_SHA" \
+          gh release create "$TAG" "$APK" is-permissions.txt --repo "$IS_REPO" \
             --title "H9 OPS IS $VERSION" --notes-file is-notes.md
 
       # Publish a GitHub release when versionName changes, so Obtainium

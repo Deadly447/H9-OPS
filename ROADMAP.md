@@ -58,6 +58,10 @@ permission.
 - [x] **"Your packet was heard"** notifications; aprs.fi and QRZ.com links.
 - [x] **Releases of H9 OPS IS** next to H9 OPS's (tags `is-v…`), installable
       with Obtainium.
+- [x] **H9 OPS IS moved to its own repo** ([Deadly447/H9-OPS-IS](https://github.com/Deadly447/H9-OPS-IS)):
+      built from the same code here, released there, so the two apps have one
+      release stream each and don't get confused. Obtainium adds each by its own
+      repo URL, no title filter.
 - [ ] **Callsign lookup:** a station's licence details (name, class, grid,
       dates) from public databases, with what the app has heard of it.
 - [x] **Acks for APRS-IS messages (1.3.1, 1.3.4):** H9 OPS IS acks messages

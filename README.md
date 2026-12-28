@@ -21,9 +21,11 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 > See [Step-by-step setup](#step-by-step-setup) below.
 
 > [!NOTE]
-> **New: H9 OPS IS**, a second app for when the internet is up. Everything in H9 OPS plus
+> **H9 OPS IS** is a second app for when the internet is up. Everything in H9 OPS plus
 > APRS-IS: stations around you from the internet, an online map, and an optional beacon.
-> It installs next to H9 OPS, which keeps no internet permission. See [H9 OPS IS](#h9-ops-is-aprs-is-edition).
+> It installs next to H9 OPS, which keeps no internet permission. It lives in its own repo —
+> [**Deadly447/H9-OPS-IS**](https://github.com/Deadly447/H9-OPS-IS) — so the two apps don't get
+> mixed up. See [H9 OPS IS](#h9-ops-is-aprs-is-edition).
 
 <p align="center">
 <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_stations.png" width="24%" alt="Stations list with the radio card and the two rows of tabs and tools">
@@ -50,7 +52,7 @@ and a beacon for everyone only when you tap **⋮ → Send beacon now**.
 | **CHIRP-next** | Windows: [chirpmyradio.com](https://chirpmyradio.com/projects/chirp/wiki/Download) · Linux: the newest `chirp-…-py3-none-any.whl` from the newest `next-…` folder at [archive.chirpmyradio.com/chirp_next](https://archive.chirpmyradio.com/chirp_next/) | programming channels and settings |
 | **H9 OPS CHIRP driver** | Windows: [`tdh8.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh8.py) · Linux: in the repository ZIP above (`chirp/`) | CHIRP, with the P2 firmware settings |
 | **H9 OPS PocketCHIRP driver** *(optional, beta)* | [`tdh9_p2_pocketchirp.py`](https://github.com/Deadly447/H9-OPS/raw/main/chirp/tdh9_p2_pocketchirp.py), plus PocketCHIRP and PocketCHIRP CHIRP Engine from Google Play | programming from an Android phone with PocketCHIRP (over Bluetooth needs P2.5; the app can also program the radio itself, ⋮ → Program radio…) |
-| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | [`H9-OPS-1.3.6.apk`](https://github.com/Deadly447/H9-OPS/releases/download/v1.3.6/H9-OPS-1.3.6.apk) · [`H9-OPS-IS-1.3.6.apk`](https://github.com/Deadly447/H9-OPS/releases/download/is-v1.3.6/H9-OPS-IS-1.3.6.apk), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
+| **H9 OPS app** (radio only) or **H9 OPS IS** (radio + APRS-IS), or both | **H9 OPS:** latest APK from [H9-OPS releases](https://github.com/Deadly447/H9-OPS/releases/latest) · **H9 OPS IS:** latest APK from [H9-OPS-IS releases](https://github.com/Deadly447/H9-OPS-IS/releases/latest), or with Obtainium ([which one?](#5-install-the-app-on-android)) | the Android phone |
 | **H9 OPS APRS decoder, beta** (optional) | [`APRS-1.0.15-D7beta1.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15-D7beta1.bin) | the radio's separate APRS chip: a better packet decoder ([details](firmware/README.md#aprs-decoder-beta-aprs-chip)) |
 | **Official APRS chip firmware 1.0.15** | [`APRS-1.0.15.bin`](https://github.com/Deadly447/H9-OPS/raw/main/APRS-1.0.15.bin) | going back to TIDRADIO's APRS decoder, if you ever want to |
 | **H9 APRS Updater** (optional) | Windows: [`H9-APRS-Updater.bat`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.bat) and [`H9-APRS-Updater.ps1`](https://github.com/Deadly447/H9-OPS/raw/main/tools/aprs-updater/H9-APRS-Updater.ps1), in the same folder | updating the radio's separate APRS chip with TIDRADIO's `APRS-x.y.z.bin` |
@@ -144,29 +146,27 @@ First pick which app you want (you can have both side by side):
 | What it is | The radio only | The radio plus APRS-IS (the internet side of APRS) |
 | Internet | None: no internet permission at all | Yes, for APRS-IS and the online map |
 | Map | Your offline map file | Online map (OpenStreetMap), offline map underneath |
-| Release file | `H9-OPS-x.y.z.apk` (release `vx.y.z`) | `H9-OPS-IS-x.y.z.apk` (release `is-vx.y.z`) |
+| Release file | `H9-OPS-x.y.z.apk` | `H9-OPS-IS-x.y.z.apk` |
+| Where to get it | [Deadly447/H9-OPS](https://github.com/Deadly447/H9-OPS) | [Deadly447/H9-OPS-IS](https://github.com/Deadly447/H9-OPS-IS) |
 
-**With Obtainium (automatic updates, recommended).** The same repository
-releases both apps and H9 OPS Desktop, so each app gets its own entry with a
-filter that keeps it on the right one:
+Each app lives in its own repository, so there's no filter to get right — you
+add whichever repo matches the app you want (or both, as two entries).
 
-1. In Obtainium tap **Add App** and paste `https://github.com/Deadly447/H9-OPS`.
-2. Open **Additional options**. In **Filter release titles by regex** enter:
-   - for **H9 OPS**: `^H9 OPS \d`
-   - for **H9 OPS IS**: `^H9 OPS IS ` (with the space at the end)
+**With Obtainium (automatic updates, recommended).**
 
-   Leave **Include prereleases** off.
-3. Tap **Add**, then **Install**. For both apps, do it twice, once with each
-   filter.
+1. In Obtainium tap **Add App** and paste the repo for the app you want:
+   - **H9 OPS** (no internet): `https://github.com/Deadly447/H9-OPS`
+   - **H9 OPS IS** (adds APRS-IS): `https://github.com/Deadly447/H9-OPS-IS`
+2. Leave **Include prereleases** off. Tap **Add**, then **Install**.
+3. Want both apps? Add both repos, as two separate entries.
 
-Already added it without a filter and it offers the wrong app? Open the entry,
-tap the **pencil** at the bottom, and set the filter there. More in
-[docs/OBTAINIUM.md](docs/OBTAINIUM.md).
+More in [docs/OBTAINIUM.md](docs/OBTAINIUM.md).
 
-**Without Obtainium.** Download the APK from
-[Releases](https://github.com/Deadly447/H9-OPS/releases) on the phone, open it,
-and allow the install when Android asks (it may ask you to allow installs from
-your browser or file manager first).
+**Without Obtainium.** Download the APK on the phone — H9 OPS from
+[H9-OPS releases](https://github.com/Deadly447/H9-OPS/releases/latest), H9 OPS IS
+from [H9-OPS-IS releases](https://github.com/Deadly447/H9-OPS-IS/releases/latest) —
+open it, and allow the install when Android asks (it may ask you to allow installs
+from your browser or file manager first).
 
 Then:
 
@@ -537,9 +537,10 @@ Limits worth knowing:
 side of APRS. Use it when the phone has a connection and you want to see more
 than the radio hears. It's a separate app (`io.github.deadly447.h9ops.is`,
 blue icon) that installs next to H9 OPS; H9 OPS itself is unchanged and still
-has no internet permission. Download `H9-OPS-IS-x.y.z.apk` from the release
-tagged `is-v…` on the [Releases](https://github.com/Deadly447/H9-OPS/releases)
-page, or add it to Obtainium with the release filter `^H9 OPS IS `
+has no internet permission. It has its own repository,
+[**Deadly447/H9-OPS-IS**](https://github.com/Deadly447/H9-OPS-IS): download
+`H9-OPS-IS-x.y.z.apk` from its [Releases](https://github.com/Deadly447/H9-OPS-IS/releases/latest)
+page, or add that repo to Obtainium — no filter needed
 (see [5. Install the app](#5-install-the-app-on-android)).
 
 Everything below is **off until you turn it on** in **Settings**.
