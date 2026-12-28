@@ -91,6 +91,10 @@ would fit H9 OPS IS.
 - [x] **Help in H9 OPS Desktop** (0.7.0): what every setting does and fixes for common
       problems, with search.
 - [ ] **The H9 OPS Desktop programmer on Windows.** The tab points to CHIRP there for now.
+- [ ] **TX audio settings** (in testing): mic gain, pre-emphasis, the 300 Hz transmit
+      filter and the compressor, set like the other P2 settings, with Factory keeping the
+      radio's own calibration. For the built-in mic's thin, raspy sound, and to check the
+      faint ~1 kHz tone some TD-H9s send under voice.
 - [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
       transmissions, set from the radio or CHIRP.
 - [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
