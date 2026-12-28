@@ -85,11 +85,15 @@ would fit H9 OPS IS.
 
 - [x] **H9 OPS Desktop** for Linux and Windows: flashes the firmware (backup,
       write, read back and compare) and makes offline maps.
-- [ ] **A programmer in H9 OPS Desktop** (in testing, not released yet): a
-      PROGRAM tab next to Firmware, APRS Chip and Maps, so one tool flashes
-      the radio and programs it, without setting up CHIRP. Planned: read and
-      write over USB-C (or a K1 cable on Windows), a channel list, CSV import
-      and export, the P2 settings, and a check after writing.
+- [ ] **A programmer in H9 OPS Desktop** (being built, first tests on a radio
+      next; not in a release yet): a PROGRAM tab next to Firmware, APRS Chip
+      and Maps, so one tool flashes the radio and programs it.
+  - Read the radio over USB-C: saves a backup and lists the channels and P2
+    settings.
+  - Channels by CSV: export, edit in a spreadsheet, import, write back.
+  - P2 settings: scan speed, APRS mute, SQ tail, RX filter, PTT beep and MDC.
+  - Open in CHIRP for everything else. It uses CHIRP and the H9 OPS driver
+    underneath, so those need to be installed.
 - [x] **P2.4:** PTT beep and MDC-1200 PTT ID (send, unit ID, lead) on voice
       transmissions, set from the radio or CHIRP.
 - [x] **APRS chip updates from Windows:** H9 OPS Desktop's APRS CHIP tab
