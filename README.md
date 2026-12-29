@@ -555,8 +555,8 @@ Everything below is **off until you turn it on** in **Settings**.
 
 **Receiving (Settings → APRS-IS).**
 - Stations, weather, objects and messages around you from APRS-IS, on the same
-  lists and map as the radio's. The default server is `rotate.aprs2.net`, or
-  use your own.
+  lists and map as the radio's. Pick your region's servers, or use your own
+  (until you do, it's `rotate.aprs2.net`, which can be anywhere in the world).
 - A range of 1 to 500 km, centred on your fixed position, else the phone's
   location, else where the map was last showing. Up to 2000 stations kept.
 - Your own APRS-IS filter on top of the range: buddies (`b/`), callsign
@@ -578,7 +578,7 @@ Everything below is **off until you turn it on** in **Settings**.
   ack back). H9 OPS never acks internet messages: it isn't meant to be on the
   internet.
 - **Beacon (Settings → Beacon):** **Send over** the radio (no internet
-  needed), APRS-IS, or both. Automatic every N minutes, or SmartBeaconing for
+  needed), APRS-IS, or both. Automatic: **Off**, every N minutes, or SmartBeaconing for
   driving or on foot; symbol, comment, rounding (to about 200 m, 2 km, 20 km or
   110 km), optional course, speed and altitude, or a fixed position for a home
   station. **⋮ → Send beacon now** sends one straight away and asks where to
@@ -607,8 +607,13 @@ callsign and the radio connected, and keeps going with the app closed.
   placeholder callsigns. Repeats do go: the servers sort those out.
 - With no internet, packets are skipped, not sent late.
 - Receive-only: it can't carry messages back to the stations it hears, so it
-  helps most where no other iGate hears your area.
+  helps most where no other iGate hears your area. Where others do, leave it
+  off: it adds little, and can keep messages from reaching those stations.
 - The Log marks each packet `IGATED`, `HELD` or `MISSED`; tap one to see why.
+- **Your callsign doesn't show on aprs.fi?** Sites show only the first copy of
+  a packet. Where another iGate gets it in first, that's normal. To check that
+  yours arrive, open your server's status page (`http://` the server, port
+  14501) and find your callsign under Clients.
 
 > [!WARNING]
 > Anything sent to APRS-IS is public: sites like aprs.fi show it to anyone

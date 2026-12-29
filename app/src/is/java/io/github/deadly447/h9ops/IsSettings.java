@@ -40,7 +40,7 @@ final class IsSettings {
     static String beaconSummary(Beacon b) {
         IsLink l = IsLink.get();
         String via = b.via().equals("rf") ? "radio" : b.via().equals("both") ? "radio + APRS-IS" : "APRS-IS";
-        if (l == null || !l.beaconOn()) return "By hand · " + via;
+        if (l == null || !l.beaconOn()) return "Automatic off · by hand";
         String m = l.fixedPosition() ? "every " + l.beaconMinutes() + " min"
                 : l.beaconMode().equals("drive") ? "smart, driving" : l.beaconMode().equals("foot") ? "smart, on foot"
                 : "every " + l.beaconMinutes() + " min";
@@ -53,6 +53,20 @@ final class IsSettings {
         return om.on() ? src : src + " (off)";
     }
 
+    /** The APRS-IS Tier 2 server groups, by region; the last one is the user's own server. */
+    static final String[][] REGIONS = {
+            {"noam.aprs2.net", "North America"}, {"soam.aprs2.net", "South America"},
+            {"euro.aprs2.net", "Europe and Africa"}, {"asia.aprs2.net", "Asia"},
+            {"aunz.aprs2.net", "Australia and New Zealand"},
+            {AprsIsClient.DEFAULT_HOST, "Anywhere (could be on the other side of the world)"},
+            {"", "My own server"}};
+
+    /** Which of {@link #REGIONS} a server address is. */
+    static int regionOf(String host) {
+        for (int i = 0; i < REGIONS.length - 1; i++) if (REGIONS[i][0].equalsIgnoreCase(host)) return i;
+        return REGIONS.length - 1;
+    }
+
     private static Supplier<String> isPage(MainActivity a, LinearLayout box, IsLink l) {
         String st = l.statusLine();
         box.addView(SettingsPages.heading(a, "CONNECTION"));
@@ -60,10 +74,22 @@ final class IsSettings {
         CheckBox on = check(a, "Connect to APRS-IS: stations, weather and messages around you from the internet, "
                 + "next to what the radio hears (marked APRS-IS)", l.on());
         box.addView(on);
-        box.addView(a.label("Server (host or host:port)"));
+        box.addView(a.label("Server: pick where you are"));
         boolean defPort = l.port() == AprsIsClient.DEFAULT_PORT;
-        EditText server = a.edit(l.host() + (defPort ? "" : ":" + l.port()), AprsIsClient.DEFAULT_HOST);
+        android.widget.RadioGroup region = new android.widget.RadioGroup(a);
+        for (int i = 0; i < REGIONS.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            rb.setId(5000 + i);
+            rb.setText(REGIONS[i][1]);
+            region.addView(rb);
+        }
+        final int own = REGIONS.length - 1, now0 = defPort ? regionOf(l.host()) : own;
+        region.check(5000 + now0);
+        box.addView(region);
+        EditText server = a.edit(now0 == own ? l.host() + (defPort ? "" : ":" + l.port()) : "", "host or host:port");
         server.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
+        server.setVisibility(now0 == own ? View.VISIBLE : View.GONE);
+        region.setOnCheckedChangeListener((g, id) -> server.setVisibility(id == 5000 + own ? View.VISIBLE : View.GONE));
         box.addView(server);
 
         box.addView(a.label("While APRS-IS or the automatic beacon is on, it keeps running with the app closed and "
@@ -111,17 +137,22 @@ final class IsSettings {
         box.addView(SettingsPages.heading(a, "IGATE"));
         CheckBox gate = check(a, "iGate: pass on what my radio hears to APRS-IS", l.gateOn());
         box.addView(gate);
-        TextView gwarn = a.label("This publishes other people's packets, your team's included: where they are and what "
-                + "they send, for anyone to see. Packets marked NOGATE are left out.");
+        TextView gwarn = a.label("Most useful where no other iGate hears your area. It publishes other people's packets, "
+                + "your team's included: where they are and what they send, for anyone to see. Packets marked NOGATE "
+                + "are left out.");
         gwarn.setTextColor(Ui.accent);
         box.addView(gwarn);
         box.addView(SettingsPages.whatsThis(a, "Every packet the radio hears goes on unchanged, with your callsign as "
                 + "the iGate. Held back: packets marked NOGATE or RFONLY, packets that came from the internet, "
                 + "questions to every station, your own packets repeated by a digipeater, and placeholder callsigns. "
                 + "With \"Keep my messages off the internet\" on, messages to you are held back too. If the internet is "
-                + "down, packets are skipped, not sent late.\n\nIt only goes one way: messages from the internet aren't "
-                + "transmitted by your radio, so this helps most where no other iGate hears your area. The Log tab "
-                + "marks each packet IGATED, HELD or MISSED (no connection); tap one to see why."));
+                + "down, packets are skipped, not sent late.\n\nIs it working? The Log tab marks each packet "
+                + "IGATED (sent to the server), HELD (kept back) or MISSED (no connection); tap one to see why. Sites "
+                + "like aprs.fi show only the first copy of a packet. If another iGate got it in first, you see its "
+                + "callsign and not yours, and that's normal. Pick your region under Server: a far-away server makes "
+                + "you last more often.\n\nWhen to leave it off: it only goes one way, so messages from the internet "
+                + "aren't transmitted by your radio. Where other iGates already hear the same stations it adds little, "
+                + "and it can keep messages from reaching those stations."));
         gate.setOnCheckedChangeListener((c, now) -> {
             if (!now) return;
             new android.app.AlertDialog.Builder(a)
@@ -143,9 +174,10 @@ final class IsSettings {
         box.addView(pass);
 
         return () -> {
-            String host = server.getText().toString().trim();
+            int rg = Math.max(0, region.getCheckedRadioButtonId() - 5000);
+            String host = rg == own ? server.getText().toString().trim() : REGIONS[rg][0];
             int port = AprsIsClient.DEFAULT_PORT;
-            if (host.isEmpty()) host = AprsIsClient.DEFAULT_HOST;
+            if (host.isEmpty()) return "Type your own server's address, or pick a region";
             int colon = host.lastIndexOf(':');
             if (colon > 0) {
                 try {
@@ -184,6 +216,31 @@ final class IsSettings {
 
     /** H9 OPS IS's part of Settings → Beacon: where beacons go, and the automatic beacon. */
     static Supplier<String> beaconPage(MainActivity a, LinearLayout box, IsLink l, Beacon b) {
+        box.addView(SettingsPages.heading(a, "AUTOMATIC BEACON"));
+        android.widget.RadioGroup mode = new android.widget.RadioGroup(a);
+        String[][] modes = {{"off", "Off (Send beacon now in the ⋮ menu still works)"}, {"fixed", "Every N minutes"}, {"drive", "Smart: driving (more often when fast, at corners)"},
+                {"foot", "Smart: on foot"}};
+        for (int i = 0; i < modes.length; i++) {
+            android.widget.RadioButton rb = new android.widget.RadioButton(a);
+            rb.setId(2000 + i);
+            rb.setText(modes[i][1]);
+            mode.addView(rb);
+            if (modes[i][0].equals(l.beaconOn() ? l.beaconMode() : "off")) mode.check(rb.getId());
+        }
+        if (mode.getCheckedRadioButtonId() == -1) mode.check(2000);
+        box.addView(mode);
+        LinearLayout when = new LinearLayout(a);                 // only while the beacon is on
+        when.setOrientation(LinearLayout.VERTICAL);
+        box.addView(when);
+        when.addView(a.label("Every how many minutes (at least " + BeaconText.MIN_MINUTES + "; also the most often "
+                + "for a fixed position)"));
+        EditText minutes = a.edit(String.valueOf(l.beaconMinutes()), "30");
+        minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
+        when.addView(minutes);
+        CheckBox note = check(a, "Show a notification after each automatic beacon (where it went, or why not)",
+                l.beaconNote());
+        when.addView(note);
+
         box.addView(SettingsPages.heading(a, "SEND OVER"));
         android.widget.RadioGroup via = new android.widget.RadioGroup(a);
         String[][] vias = {{"rf", "The radio (no internet needed)"}, {"is", "APRS-IS (internet, public on aprs.fi)"},
@@ -213,36 +270,15 @@ final class IsSettings {
         };
         via.setOnCheckedChangeListener((g, id) -> check.run());
         check.run();
-        box.addView(SettingsPages.whatsThis(a, "For the automatic beacon. Send beacon now asks each time when both "
+        box.addView(SettingsPages.whatsThis(a, "For the automatic beacon, when it's on. Send beacon now asks each time when both "
                 + "are possible. Over the radio the beacon uses your path (Settings → Station), with NOGATE when "
                 + "\"Keep my messages off the internet\" is on. To APRS-IS it needs your passcode, and that setting off."));
 
-        box.addView(SettingsPages.heading(a, "AUTOMATIC"));
-        CheckBox auto = check(a, "Automatic position beacon", l.beaconOn());
-        box.addView(auto);
-        android.widget.RadioGroup mode = new android.widget.RadioGroup(a);
-        String[][] modes = {{"fixed", "Every N minutes"}, {"drive", "Smart: driving (more often when fast, at corners)"},
-                {"foot", "Smart: on foot"}};
-        for (int i = 0; i < modes.length; i++) {
-            android.widget.RadioButton rb = new android.widget.RadioButton(a);
-            rb.setId(2000 + i);
-            rb.setText(modes[i][1]);
-            mode.addView(rb);
-            if (modes[i][0].equals(l.beaconMode())) mode.check(rb.getId());
-        }
-        if (mode.getCheckedRadioButtonId() == -1) mode.check(2000);
-        box.addView(mode);
-        box.addView(a.label("Every how many minutes (at least " + BeaconText.MIN_MINUTES + "; also the most often "
-                + "for a fixed position)"));
-        EditText minutes = a.edit(String.valueOf(l.beaconMinutes()), "30");
-        minutes.setInputType(InputType.TYPE_CLASS_NUMBER);
-        box.addView(minutes);
-        CheckBox note = check(a, "Show a notification after each automatic beacon (where it went, or why not)",
-                l.beaconNote());
-        box.addView(note);
-
         // ---- smart beaconing numbers ----
-        box.addView(SettingsPages.heading(a, "SMART BEACONING"));
+        LinearLayout smart = new LinearLayout(a);                // only for the smart modes
+        smart.setOrientation(LinearLayout.VERTICAL);
+        box.addView(smart);
+        smart.addView(SettingsPages.heading(a, "SMART BEACONING"));
         android.widget.RadioGroup tune = new android.widget.RadioGroup(a);
         String[][] tunes = {{"default", "Classic: driving every 3 min at 60 mph (100 km/h), 30 min when parked; "
                 + "on foot every 5 min, 30 min standing"},
@@ -257,7 +293,7 @@ final class IsSettings {
             if (tunes[i][0].equals(l.smartTune())) tune.check(rb.getId());
         }
         if (tune.getCheckedRadioButtonId() == -1) tune.check(4000);
-        box.addView(tune);
+        smart.addView(tune);
         LinearLayout own = new LinearLayout(a);
         own.setOrientation(LinearLayout.VERTICAL);
         CheckBox kmh = check(a, "Speeds in km/h (off: mph)", l.kmh());
@@ -277,7 +313,7 @@ final class IsSettings {
                 + "faster. A corner sends one early: the sharper the turn and the slower you go, the sooner. The fast "
                 + "rate can be 30 seconds at the least; over the radio, every beacon uses the channel, so don't go "
                 + "lower than you need."));
-        box.addView(own);
+        smart.addView(own);
         for (EditText e : new EditText[]{fastSpd, fastSec, slowSpd, slowMin, turnDeg, turnSec})
             e.setInputType(InputType.TYPE_CLASS_NUMBER | InputType.TYPE_NUMBER_FLAG_DECIMAL);
         String[] shown = {""};
@@ -308,7 +344,13 @@ final class IsSettings {
             shownKmh[0] = on;
             forMode.setText("For " + (shown[0].equals("foot") ? "on foot" : "driving") + " (" + (on ? "km/h" : "mph") + "):");
         });
-        mode.setOnCheckedChangeListener((g, id) -> fill.run());
+        Runnable showMode = () -> {
+            String m = modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0];
+            when.setVisibility(m.equals("off") ? View.GONE : View.VISIBLE);
+            smart.setVisibility(m.equals("drive") || m.equals("foot") ? View.VISIBLE : View.GONE);
+        };
+        mode.setOnCheckedChangeListener((g, id) -> { fill.run(); showMode.run(); });
+        showMode.run();
         tune.setOnCheckedChangeListener((g, id) -> showOwn.run());
         fill.run();
         showOwn.run();
@@ -317,8 +359,9 @@ final class IsSettings {
             int every = num(minutes, -1);
             if (every < BeaconText.MIN_MINUTES || every > 1440) return "Every " + BeaconText.MIN_MINUTES + " to 1440 minutes";
             String tn = tunes[Math.max(0, tune.getCheckedRadioButtonId() - 4000)][0];
+            String md = modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0];
             SharedPreferences.Editor ed = l.prefs.edit();
-            if (tn.equals("custom")) {
+            if (tn.equals("custom") && (md.equals("drive") || md.equals("foot"))) {
                 double f = shownKmh[0] ? 1 / 1.609344 : 1;
                 SmartBeacon.Profile p = shown[0].equals("foot") ? SmartBeacon.Profile.ON_FOOT : SmartBeacon.Profile.DRIVING;
                 SmartBeacon.Tuning t = new SmartBeacon.Tuning(dbl(slowSpd) * f, Math.round(dbl(slowMin) * 60_000),
@@ -332,8 +375,8 @@ final class IsSettings {
                         .putFloat(k + "turn_deg", (float) t.turnMinDeg).putLong(k + "turn_ms", t.minTurnMs);
             }
             ed.putString("beacon_via", vias[Math.max(0, via.getCheckedRadioButtonId() - 3000)][0])
-                    .putBoolean("beacon", auto.isChecked())
-                    .putString("beacon_mode", modes[Math.max(0, mode.getCheckedRadioButtonId() - 2000)][0])
+                    .putBoolean("beacon", !md.equals("off"))
+                    .putString("beacon_mode", md.equals("off") ? l.beaconMode() : md)
                     .putInt("beacon_min", every)
                     .putBoolean("beacon_note", note.isChecked())
                     .putString("sb_tune", tn)

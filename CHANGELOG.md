@@ -11,6 +11,9 @@
 - **Never late:** with no connection a packet is skipped, not kept for later.
 - The Log marks each packet IGATED, HELD or MISSED; tap one to see why. The APRS-IS status line
   counts them.
+- **Server by region** (Settings → APRS-IS): pick North America, South America, Europe and Africa, Asia,
+  or Australia and New Zealand, so the app doesn't land on a server across the world. Or type your own.
+- **Beacon page:** the automatic beacon comes first, with **Off** as its first choice.
 - **Fixed:** packets from APRS-IS were saved without saying so: after an app restart, and in exported
   packet logs, they looked like the radio had heard them directly. (Ones saved before stay that way.)
 - **Fixed:** an overlong line from an APRS-IS server is thrown away as it arrives, instead of filling
