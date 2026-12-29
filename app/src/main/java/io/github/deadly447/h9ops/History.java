@@ -133,7 +133,7 @@ final class History extends SQLiteOpenHelper {
         if (name != null) insertPacket.bindString(3, name);
         if (p != null && p.heardVia != null) insertPacket.bindString(4, p.heardVia);
         insertPacket.bindLong(5, again ? 1 : 0);
-        if (p != null && p.rxFreq > 0) insertPacket.bindLong(6, p.rxFreq);
+        if (p != null && p.rxFreq != 0) insertPacket.bindLong(6, p.rxFreq);
         insertPacket.executeInsert();
         if (p == null || p.wx == null || again || name == null) return;
         AprsPacket.Weather w = p.wx;

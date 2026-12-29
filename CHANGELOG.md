@@ -11,6 +11,8 @@
 - **Never late:** with no connection a packet is skipped, not kept for later.
 - The Log marks each packet IGATED, HELD or MISSED; tap one to see why. The APRS-IS status line
   counts them.
+- **Fixed:** packets from APRS-IS were saved without saying so: after an app restart, and in exported
+  packet logs, they looked like the radio had heard them directly. (Ones saved before stay that way.)
 - **Fixed:** an overlong line from an APRS-IS server is thrown away as it arrives, instead of filling
   the phone's memory; and a line that arrives in two parts no longer loses its first half.
 

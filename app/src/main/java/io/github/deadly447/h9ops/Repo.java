@@ -907,12 +907,12 @@ public final class Repo {
     // ---- packets ----
     /** Records one AX.25 frame received from the radio. */
     public void addFrame(long now, byte[] ax25) {
-        addFrame(now, ax25, false, null);
+        addFrame(now, ax25, false, null, 0);
     }
 
     /** H9 OPS IS: one packet from APRS-IS (as an AX.25 frame); gate = the iGate, if gated from RF. */
     public void addIsFrame(long now, byte[] ax25, String gate) {
-        addFrame(now, ax25, true, gate);
+        addFrame(now, ax25, true, gate, IS_FREQ);
     }
 
     /** H9 OPS IS: our own beacon, sent to APRS-IS (the server doesn't send it back), on our list, map and log. */
@@ -921,12 +921,11 @@ public final class Repo {
      * send it back). rf: went out over the radio; is: went to APRS-IS.
      */
     public void addMyBeacon(long now, byte[] ax25, boolean rf, boolean is) {
-        AprsPacket p = addFrame(now, ax25, true, null);         // not "heard by the radio": no RX frequency
+        AprsPacket p = addFrame(now, ax25, true, null, is ? IS_FREQ : 0);   // not "heard by the radio": no RX frequency
         if (p == null) return;
         p.mine = true;
         p.sentRf = rf;
         p.viaIs = is;
-        if (!is) p.rxFreq = 0;
         changed();
     }
 
@@ -954,7 +953,7 @@ public final class Repo {
         return radioTx.transmit(ax25);
     }
 
-    private AprsPacket addFrame(long now, byte[] ax25, boolean viaIs, String gate) {
+    private AprsPacket addFrame(long now, byte[] ax25, boolean viaIs, String gate, long isFreq) {
         if (!viaIs) lastFrameAt = System.currentTimeMillis();
         AprsPacket p = store.add(now, ax25);
         if (p == null) return null;
@@ -962,7 +961,7 @@ public final class Repo {
         if (viaIs) {
             p.viaIs = true;
             p.isGate = gate;
-            p.rxFreq = IS_FREQ;                                  // kept in the history as "APRS-IS"
+            p.rxFreq = isFreq;                                  // kept in the history as "APRS-IS"
         } else {
             // where the radio was listening (its last report, every 30 s; firmware P2 and later)
             RadioInfo ri = radioInfo();
@@ -1192,7 +1191,9 @@ public final class Repo {
                 for (History.Row r : history.recent(StationStore.KEEP_LOG)) {
                     try {
                         AprsPacket p = store.add(r.time, r.frame);
-                        if (p != null) p.rxFreq = r.freq;
+                        if (p == null) continue;
+                        p.rxFreq = r.freq;
+                        p.viaIs = r.freq == IS_FREQ;
                     } catch (RuntimeException ignored) { /* damaged frame */ }
                 }
             }
