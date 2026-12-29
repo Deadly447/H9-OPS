@@ -71,6 +71,7 @@ public class TileCacheTest {
             requests.add(path);
             agents.add(agent);
             Thread.sleep(30);
+            busy.decrementAndGet();                        // before the reply: once it's in, the app may start the next
             byte[] body = path.contains("/html/") ? "<html>blocked</html>".getBytes(StandardCharsets.US_ASCII) : png(1000);
             OutputStream o = s.getOutputStream();
             if (status == 200) {
@@ -82,7 +83,6 @@ public class TileCacheTest {
                         .getBytes(StandardCharsets.US_ASCII));
             }
             o.flush();
-            busy.decrementAndGet();
         } catch (Exception ignored) { }
     }
 

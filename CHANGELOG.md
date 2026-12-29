@@ -2,6 +2,8 @@
 
 ## 1.5.0
 
+Everything new here is in H9 OPS IS. H9 OPS gets the same version number and works as before.
+
 ### H9 OPS IS: iGate
 - **iGate** (Settings → APRS-IS, off by default): what your radio hears goes on to APRS-IS, with
   your callsign as the iGate. Receive-only: nothing from the internet is transmitted because of it.

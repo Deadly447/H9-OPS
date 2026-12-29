@@ -76,7 +76,7 @@ public class AprsIsClientTest {
     }
 
     private static void waitFor(java.util.function.BooleanSupplier ok) throws Exception {
-        long end = System.currentTimeMillis() + 5000;
+        long end = System.currentTimeMillis() + 12_000;     // the client looks for silence every 5 s
         while (!ok.getAsBoolean()) {
             if (System.currentTimeMillis() > end) throw new AssertionError("timed out");
             Thread.sleep(10);
