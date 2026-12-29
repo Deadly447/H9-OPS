@@ -175,14 +175,17 @@ public class AprsIsClientTest {
         fromClient.poll(5, TimeUnit.SECONDS);
         waitFor(c::verified);
         List<Boolean> done = new CopyOnWriteArrayList<>();
+        java.util.concurrent.CountDownLatch queued = new java.util.concurrent.CountDownLatch(1);
         assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>first", ok -> {
             done.add(ok);
             try {
+                queued.await(5, TimeUnit.SECONDS);
                 toClient.close();                                  // server hangs up; wait for the new session
                 waitFor(() -> sessions >= 2 && c.verified());
             } catch (Exception ignored) { }
         }));
         assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>old", done::add));
+        queued.countDown();
         waitFor(() -> done.size() == 2);
         assertEquals(java.util.Arrays.asList(true, false), done);
         String l;
