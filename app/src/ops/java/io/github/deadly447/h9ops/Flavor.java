@@ -17,6 +17,9 @@ final class Flavor {
 
     static Repo.Transmitter transmitter(Repo repo, Repo.Transmitter radio) { return radio; }
 
+    /** A packet the radio heard (H9 OPS IS can pass it on to APRS-IS). */
+    static void heardRf(io.github.deadly447.h9ops.aprs.AprsPacket p, byte[] ax25) { }
+
     static String status(Repo repo) { return null; }
 
     /** H9 OPS never acks messages an iGate brings from the internet: it isn't meant to be on it. */

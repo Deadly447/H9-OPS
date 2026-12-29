@@ -31,7 +31,7 @@ final class IsSettings {
     private static String isSummary(IsLink l) {
         if (!l.on()) return "Off";
         String f = l.footer();
-        f = f.endsWith("RX ONLY") ? "Connected, RX only" : f.endsWith(" ON") ? "Connected, sending"
+        f = f.endsWith("IGATE") ? l.send() ? "Connected, iGate, sending" : "Connected, iGate" : f.endsWith("RX ONLY") ? "Connected, RX only" : f.endsWith(" ON") ? "Connected, sending"
                 : f.endsWith("CONNECTING") ? "Connecting" : "Off";
         return f + " · " + l.rangeKm() + " km" + (l.filterExtra().isEmpty() ? "" : " + filter");
     }
@@ -107,6 +107,35 @@ final class IsSettings {
                 + "(Settings → Station) turned off, and works only with your own callsign.");
         warn.setTextColor(Ui.accent);
         box.addView(warn);
+
+        box.addView(SettingsPages.heading(a, "IGATE"));
+        CheckBox gate = check(a, "iGate: pass on what my radio hears to APRS-IS", l.gateOn());
+        box.addView(gate);
+        TextView gwarn = a.label("This publishes other people's packets, your team's included: where they are and what "
+                + "they send, for anyone to see. Packets marked NOGATE are left out.");
+        gwarn.setTextColor(Ui.accent);
+        box.addView(gwarn);
+        box.addView(SettingsPages.whatsThis(a, "Every packet the radio hears goes on unchanged, with your callsign as "
+                + "the iGate. Held back: packets marked NOGATE or RFONLY, packets that came from the internet, "
+                + "questions to every station, your own packets repeated by a digipeater, and placeholder callsigns. "
+                + "With \"Keep my messages off the internet\" on, messages to you are held back too. If the internet is "
+                + "down, packets are skipped, not sent late.\n\nIt only goes one way: messages from the internet aren't "
+                + "transmitted by your radio, so this helps most where no other iGate hears your area. The Log tab "
+                + "marks each packet IGATED, HELD or MISSED (no connection); tap one to see why."));
+        gate.setOnCheckedChangeListener((c, now) -> {
+            if (!now) return;
+            new android.app.AlertDialog.Builder(a)
+                    .setTitle("Publish what your radio hears?")
+                    .setMessage("Every station your radio hears will show on public sites like aprs.fi, with your "
+                            + "callsign as the iGate. That includes your team, unless their packets are marked NOGATE. "
+                            + "It can't be taken back.")
+                    .setPositiveButton("Turn on", null)
+                    .setNegativeButton("Cancel", (d, w) -> gate.setChecked(false))
+                    .setOnCancelListener(d -> gate.setChecked(false))
+                    .show();
+        });
+
+        box.addView(SettingsPages.heading(a, "PASSCODE"));
         box.addView(a.label("Passcode (leave empty: worked out from your callsign)"));
         int pc = l.passcodeSetting();
         EditText pass = a.edit(pc >= 0 ? String.valueOf(pc) : "", "automatic");
@@ -134,7 +163,11 @@ final class IsSettings {
             String p = pass.getText().toString().trim();
             int passcode = p.isEmpty() ? -2 : num(pass, -3);
             if (passcode < -2 || passcode > 32767) return "Passcode: a number 0 to 32767, or empty";
+            if (gate.isChecked() && !on.isChecked()) return "The iGate needs \"Connect to APRS-IS\" on";
+            if (gate.isChecked() && io.github.deadly447.h9ops.is.IGate.isPlaceholder(l.myCall()))
+                return "The iGate needs your own callsign (Settings → Station)";
             l.prefs.edit()
+                    .putBoolean("igate", gate.isChecked())
                     .putBoolean("on", on.isChecked())
                     .putString("host", host.toLowerCase(Locale.US))
                     .putInt("port", port)

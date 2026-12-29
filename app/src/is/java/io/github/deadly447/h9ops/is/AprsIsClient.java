@@ -1,8 +1,6 @@
 package io.github.deadly447.h9ops.is;
 
-import java.io.BufferedReader;
 import java.io.IOException;
-import java.io.InputStreamReader;
 import java.io.OutputStream;
 import java.net.InetSocketAddress;
 import java.net.Socket;
@@ -110,9 +108,34 @@ public final class AprsIsClient {
 
     /** Sends one packet line. False if not connected and verified, or the line isn't sendable. */
     public boolean send(String line) {
-        if (!verified() || line == null || line.isEmpty() || line.startsWith("#")
-                || line.indexOf('\r') >= 0 || line.indexOf('\n') >= 0) return false;
-        return writeLater(line);
+        return sendable(line) && writeLater(line);
+    }
+
+    /**
+     * Sends a packet the radio just heard, now or never: if the line is stuck behind a dead
+     * connection for longer than {@link #FRESH_MS}, or the connection it was meant for is gone, it's
+     * dropped, not sent late. done (on the send thread) says whether it went out. False: not queued,
+     * done isn't called.
+     */
+    public boolean sendFresh(String line, java.util.function.Consumer<Boolean> done) {
+        if (!sendable(line)) return false;
+        final OutputStream to = out;
+        final long queued = System.nanoTime();
+        if (to == null) return false;
+        try {
+            writer.execute(() -> done.accept(verified() && out == to
+                    && System.nanoTime() - queued <= FRESH_MS * 1_000_000L && write(line)));
+            return true;
+        } catch (java.util.concurrent.RejectedExecutionException e) {     // stopped
+            return false;
+        }
+    }
+
+    static long FRESH_MS = 10_000;
+
+    private boolean sendable(String line) {
+        return verified() && line != null && !line.isEmpty() && !line.startsWith("#")
+                && line.indexOf('\r') < 0 && line.indexOf('\n') < 0;
     }
 
     /** Changes the server-side filter on the open connection (#filter command). */
@@ -179,20 +202,21 @@ public final class AprsIsClient {
             s.setSoTimeout(5_000);
             s.setKeepAlive(true);
             out = s.getOutputStream();
-            BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.ISO_8859_1));
+            LineReader in = new LineReader(s.getInputStream());
             write(cfg.login());
             boolean loggedIn = false;
             long lastRx = System.currentTimeMillis();
             while (running) {
                 String line;
                 try {
-                    line = in.readLine();
+                    line = in.read();
                 } catch (SocketTimeoutException e) {
                     if (System.currentTimeMillis() - lastRx > SILENT_MS) return "connection lost (server silent)";
                     continue;
                 }
                 if (line == null) return "connection lost (server closed it)";
                 lastRx = System.currentTimeMillis();
+                if (line.isEmpty()) continue;
                 if (line.startsWith("#")) {
                     String l = line.toLowerCase(Locale.US);
                     int i = l.indexOf("logresp");

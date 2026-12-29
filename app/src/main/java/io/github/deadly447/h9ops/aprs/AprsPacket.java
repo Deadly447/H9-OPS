@@ -20,6 +20,17 @@ public final class AprsPacket {
     /** The packet's content without third-party wrappers: copies by other routes compare equal. */
     public String content;
 
+    /** H9 OPS IS as an iGate: what became of this packet ("passed on ...", "held back: ..."), or null. */
+    public String igate;
+    /** It was passed on to APRS-IS. */
+    public boolean igated;
+
+    /** Packet-log tag: "IGATED", "HELD" (the rules kept it off), "MISSED" (no connection), or null. */
+    public String igateTag() {
+        if (igated) return "IGATED";
+        return igate == null || igate.startsWith("passing") ? null : igate.startsWith("held") ? "HELD" : "MISSED";
+    }
+
     public double lat = Double.NaN, lon = Double.NaN;
     public int ambiguity;        // 0-4 digits blanked
     public char symTable = '/', symCode = ' ';

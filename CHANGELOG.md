@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.5.0
+
+### H9 OPS IS: iGate
+- **iGate** (Settings → APRS-IS, off by default): what your radio hears goes on to APRS-IS, with
+  your callsign as the iGate. Receive-only: nothing from the internet is transmitted because of it.
+- **Held back:** NOGATE and RFONLY packets, packets that came from the internet, questions to every
+  station, your own packets repeated by a digipeater, placeholder callsigns, and messages to you
+  while "Keep my messages off the internet" is on.
+- **Never late:** with no connection a packet is skipped, not kept for later.
+- The Log marks each packet IGATED, HELD or MISSED; tap one to see why. The APRS-IS status line
+  counts them.
+- **Fixed:** an overlong line from an APRS-IS server is thrown away as it arrives, instead of filling
+  the phone's memory; and a line that arrives in two parts no longer loses its first half.
+
 ## H9 OPS Desktop 0.7.0
 
 - **PROGRAM tab (Linux):** program the TD-H9 from the same tool that flashes it, over USB-C or a

@@ -133,6 +133,72 @@ public class AprsIsClientTest {
         waitFor(() -> states.stream().anyMatch(s -> s.contains("server silent")));
     }
 
+    @Test public void freshPacketsGoOutInOrderAndSaySo() throws Exception {
+        AprsIsClient c = connect(Passcode.of("N0CALL"));
+        fromClient.poll(5, TimeUnit.SECONDS);
+        waitFor(c::verified);
+        List<Boolean> done = new CopyOnWriteArrayList<>();
+        for (int i = 0; i < 500; i++) assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>" + i + "\u00ff\u0000", done::add));
+        for (int i = 0; i < 500; i++)
+            assertEquals("T3ST>APRS,qAO,N0CALL-7:>" + i + "\u00ff\u0000", fromClient.poll(5, TimeUnit.SECONDS));
+        waitFor(() -> done.size() == 500);
+        assertFalse(done.contains(false));
+        assertFalse(c.sendFresh("two\r\nlines", done::add));
+    }
+
+    /** Stuck for too long: dropped, never sent late. */
+    @Test public void stalePacketsAreDropped() throws Exception {
+        long was = AprsIsClient.FRESH_MS;
+        AprsIsClient.FRESH_MS = 100;
+        try {
+            AprsIsClient c = connect(Passcode.of("N0CALL"));
+            fromClient.poll(5, TimeUnit.SECONDS);
+            waitFor(c::verified);
+            List<Boolean> done = new CopyOnWriteArrayList<>();
+            // the first one's callback holds up the send thread, like a dead connection would
+            assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>first", ok -> {
+                done.add(ok);
+                try { Thread.sleep(400); } catch (InterruptedException ignored) { }
+            }));
+            assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>late", done::add));
+            waitFor(() -> done.size() == 2);
+            assertEquals(java.util.Arrays.asList(true, false), done);
+            assertEquals("T3ST>APRS,qAO,N0CALL-7:>first", fromClient.poll(1, TimeUnit.SECONDS));
+            assertEquals(null, fromClient.poll(300, TimeUnit.MILLISECONDS));
+        } finally {
+            AprsIsClient.FRESH_MS = was;
+        }
+    }
+
+    @Test public void aPacketNeverCrossesToTheNextConnection() throws Exception {
+        AprsIsClient c = connect(Passcode.of("N0CALL"));
+        fromClient.poll(5, TimeUnit.SECONDS);
+        waitFor(c::verified);
+        List<Boolean> done = new CopyOnWriteArrayList<>();
+        assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>first", ok -> {
+            done.add(ok);
+            try {
+                toClient.close();                                  // server hangs up; wait for the new session
+                waitFor(() -> sessions >= 2 && c.verified());
+            } catch (Exception ignored) { }
+        }));
+        assertTrue(c.sendFresh("T3ST>APRS,qAO,N0CALL-7:>old", done::add));
+        waitFor(() -> done.size() == 2);
+        assertEquals(java.util.Arrays.asList(true, false), done);
+        String l;
+        while ((l = fromClient.poll(300, TimeUnit.MILLISECONDS)) != null) assertFalse(l.endsWith(">old"));
+    }
+
+    @Test public void hugeLineFromTheServerIsSkipped() throws Exception {
+        AprsIsClient c = connect(Passcode.of("N0CALL"));
+        waitFor(c::verified);
+        send("T3ST>APRS:>" + "x".repeat(30_000));
+        send("T3ST>APRS,qAR,ABAJO:>ok");
+        waitFor(() -> lines.size() == 1);
+        assertEquals("T3ST>APRS,qAR,ABAJO:>ok", lines.get(0));
+        assertTrue(c.verified());
+    }
+
     @Test public void rangeFilter() {
         assertEquals("r/37.87/-109.34/50", AprsIsClient.rangeFilter(37.8712, -109.3421, 50));
     }

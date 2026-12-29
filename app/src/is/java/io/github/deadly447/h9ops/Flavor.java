@@ -57,6 +57,12 @@ final class Flavor {
         return l == null ? null : IsSettings.beaconPage(a, box, l, b);
     }
 
+    /** A packet the radio heard: on to APRS-IS if the iGate is on. */
+    static void heardRf(io.github.deadly447.h9ops.aprs.AprsPacket p, byte[] ax25) {
+        IsLink l = IsLink.get();
+        if (l != null) l.gate(p, ax25);
+    }
+
     static String footer(Repo repo) {
         IsLink l = IsLink.get();
         return l == null ? "APRS-IS OFF" : l.footer();

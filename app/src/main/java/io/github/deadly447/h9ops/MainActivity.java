@@ -2179,7 +2179,7 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
     private void showPacket(Station.Heard h) {
         AprsPacket p = h.packet;
         String body = time(h.time) + "\n\n" + p.raw + "\n\n" + p.type.name().replace('_', '-')
-                + ", " + h.describe();
+                + ", " + h.describe() + (p.igate == null ? "" : "\n\niGate: " + p.igate);
         new AlertDialog.Builder(this)
                 .setTitle(p.name)
                 .setView(textBlock(body))
@@ -3266,6 +3266,8 @@ public class MainActivity extends Activity implements Repo.Listener, MapPane.Hos
             Station.Heard h = items.get(i);
             String t = new SimpleDateFormat("HH:mm:ss", Locale.US).format(new Date(h.time));
             String tag = h.tag();
+            String gate = h.packet.igateTag();
+            if (gate != null) tag = tag == null ? gate : tag + " · " + gate;
             v.set(t, h.packet.name, tag, false, null, h.packet.raw);
             return v.root;
         }

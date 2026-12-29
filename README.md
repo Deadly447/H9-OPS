@@ -596,6 +596,20 @@ Everything below is **off until you turn it on** in **Settings**.
     away when something stops beacons reaching APRS-IS ("Keep my messages off
     the internet", passcode, APRS-IS off) or the radio (a PIN not saved).
 
+**iGate (optional).** **Settings → APRS-IS → iGate** passes on what your radio
+hears to APRS-IS, unchanged, with your callsign as the iGate. It needs your own
+callsign and the radio connected, and keeps going with the app closed.
+- It publishes **other people's** packets, your team's included, unless they're
+  marked NOGATE. "Keep my messages off the internet" covers only your own
+  packets and messages to you.
+- Held back: NOGATE and RFONLY packets, packets that came from the internet,
+  questions to every station, your own packets repeated by a digipeater, and
+  placeholder callsigns. Repeats do go: the servers sort those out.
+- With no internet, packets are skipped, not sent late.
+- Receive-only: it can't carry messages back to the stations it hears, so it
+  helps most where no other iGate hears your area.
+- The Log marks each packet `IGATED`, `HELD` or `MISSED`; tap one to see why.
+
 > [!WARNING]
 > Anything sent to APRS-IS is public: sites like aprs.fi show it to anyone
 > and keep it, and it can't be taken back.

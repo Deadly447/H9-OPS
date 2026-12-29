@@ -15,7 +15,9 @@ import java.util.Collections;
 import io.github.deadly447.h9ops.aprs.Ax25;
 import io.github.deadly447.h9ops.aprs.Messenger;
 import io.github.deadly447.h9ops.aprs.SmartBeacon;
+import io.github.deadly447.h9ops.aprs.AprsPacket;
 import io.github.deadly447.h9ops.is.AprsIsClient;
+import io.github.deadly447.h9ops.is.IGate;
 import io.github.deadly447.h9ops.aprs.BeaconText;
 import io.github.deadly447.h9ops.is.Passcode;
 import io.github.deadly447.h9ops.is.Tnc2;
@@ -31,6 +33,8 @@ import io.github.deadly447.h9ops.is.Tnc2;
  * from the callsign) and "Keep my messages off the internet" turned off.</li>
  * <li>Beacon (off by default): the phone's position to APRS-IS every N minutes (at least 10),
  * optionally rounded.</li>
+ * <li>iGate (off by default): packets the radio hears go on to APRS-IS ({@link IGate}). Receive
+ * only: nothing from the internet is transmitted because of it.</li>
  * </ul>
  * Runs on the main thread except the client's own thread, whose callbacks are posted here.
  */
@@ -74,6 +78,8 @@ final class IsLink {
     boolean send() { return prefs.getBoolean("send", false); }
     /** Passcode typed in, or -2: work it out from the callsign. */
     int passcodeSetting() { return prefs.getInt("passcode", -2); }
+    /** The iGate: pass on what the radio hears. */
+    boolean gateOn() { return prefs.getBoolean("igate", false); }
     boolean beaconOn() { return prefs.getBoolean("beacon", false); }
     int beaconMinutes() { return Math.max(BeaconText.MIN_MINUTES, prefs.getInt("beacon_min", 30)); }
     int beaconAmbiguity() { return prefs.getInt("beacon_amb", 0); }
@@ -164,7 +170,7 @@ final class IsLink {
         Location here = filterLocation();
         filterCenter = here;
         String filter = filterFor(here);
-        int pass = send() || beaconOn() ? passcode(call) : AprsIsClient.RECEIVE_ONLY;
+        int pass = send() || beaconOn() || gateOn() ? passcode(call) : AprsIsClient.RECEIVE_ONLY;
         final int gen = generation;
         client = new AprsIsClient(new AprsIsClient.Config(host(), port(), call, pass, filter, BuildConfig.VERSION_NAME),
                 new AprsIsClient.Listener() {
@@ -180,6 +186,8 @@ final class IsLink {
             setState("APRS-IS: no phone location yet, so nothing around you to receive (yet)");
         main.postDelayed(tick, 30_000);
     }
+
+    String myCall() { return repo.myCall(); }
 
     int passcode(String call) {
         int p = passcodeSetting();
@@ -202,7 +210,7 @@ final class IsLink {
      * beacon on) and "Keep my messages off the internet" is off, even with "Send to APRS-IS" off:
      * a message that reached us over APRS-IS can only be acked there, or the sender keeps retrying.
      */
-    private boolean canAck() { return client != null && client.verified() && !repo.rfOnly(); }
+    private boolean canAck() { return (send() || beaconOn()) && client != null && client.verified() && !repo.rfOnly(); }
 
     /** An APRS ack or reject: ":ADDRESSEE:ack12" / ":ADDRESSEE:rej12". */
     static boolean isAck(byte[] ax25) {
@@ -228,6 +236,7 @@ final class IsLink {
             String b = sendBlocker();
             s += send() ? (b == null ? " · sending" : " · not sending: " + b) : "";
         }
+        if (gateOn()) s += "\n" + gateStatus();
         if (beaconOn()) s += "\nBeacon " + (fixedPosition() || beaconMode().equals("fixed")
                 ? "every " + beaconMinutes() + " min" : "smart (" + (beaconMode().equals("foot") ? "on foot" : "driving")
                 + (smartTune().equals("default") ? "" : smartTune().equals("more") ? ", more often" : ", adjusted") + ")")
@@ -309,10 +318,60 @@ final class IsLink {
         repo.addIsFrame(System.currentTimeMillis(), in.frame, in.gate);
     }
 
-    /** The bottom line's first item: APRS-IS OFF / CONNECTING / RX ONLY / ON. */
+    // ---- iGate: packets the radio hears, on to APRS-IS ----
+    private int gated, held, missed;
+
+    /** Why the iGate can't pass anything on right now, or null. */
+    String gateBlocker() {
+        if (!on()) return "APRS-IS is off";
+        if (IGate.isPlaceholder(repo.myCall())) return "set your own callsign first";
+        if (client == null || !client.verified())
+            return client != null && client.state() == AprsIsClient.State.CONNECTED
+                    ? "the server didn't accept the passcode" : "not connected to APRS-IS";
+        return null;
+    }
+
+    /** One packet the radio just heard. Now or never: a packet is never kept for later. Main thread. */
+    void gate(AprsPacket p, byte[] ax25) {
+        if (!gateOn() || !on()) return;
+        IGate.Result r = IGate.check(ax25, repo.myCall(), repo.rfOnly());
+        if (r.line == null) {
+            held++;
+            p.igate = "held back: " + r.held;
+            repo.dev.log("IGATE", "held back " + p.sender + ": " + r.held);
+            return;
+        }
+        String why = gateBlocker();
+        if (why == null) {
+            p.igate = "passing on to APRS-IS…";
+            if (client.sendFresh(r.line, ok -> main.post(() -> gateDone(p, ok ? null : "the connection dropped")))) return;
+            why = "the connection dropped";
+        }
+        gateDone(p, why);
+    }
+
+    private void gateDone(AprsPacket p, String why) {
+        p.igated = why == null;
+        if (why == null) gated++;
+        else missed++;
+        p.igate = why == null ? "passed on to APRS-IS" : "not passed on: " + why;
+        repo.dev.log("IGATE", (why == null ? "passed on " + p.sender : "not passed on " + p.sender + ": " + why));
+        repo.igateChanged();
+    }
+
+    /** "iGate on · 42 passed on · 6 held back". */
+    String gateStatus() {
+        String why = gateBlocker();
+        return (why != null ? "iGate waiting: " + why : repo.radioConnected() ? "iGate on" : "iGate on, radio not connected")
+                + " · " + gated + " passed on" + (held > 0 ? " · " + held + " held back" : "")
+                + (missed > 0 ? " · " + missed + " missed" : "");
+    }
+
+    /** The bottom line's first item: APRS-IS OFF / CONNECTING / RX ONLY / ON / IGATE. */
     String footer() {
         if (!on() || client == null) return "APRS-IS OFF";
         if (client.state() != AprsIsClient.State.CONNECTED) return "APRS-IS CONNECTING";
+        if (gateBlocker() == null && gateOn()) return "APRS-IS IGATE";
         return client.verified() && send() ? "APRS-IS ON" : "APRS-IS RX ONLY";
     }
 

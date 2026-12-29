@@ -941,6 +941,9 @@ public final class Repo {
     /** A beacon went out (or didn't): refresh the screens. */
     public void beaconSent() { changed(); }
 
+    /** What became of a packet at the iGate (H9 OPS IS): refresh the screens. */
+    public void igateChanged() { changed(); }
+
     /** The radio is connected (it can transmit). */
     public boolean radioConnected() { return radioTx != null; }
 
@@ -955,6 +958,7 @@ public final class Repo {
         if (!viaIs) lastFrameAt = System.currentTimeMillis();
         AprsPacket p = store.add(now, ax25);
         if (p == null) return null;
+        if (!viaIs) Flavor.heardRf(p, ax25);                     // H9 OPS IS: the iGate
         if (viaIs) {
             p.viaIs = true;
             p.isGate = gate;
