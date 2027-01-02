@@ -381,12 +381,12 @@ connected and everything looks normal; the list just stops growing.
 **Why:** chargers, cables and the battery's own charging circuit switch power on and off very fast, and
 that can give off radio noise on the same frequencies the radio listens to. APRS signals are often weak, so
 the noise buries them before they can be decoded. On one TD-H9 we measured, the background noise on the APRS
-channel rose by about 20 dB (100 times the power) while charging, and no packets got through until it
-was off the charger. Not every charger does this: some setups work fine.
+channel was about 20 dB higher (100 times the power) while charging, and no packets got through for more
+than 30 minutes. It doesn't happen every time: the same radio has also received normally while charging.
 
 **What to do:**
 
-- Unplug the radio when you need APRS. There's no need to restart it.
+- Unplug the radio when you need APRS.
 - Try another charger and cable, or a power bank.
 - Keep the charger and cable away from the radio and its antenna. A clip-on ferrite on the cable may help.
 - Or charge a spare battery away from the radio.
